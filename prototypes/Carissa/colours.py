@@ -1,0 +1,20 @@
+GRID_COLOUR = "#000000"
+EMPTY_SQUARE_COLOUR = "#ffffff"
+DOME_COLOUR = "#0000CD"
+
+#Can add fonts here
+
+LEVEL_COLOURS = {
+    1: "#D3D3D3",
+    2: "#A9A9A9",
+    3: "#696969"
+}
+
+PLAYER_COLOUR_OPTIONS = {
+    "purple": "#BA55D3",
+    "red": "#DC143C",
+    "yellow": "#FFFF00",
+    "green": "#00FF7F",
+    "blue": "#00BFFF",
+    "pink": "#FF69B4"
+}
