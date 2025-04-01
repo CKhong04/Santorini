@@ -3,14 +3,15 @@ This prototype aims to have a button to press to indicate that a player has fini
 and the next player will have their turn.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 29/03/2025
+Date last updated: 01/04/2025
 """
 
 import tkinter as tk
-from tkinter.font import BOLD, Font
+from tkinter.font import BOLD
 from tkinter.ttk import Style
+from tkinter import messagebox
 import colours as c
-import PlayerShapes as shape
+import PlayerShapes as ps
 
 
 class Display(tk.Frame):
@@ -21,6 +22,8 @@ class Display(tk.Frame):
         self.player = 1
         self.numRows = 3
 
+        self.playShape = [''] * self.numPlayers
+
         tk.Frame.__init__(self)
         self.grid()
         self.master.title('Prototype')
@@ -30,7 +33,6 @@ class Display(tk.Frame):
         self.main_grid = tk.Frame(self, bg = c.GRID_COLOUR, bd = 3, width = self.numRows * 50, height = self.numRows * 50)
         self.main_grid.grid(pady=(40, 0), padx=(20, 0))
         self.create_gui()
-        #shape()
 
         self.mainloop()
 
@@ -64,6 +66,23 @@ class Display(tk.Frame):
         btnFinishTurn = tk.Button(self.master, text = "Finish Turn", command = self.btn_finish_clicked)
         btnFinishTurn.grid(pady = (20, 0), padx = (20, 0))
 
+        #Create button to open the shape window.
+        btnPlayerChoice = tk.Button(self.master, text = "Click to open player choice window", command= self.open_shape_window)
+        btnPlayerChoice.grid(pady = (10,0), padx = (20, 0))
+
+    def open_shape_window(self):
+        if len(list(filter(None, self.playShape)))+1 > self.numPlayers:
+            messagebox.showinfo(title = "Error", message = "All players have chosen their shape/colour.")
+            return
+        shapeWindow = tk.Toplevel(self.master)
+        shapeWindow.title(f"Player {len(list(filter(None, self.playShape)))+1}'s Design Choice")
+        shapeWindow.geometry("300x300")
+
+        #Create label to tell player what to do
+        labelInstr = tk.Label(shapeWindow, text = f"Player {len(list(filter(None, self.playShape)))+1}, please choose a shape and colour:")
+        labelInstr.grid(pady = (10, 0), padx = (20, 0))
+        ps.PlayerShapes(shapeWindow, self.playShape)
+        
 if __name__ == "__main__":
     #Call the Display
-    Display = Display()
+    Display()
