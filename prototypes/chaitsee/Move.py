@@ -1,3 +1,11 @@
+"""
+This prototype aims to replicate the basic functionality of having a player move around a grid game board
+This class sets up the player and movement logic
+Created by: Chaitsee Mankad, 33110301
+Date last updated: 02/04/2025
+
+"""
+
 import tkinter as tk
 from tkinter import messagebox
 
