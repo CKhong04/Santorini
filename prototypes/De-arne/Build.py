@@ -30,7 +30,7 @@ class Build:
         visual_rep = ""
         buttons[row][col].config(bg=self.levels[self.click_count], text=visual_rep)
                     
-        canvas = tk.Canvas(self.buttons[row][col], width=60, height=60, bg=self.levels[self.click_count], highlightthickness=0)
+        canvas = tk.Canvas(buttons[row][col], width=60, height=60, bg=self.levels[self.click_count], highlightthickness=0)
         canvas.place(relx=0.5, rely=0.5, anchor="center")
         canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
     
