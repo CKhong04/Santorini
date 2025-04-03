@@ -11,8 +11,8 @@ class PlayerShapes(tk.Frame):
         self.colour_selec = None
         self.ok_gen = False
 
-        colourOptions = ["purple", "red", "yellow", "green", "blue", "pink"]
-        shapeOptions = ["triangle", "cross", "circle", "semicircle" ]
+        colourOptions = ["blue", "green", "pink", "purple", "red", "yellow"]
+        shapeOptions = ["circle", "cross", "semicircle", "triangle"]
 
         menuColour = tk.StringVar(window)
         menuColour.set("Select player colour:")
@@ -60,7 +60,7 @@ class PlayerShapes(tk.Frame):
             btnOk.grid(row = 4, column = 0, pady = (0, 0))
 
     def triangle(self, col, canvas = None):
-        points = [5, 35, 20, 5, 35, 35]
+        points = [20, 40, 35, 10, 50, 40]
         if canvas is None:
             can = self.canvas
         else:
@@ -73,11 +73,11 @@ class PlayerShapes(tk.Frame):
             can = self.canvas
         else:
             can = canvas
-        can.create_oval(5, 5, 35, 35, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
+        can.create_oval(20, 20, 50, 50, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.grid(row = 3, column = 0)
     
     def cross(self, col, canvas = None):
-        points = [5, 15, 15, 15, 15, 5, 25, 5, 25, 15, 35, 15, 35, 25, 25, 25, 25, 35, 15, 35, 15, 25, 5, 25]
+        points = [20, 30, 30, 30, 30,20, 40, 20, 40, 30, 50, 30, 50, 40, 40, 40, 40, 50, 30, 50, 30, 40, 20, 40]
         if canvas is None:
             can = self.canvas
         else:
@@ -90,7 +90,7 @@ class PlayerShapes(tk.Frame):
             can = self.canvas
         else:
             can = canvas
-        can.create_arc(5, 14, 35, 44, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
+        can.create_arc(20, 24, 50, 54, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.grid(row = 3, column = 0)
 
     def create_shape(self, other, playNum, canvas):

@@ -46,27 +46,27 @@ class Display():
 
         #Create a label identifying whose turn it is
         self.turnLbl = tk.Label(self.window, text = f"It is Player {self.player}'s turn.")
-        self.turnLbl.place(x = 80, y = 10)
+        self.turnLbl.place(relx = 0.5, rely = 0.06, anchor="center")
 
         for row in range(self.numCells):
             for col in range(self.numCells):
-                self.buttons[row].append(tk.Button(self.window, width = 5, height = 3, bg = c.EMPTY_SQUARE_COLOUR))
-                self.buttons[row][col].place(x=col * 80+20, y = row*50+40)
+                self.buttons[row].append(tk.Button(self.window, width = 4, height = 4, bg = c.EMPTY_SQUARE_COLOUR))
+                self.buttons[row][col].place(x=col * 70+20, y = row*70+40)
 
         #Create the button which says 'Finish Turn'
         btnFinishTurn = tk.Button(self.window, text = "Finish Turn", command = self.btn_finish_clicked)
-        btnFinishTurn.place(x=100, y = self.numCells*50+80)
+        btnFinishTurn.place(relx = 0.5, y = self.numCells*70+80, anchor="center")
 
         #Create button to open the shape window.
         self.btnPlayerChoice = tk.Button(self.window, text = "Click to open player choice window", command = self.open_shape_window)
-        self.btnPlayerChoice.place(x=80, y = self.numCells*50 + 110)
+        self.btnPlayerChoice.place(relx = 0.5, y = self.numCells*70 + 110, anchor="center")
 
     def open_shape_window(self):
         if len(list(filter(None, self.playShape)))+1 > self.numPlayers:
-            messagebox.showinfo(title = "Error", message = "All players have chosen their shape/colour.")
+            messagebox.showerror( message = "All players have chosen their shape/colour.")
             self.btnPlayerChoice.destroy()
             self.btnShapePlace = tk.Button(self.window, text = "Click to place player shapes.", command = self.place_shape)
-            self.btnShapePlace.place(x=40, y = self.numCells * 50 + 110)
+            self.btnShapePlace.place(x=40, y = self.numCells * 70 + 110)
             return
         shapeWindow = tk.Toplevel(self.window)
         shapeWindow.title(f"Player {len(list(filter(None, self.playShape)))+1}'s Design Choice")
@@ -88,10 +88,11 @@ class Display():
                     else:
                         break
                 self.cellsUsed.append((x, y))
-                canvas = tk.Canvas(self.buttons[x][y], width = 70, height = 55, bg = c.EMPTY_SQUARE_COLOUR)
-                canvas.place(relx=2, rely=2, anchor="center")
+                canvas = tk.Canvas(self.buttons[x][y], width = 70, height = 70, bg = c.EMPTY_SQUARE_COLOUR)
                 shape = ps.PlayerShapes(self.window)
                 shape.create_shape(self, m, canvas)
+        
+        self.btnShapePlace.destroy()
             
 if __name__ == "__main__":
     #Call the Display
