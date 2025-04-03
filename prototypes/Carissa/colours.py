@@ -4,7 +4,7 @@ DOME_COLOUR = "#0000CD"
 
 #Can add fonts here
 
-LEVEL_COLOURS = {
+BLOCK_COLOURS = {
     1: "#D3D3D3",
     2: "#A9A9A9",
     3: "#696969"
