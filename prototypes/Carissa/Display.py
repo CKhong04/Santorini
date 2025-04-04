@@ -8,11 +8,9 @@ Date last updated: 03/04/2025
 
 import tkinter as tk
 from tkinter.font import BOLD
-from tkinter import messagebox
 import colours as c
 import PlayerShapes as ps
 import random as r
-
 
 class Display():
     
@@ -62,12 +60,6 @@ class Display():
         self.btnPlayerChoice.place(relx = 0.5, y = self.numCells*70 + 110, anchor="center")
 
     def open_shape_window(self):
-        if len(list(filter(None, self.playShape)))+1 > self.numPlayers:
-            messagebox.showerror( message = "All players have chosen their shape/colour.")
-            self.btnPlayerChoice.destroy()
-            self.btnShapePlace = tk.Button(self.window, text = "Click to place player shapes.", command = self.place_shape)
-            self.btnShapePlace.place(x=40, y = self.numCells * 70 + 110)
-            return
         shapeWindow = tk.Toplevel(self.window)
         shapeWindow.title(f"Player {len(list(filter(None, self.playShape)))+1}'s Design Choice")
         shapeWindow.geometry("300x200")
@@ -76,7 +68,12 @@ class Display():
         labelInstr = tk.Label(shapeWindow, text = f"Player {len(list(filter(None, self.playShape)))+1}, please choose a shape and colour:")
         labelInstr.grid(pady = (10, 0), padx = (20, 0))
         ps.PlayerShapes(shapeWindow, self.playShape)
-    
+
+        #Destroy the choice button, create a place button once all players have chosen their shape and colour.
+        if len(list(filter(None, self.playShape)))+1 == self.numPlayers:
+            self.btnPlayerChoice.destroy()
+            self.btnShapePlace = tk.Button(self.window, text = "Click to place player shapes.", command = self.place_shape)
+            self.btnShapePlace.place(relx = 0.5, y = self.numCells * 70 + 110, anchor="center")
     def place_shape(self):
         for m in range(self.numPlayers):
             for _ in range(2):
