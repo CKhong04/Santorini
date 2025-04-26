@@ -31,8 +31,8 @@ class GameBoard:
                 self.__coordinate[i].append(c.Coordinate(i, j,tk.Button(self.window,
                                                             text=' ',
                                                             font=('Arial', 24),
-                                                            width=3,
-                                                            height = 1,
+                                                            width=4,
+                                                            height = 2,
                                                             bg = colours.EMPTY_SQUARE_COLOUR
                                                             ))) #Button programming to be added)
         for row in range(self.board_size):

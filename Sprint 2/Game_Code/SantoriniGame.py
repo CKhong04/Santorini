@@ -56,12 +56,24 @@ class SantoriniGame:
             self.__players.append(p.Player(play))
 
     def __open_shape_window(self):
-        self.__players[self.__counter].set_shape(self.window)
-        self.__counter += 1
-        if self.__counter == self.__num_players:
+        #Check if all players have selected their worker shape. If yes, return immediately.
+        if self.__counter  == self.__num_players and len(self.__players[self.__counter - 1].get_shape()) != 0:
             self.btn_player_shape.destroy()
             self.btn_workers_place = tk.Button(self.window, text = "Click to place workers.", command = self.__place_workers)
             self.btn_workers_place.grid(row=self.__board_size + 2, column = self.__board_size+1)
+            return
+
+        #Check if the player before (if there is one) has successfully chosen a shape.
+        #If yes, increment counter, otherwise, do not.
+        if self.__counter == 1 and len(self.__players[0].get_shape()) == 0:
+            pass
+        elif self.__counter > 0 and len(self.__players[self.__counter - 1].get_shape()) == 0:
+            pass
+        else:
+            self.__counter += 1
+        
+        #Call the set_shape() formula of the Player class.
+        self.__players[self.__counter-1].set_shape(self.window)
 
     def __create_board(self, window):
         self.__board = gb.GameBoard(self.__board_size, window)
@@ -78,7 +90,7 @@ class SantoriniGame:
                         break
                 self.__coordinates_used.append((i, j))
                 board = self.__board.get_all_coordinates()
-                canvas = tk.Canvas(board[i][j].get_button(), width = 70, height = 70, bg=c.EMPTY_SQUARE_COLOUR)
+                canvas = tk.Canvas(board[i][j].get_button(), width = 60, height = 60, bg=c.EMPTY_SQUARE_COLOUR)
                 play_worker = w.Worker(self.__board.get_coordinate(i, j), self.window, canvas, self.__players[num].get_shape())
                 self.__players[num].workers.append(play_worker)
 

@@ -19,7 +19,9 @@ class Player:
         self.god_card = None
 
     def get_shape(self):
-        return self.__shape[0]
+        if len(self.__shape)>0:
+            return self.__shape[0]
+        return self.__shape
     
     def set_shape(self, window):
         shape_window = tk.Toplevel(window)
