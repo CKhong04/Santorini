@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: 
-Date last updated: 17/04/2025
+Date last updated: 26/04/2025
 
 """
 
@@ -26,23 +26,36 @@ class SantoriniGame:
         self.__board_size = 5
         self.__list_gods = [a.Artemis(), d.Demeter()]
         self.__used_gods = []
+        self.__players = []
+        self.__counter = 0
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
-        self.window.title = "Santorini"
+        self.window.title("Santorini")
         self.window.geometry('800x600')
 
         #Create the game board
-        self.__create_board()
-        for _ in self.__num_players:
-            player = p.Player()
-            self.__place_workers(player)
-            self.__assign_god_card(player)
-        
-        self.window.__main_loop()
+        self.__create_board(self.window)
+
+        #Create buttons for creating player shapes
+        self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self.__open_shape_window)
+        self.btn_player_shape.grid(row = self.__board_size + 2, column = self.__board_size+1)
+
+        #Create the players
+        self.__create_players()
+
+        self.window.mainloop()
+
+    def __create_players(self):
+        for play in range(self.__num_players):
+            self.__players.append(p.Player(play))
+
+    def __open_shape_window(self):
+        self.__players[self.__counter].set_shape(self.window)
+        self.__counter += 1
 
     def __create_board(self, window):
-        gb.GameBoard(self.__board_size)
+        gb.GameBoard(self.__board_size, window)
 
     def __place_workers(self, player):
         workers = player.get_workers()
@@ -66,3 +79,6 @@ class SantoriniGame:
     """Includes logic to run the entire game."""
     def __run(self):
         pass
+
+if __name__ == "__main__":
+    SantoriniGame()
