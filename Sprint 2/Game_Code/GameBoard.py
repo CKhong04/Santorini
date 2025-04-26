@@ -19,7 +19,7 @@ class GameBoard:
         #Class variables
 
         self.board_size = board_size
-        self.coordinate = [[] for _ in range(board_size)]
+        self.__coordinate = [[] for _ in range(board_size)]
         self.window = window
 
         #Generate the board
@@ -28,7 +28,7 @@ class GameBoard:
     def __create_coordinates(self):
         for i in range(self.board_size):
             for j in range(self.board_size):
-                self.coordinate[i].append(c.Coordinate(i, j,tk.Button(self.window,
+                self.__coordinate[i].append(c.Coordinate(i, j,tk.Button(self.window,
                                                             text=' ',
                                                             font=('Arial', 24),
                                                             width=3,
@@ -37,7 +37,10 @@ class GameBoard:
                                                             ))) #Button programming to be added)
         for row in range(self.board_size):
             for col in range(self.board_size):
-                self.coordinate[row][col].get_button().grid(row=row, column=col)
+                self.__coordinate[row][col].get_button().grid(row=row, column=col)
     
     def get_coordinate(self, i, j):
-        return self.coordinate[i][j]
+        return self.__coordinate[i][j]
+    
+    def get_all_coordinates(self):
+        return self.__coordinate

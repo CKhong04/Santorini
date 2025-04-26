@@ -14,12 +14,12 @@ class Player:
     
     def __init__(self, play_num):
         self.play_num = play_num
-        self.__shape = ""
+        self.__shape = []
         self.workers = []
         self.god_card = None
 
     def get_shape(self):
-        return self.__shape
+        return self.__shape[0]
     
     def set_shape(self, window):
         shape_window = tk.Toplevel(window)

@@ -12,11 +12,21 @@ Date last updated: 26/04/2025
 import tkinter as tk
 from tkinter import messagebox
 import Coordinate
+import PlayerShape as ps
 
 class Worker:
 
-    def __init__(self, coordinate: Coordinate):
+    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
         self.__coord = coordinate
+        self.__shape = shape
+        self.window = window
+        self.__canvas = canvas
+
+        self.place_worker()
+
+    def place_worker(self):
+        shape = ps.PlayerShape(self.window, self.__shape, self.__canvas)
+        shape.create_shape(self.__canvas)
     
     def valid_move(self):
         pass

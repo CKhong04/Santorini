@@ -14,25 +14,25 @@ import colours as c
 
 class PlayerShape(tk.Frame):
     
-    def __init__(self, window, play_shape=None):
+    def __init__(self, window, play_shape, canvas = None):
         self.window = window
-        self.canvas = tk.Canvas(window, height = 50, width = 50)
-        if play_shape is not None:
-            self.play_shape = play_shape
+        if canvas is None:
+            self.canvas = tk.Canvas(window, height = 50, width = 50)
+        self.play_shape = play_shape
         self.shape_selec = None
         self.colour_selec = None
         self.ok_gen = False
 
-        colour_options = ["blue", "green", "pink", "purple", "red", "yellow"]
-        shape_options = ["cross", "oval", "semicircle", "triangle"]
+        if len(play_shape) == 0:
+            colour_options = ["blue", "green", "pink", "purple", "red", "yellow"]
+            shape_options = ["cross", "oval", "semicircle", "triangle"]
 
-        menu_colour = tk.StringVar(window)
-        menu_colour.set("Select player colour:")
+            menu_colour = tk.StringVar(window)
+            menu_colour.set("Select player colour:")
 
-        menu_shape = tk.StringVar(window)
-        menu_shape.set("Select player shape:")
+            menu_shape = tk.StringVar(window)
+            menu_shape.set("Select player shape:")
 
-        if play_shape is not None:
             #Create Colour Dropdown menu
             drop_col = tk.OptionMenu(self.window, menu_colour, *colour_options, command = self.callback_colour)
             drop_col.grid(row=1, column = 0)
@@ -42,7 +42,7 @@ class PlayerShape(tk.Frame):
             drop_sha.grid(row = 2, column = 0)
     
     def btn_ok_clicked(self):
-        self.play_shape = (self.shape_selec, self.colour_selec)
+        self.play_shape.append((self.shape_selec, self.colour_selec))
         self.window.destroy()
 
     def callback_colour(self, selection):
@@ -106,12 +106,12 @@ class PlayerShape(tk.Frame):
         can.create_arc(20, 24, 50, 54, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.grid(row = 3, column = 0)
 
-    def create_shape(self, other, playNum, canvas):
-        if other.players.get_shape()[0] == "triangle":
-            self.triangle(other.players.get_shape()[1], canvas)
-        elif other.players.get_shape()[0] == "oval":
-            self.oval(other.players.get_shape()[1], canvas)
-        elif other.players.get_shape()[0] == "cross":
-            self.cross(other.players.get_shape()[1], canvas)
+    def create_shape(self, canvas):
+        if self.play_shape[0] == "triangle":
+            self.triangle(self.play_shape[1], canvas)
+        elif self.play_shape[0] == "oval":
+            self.oval(self.play_shape[1], canvas)
+        elif self.play_shape[0] == "cross":
+            self.cross(self.play_shape[1], canvas)
         else:
-            self.semicircle(other.players.get_shape()[1], canvas)
+            self.semicircle(self.play_shape[1], canvas)

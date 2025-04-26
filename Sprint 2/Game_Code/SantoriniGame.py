@@ -18,6 +18,7 @@ from GodCards import Artemis as a, Demeter as d
 import Player as p
 import random as r
 import Worker as w
+import colours as c
 
 class SantoriniGame:
     def __init__(self):
@@ -67,7 +68,7 @@ class SantoriniGame:
 
     def __place_workers(self):
         for num in range(self.__num_players):
-            for worker in range(self.__num_workers):
+            for _ in range(self.__num_workers):
                 while True:
                     i = r.randint(0, self.__board_size-1)
                     j = r.randint(0, self.__board_size-1)
@@ -76,7 +77,10 @@ class SantoriniGame:
                     else:
                         break
                 self.__coordinates_used.append((i, j))
-                self.__players[num].workers.append(w.Worker(self.__board.get_coordinate(i, j)))
+                board = self.__board.get_all_coordinates()
+                canvas = tk.Canvas(board[i][j].get_button(), width = 70, height = 70, bg=c.EMPTY_SQUARE_COLOUR)
+                play_worker = w.Worker(self.__board.get_coordinate(i, j), self.window, canvas, self.__players[num].get_shape())
+                self.__players[num].workers.append(play_worker)
 
     """
     __assign_god_card() is a private method, used to randomly assign each
