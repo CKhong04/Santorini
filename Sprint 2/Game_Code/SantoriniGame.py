@@ -16,7 +16,8 @@ import random as r
 import GameBoard as gb
 from GodCards import Artemis as a, Demeter as d
 import Player as p
-
+import random as r
+import Worker as w
 
 class SantoriniGame:
     def __init__(self):
@@ -28,6 +29,9 @@ class SantoriniGame:
         self.__used_gods = []
         self.__players = []
         self.__counter = 0
+        self.__num_workers = 2
+        self.__coordinates_used = []
+        self.__board = None
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -53,14 +57,26 @@ class SantoriniGame:
     def __open_shape_window(self):
         self.__players[self.__counter].set_shape(self.window)
         self.__counter += 1
+        if self.__counter == self.__num_players:
+            self.btn_player_shape.destroy()
+            self.btn_workers_place = tk.Button(self.window, text = "Click to place workers.", command = self.__place_workers)
+            self.btn_workers_place.grid(row=self.__board_size + 2, column = self.__board_size+1)
 
     def __create_board(self, window):
-        gb.GameBoard(self.__board_size, window)
+        self.__board = gb.GameBoard(self.__board_size, window)
 
-    def __place_workers(self, player):
-        workers = player.get_workers()
-        for worker in workers:
-            pass #Place on board
+    def __place_workers(self):
+        for num in range(self.__num_players):
+            for worker in range(self.__num_workers):
+                while True:
+                    i = r.randint(0, self.__board_size-1)
+                    j = r.randint(0, self.__board_size-1)
+                    if (i, j) in self.__coordinates_used:
+                        pass
+                    else:
+                        break
+                self.__coordinates_used.append((i, j))
+                self.__players[num].workers.append(w.Worker(self.__board.get_coordinate(i, j)))
 
     """
     __assign_god_card() is a private method, used to randomly assign each

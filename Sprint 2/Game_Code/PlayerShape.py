@@ -1,8 +1,10 @@
 """
-<<Class description>>
+PlayerShape is a class with functionality for creating the shapes of the
+players' workers. There are four different shapes and six different colours
+available for players to choose from.
 
-Created by: 
-Date last updated: 
+Created by: Carissa Khong, 33111065
+Date last updated: 26/04/2025
 
 """
 
