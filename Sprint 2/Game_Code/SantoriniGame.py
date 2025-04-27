@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: 
-Date last updated: 26/04/2025
+Date last updated: 27/04/2025
 
 """
 
@@ -91,8 +91,15 @@ class SantoriniGame:
                 self.__coordinates_used.append((i, j))
                 board = self.__board.get_all_coordinates()
                 canvas = tk.Canvas(board[i][j].get_button(), width = 60, height = 60, bg=c.EMPTY_SQUARE_COLOUR)
-                play_worker = w.Worker(self.__board.get_coordinate(i, j), self.window, canvas, self.__players[num].get_shape())
+                play_worker = w.Worker(self.window, self.__board.get_coordinate(i, j), canvas, self.__players[num].get_shape())
                 self.__players[num].workers.append(play_worker)
+
+            #Call the method to assign a god card to each player.
+            self.__assign_god_card(num)
+            print()
+        
+        #Destroy the 'place worker' button.
+        self.btn_workers_place.destroy()
 
     """
     __assign_god_card() is a private method, used to randomly assign each
@@ -106,7 +113,9 @@ class SantoriniGame:
                 pass
             else:
                 self.__used_gods.append(rand_num)
-                player.set_god_card(self.__list_gods[rand_num])
+                self.__players[player].set_god_card(self.__list_gods[rand_num])
+                messagebox.showinfo(title=f"Player {player+1}'s god Card Info", message=f"Player {player+1} has been assigned {self.__players[player].get_god_card().god_name}, whose power is:\n\n {self.__players[player].get_god_card().get_power_description()}")
+                break
 
     """Includes logic to run the entire game."""
     def __run(self):

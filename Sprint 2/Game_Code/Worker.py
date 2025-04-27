@@ -5,7 +5,7 @@ workers to use, such as checking its own valid moves and valid build squares
 and being able to set and get its coordinate position.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 26/04/2025
+Date last updated: 27/04/2025
 
 """
 
@@ -27,6 +27,7 @@ class Worker:
     def place_worker(self):
         shape = ps.PlayerShape(self.window, self.__shape, self.__canvas)
         shape.create_shape(self.__canvas)
+        self.__coord.set_worker_occupied(True)
     
     def valid_move(self):
         pass
