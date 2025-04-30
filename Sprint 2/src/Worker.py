@@ -18,9 +18,9 @@ class Worker:
 
     def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
         self._coord = coordinate
+        self._coord.set_canvas(canvas)
         self._shape = shape
         self.window = window
-        self._canvas = canvas
 
         self._place_worker()
 
@@ -29,8 +29,8 @@ class Worker:
     the PlayerShape class, setting the coordinate to say it has a worker on it.
     """
     def _place_worker(self):
-        shape = ps.PlayerShape(self.window, self._shape, self._canvas)
-        shape.create_shape(self._canvas)
+        shape = ps.PlayerShape(self.window, self._shape, self._coord.get_canvas())
+        shape.create_shape(self._coord.get_canvas())
         self._coord.set_worker_occupied(True)
     
     def valid_move(self):

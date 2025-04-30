@@ -106,13 +106,13 @@ class PlayerShape():
     window the shape uses.
     """
     def _triangle(self, col, canvas = None):
-        points = [5, 40, 20, 10, 35, 40]
+        points = [5, 45, 18, 20, 31, 45]
         if canvas is None:
             can = self._canvas
         else:
             can = canvas
         can.create_polygon(points, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width =2)
-        can.place(relx=0.5, rely=0.7, anchor="center")
+        can.place(relx=0.5, rely=0.65, anchor="center")
     
     """_oval() creates an oval, in the given colour, onto a canvas."""
     def _oval(self, col, canvas = None):
@@ -120,20 +120,20 @@ class PlayerShape():
             can = self._canvas
         else:
             can = canvas
-        can.create_oval(5, 20, 35, 35, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
-        can.place(relx=0.5, rely=0.7, anchor="center")
+        can.create_oval(5, 30, 35, 48, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
+        can.place(relx=0.5, rely=0.65, anchor="center")
     
     """
     _cross() creates a cross, filled with the given colour, onto a canvas.
     """
     def _cross(self, col, canvas = None):
-        points = [5, 30, 15, 30, 15,20, 25, 20, 25, 30, 35, 30, 35, 40, 25, 40, 25, 50, 15, 50, 15, 40, 5, 40]
+        points = [5, 35, 15, 35, 15, 25, 25, 25, 25, 35, 35, 35, 35, 45, 25, 45, 25, 55, 15, 55, 15, 45, 5, 45]
         if canvas is None:
             can = self._canvas
         else:
             can = canvas
         can.create_polygon(points, outline="black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
-        can.place(relx=0.5, rely=0.7, anchor="center")
+        can.place(relx=0.5, rely=0.65, anchor="center")
 
     """_semicircle() creates a semicircle, filling it with the given colour,
     using a canvas."""
@@ -142,8 +142,8 @@ class PlayerShape():
             can = self._canvas
         else:
             can = canvas
-        can.create_arc(5, 24, 35, 54, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
-        can.place(relx=0.5, rely=0.7, anchor="center")
+        can.create_arc(5, 34, 35, 64, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
+        can.place(relx=0.5, rely=0.65, anchor="center")
 
     """
     create_shape() is called by another class, creating the appropriate shape

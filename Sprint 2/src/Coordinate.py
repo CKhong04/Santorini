@@ -5,7 +5,7 @@ The Coordinate class keeps track of its own location and whether it has a
 worker or tower on top of it.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 26/04/2025
+Date last updated: 30/04/2025
 
 """
 
@@ -21,6 +21,7 @@ class Coordinate:
         self._tower_occupied = False
         self._tower = None
         self._button = button
+        self._canvas = None
 
     """
     get_worker_occupied returns True where there is a worker and False where
@@ -57,3 +58,11 @@ class Coordinate:
     """get_button() returns its associated button."""
     def get_button(self):
         return self._button
+    
+    """get_canvas() returns the canvas on the Coordinate."""
+    def get_canvas(self):
+        return self._canvas
+    
+    """set_canvas() sets the value of self._canvas to the supplied canvas."""
+    def set_canvas(self, canvas):
+        self._canvas = canvas
