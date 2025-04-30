@@ -22,9 +22,13 @@ class Worker:
         self.window = window
         self._canvas = canvas
 
-        self.place_worker()
+        self._place_worker()
 
-    def place_worker(self):
+    """
+    _place_worker() is a private method that calls the create_shape method of
+    the PlayerShape class, setting the coordinate to say it has a worker on it.
+    """
+    def _place_worker(self):
         shape = ps.PlayerShape(self.window, self._shape, self._canvas)
         shape.create_shape(self._canvas)
         self._coord.set_worker_occupied(True)
@@ -60,8 +64,12 @@ class Worker:
                     if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False and neighbor.get_tower().get_has_dome() == True:
                         valid_build_list.append((check_row, check_col))
     
+    """
+    get_coordinate() returns the coordinate where the worker is currently on.
+    """
     def get_coordinate(self):
         return self._coord
     
+    """set_coordinate() sets the workers coordinate to the given value."""
     def set_coordinate(self, coordinate: Coordinate):
         self._coord = coordinate
