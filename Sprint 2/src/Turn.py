@@ -14,11 +14,11 @@ import Player
 import GameBoard
 import Behaviour.Build as b
 import WinCondition as wc
-
+import LoseCondition as lc
 
 class Turn:
     
-    def __init__(self, window, canvas: tk.Canvas, workers: list, player: Player, board: GameBoard, power_status: bool):
+    def __init__(self, window, canvas: tk.Canvas, player: Player, board: GameBoard, power_status: bool):
         
         # self.__two_move = False # Strategy Design Pattern
         # self.__two_build = False
@@ -26,7 +26,6 @@ class Turn:
         self.selected_coordinate = 0 # type Coordinate?
         self._player = player
         self._canvas = canvas
-        self._workers = workers #list
         self._board = board
         self._power_status = power_status
         # message box if player wants to use god card
@@ -46,7 +45,8 @@ class Turn:
             b.Build()
         # call win condition after moving
         win_cond = wc.WinCondition(self._player.get_number()).check_win()
-        if win_cond != False:
+        lose_cond = lc.LoseCondition(self._player.get_number()).check_lose()
+        if win_cond != False and lose_cond != False:
             messagebox.showinfo(title=f"Player {win_cond} Wins!", message=f"Player {win_cond} Wins!")
 
     def get_valid_moves(self):
