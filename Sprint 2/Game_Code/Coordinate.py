@@ -5,20 +5,22 @@ The Coordinate class keeps track of its own location and whether it has a
 worker or tower on top of it.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 17/04/2025
+Date last updated: 26/04/2025
 
 """
 
 import Tower as tow
+import tkinter as tk
 
 
 class Coordinate:
-    def __init__(self, i, j):
+    def __init__(self, i, j, button: tk.Button):
         self.__row = i
         self.__column = j
         self.__worker_occupied = False
         self.__tower_occupied = False
         self.__tower = None
+        self.__button = button
 
     """
     get_worker_occupied returns True where there is a worker and False where
@@ -51,3 +53,7 @@ class Coordinate:
     """get_tower() returns the tower located on the Coordinate."""
     def get_tower(self):
         return self.__tower
+    
+    """get_button() returns its associated button."""
+    def get_button(self):
+        return self.__button

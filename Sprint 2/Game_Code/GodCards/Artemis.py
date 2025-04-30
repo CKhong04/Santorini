@@ -9,8 +9,7 @@ Created by: Carissa Khong, 33111065
 Date last updated: 26/04/2025
 
 """
-
-import GodCard
+from .GodCard import GodCard
 import tkinter as tk
 from tkinter import messagebox
 

@@ -11,7 +11,7 @@ Date last updated: 26/04/2025
 
 import tkinter as tk
 from tkinter import messagebox
-import GodCard
+from .GodCard import GodCard
 
 # Extends god card
 class Demeter(GodCard):
