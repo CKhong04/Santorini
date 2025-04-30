@@ -4,17 +4,20 @@ It includes logic to create the board.
 
 Created by: Carissa Khong, 33111065
 Updated by: 
-Date last updated: 26/04/2025
+Date last updated: 30/04/2025
 
 """
 
 import tkinter as tk
-from tkinter import messagebox
 import Coordinate as c
 import colours
 
 class GameBoard:
 
+    """
+    When GameBoard is instantiated, its board size and empty coordinate list
+    should be established. The window where it exists is also passed used.
+    """
     def __init__(self, board_size, window):
         #Class variables
 
@@ -23,9 +26,13 @@ class GameBoard:
         self.window = window
 
         #Generate the board
-        self.__create_coordinates()
-                
-    def __create_coordinates(self):
+        self._create_coordinates()
+
+    """
+    _create_coordinates() is a private method, which generates all of the
+    Coordinates and buttons to be used as the game board in the game.
+    """          
+    def _create_coordinates(self):
         for i in range(self.board_size):
             for j in range(self.board_size):
                 self._coordinate[i].append(c.Coordinate(i, j,tk.Button(self.window,
@@ -35,12 +42,17 @@ class GameBoard:
                                                             height = 2,
                                                             bg = colours.EMPTY_SQUARE_COLOUR
                                                             ))) #Button programming to be added)
+        #Use the grid structure for all of the buttons so they can be used.
         for row in range(self.board_size):
             for col in range(self.board_size):
-                self._coordinate[row][col].get_button().grid(row=row, column=col)
+                self._coordinate[row][col].get_button().grid(row=row + 1, column=col)
     
+    """get_coordinate() is a getter which returns the specified coordinate."""
     def get_coordinate(self, i, j):
         return self._coordinate[i][j]
     
+    """
+    get_all_coordinates() returns the two dimensional list of coordinates.
+    """
     def get_all_coordinates(self):
         return self._coordinate

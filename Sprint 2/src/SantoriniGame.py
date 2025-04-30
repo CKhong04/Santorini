@@ -20,7 +20,7 @@ import random as r
 import Worker as w
 import colours as c
 
-class SantoriniGame:
+class SantoriniGame():
     def __init__(self):
         #Default values for variables are given below. For extension, these may
         # be defined through user input.
@@ -42,29 +42,40 @@ class SantoriniGame:
         #Create the game board
         self._create_board(self.window)
 
+        #Create label to tell players what to do
+        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 3, font=("Arial", 18, "bold"))
+        self.lbl_game_information.grid(row = 0, column = 0, columnspan = self._board_size)
+
         #Create buttons for creating player shapes
         self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
-        self.btn_player_shape.grid(row = self._board_size + 2, column = self._board_size+1)
+        self.btn_player_shape.grid(row = self._board_size + 2 , column = 0, columnspan = self._board_size)
 
         #Create the players
         self._create_players()
 
         self.window.mainloop()
 
+    """A private method to create the players for the game."""
     def _create_players(self):
         for play in range(self._num_players):
             self._players.append(p.Player(play))
 
+    """
+    _open_shape_window() is a private method to allow players to pick their
+    shape, including validation for determining if they have already chosen
+    their workers.
+    """
     def _open_shape_window(self):
-        #Check if all players have selected their worker shape. If yes, return immediately.
+        #Check if all players have selected their worker shape. If yes, create
+        # a place workers button and return.
         if self._counter  == self._num_players and len(self._players[self._counter - 1].get_shape()) != 0:
             self.btn_player_shape.destroy()
             self.btn_workers_place = tk.Button(self.window, text = "Click to place workers.", command = self._place_workers)
-            self.btn_workers_place.grid(row=self._board_size + 2, column = self._board_size+1)
+            self.btn_workers_place.grid(row=self._board_size + 2, column = 0, columnspan = self._board_size)
             return
 
-        #Check if the player before (if there is one) has successfully chosen a shape.
-        #If yes, increment counter, otherwise, do not.
+        #Check if the player before (if there is one) has successfully chosen a
+        #shape. If yes, increment counter, otherwise, do not.
         if self._counter == 1 and len(self._players[0].get_shape()) == 0:
             pass
         elif self._counter > 0 and len(self._players[self._counter - 1].get_shape()) == 0:
@@ -75,12 +86,25 @@ class SantoriniGame:
         #Call the set_shape() formula of the Player class.
         self._players[self._counter-1].set_shape(self.window)
 
+    """
+    _create_board() is a private method to create the board, initialising a new
+    instance of GameBoard.
+    """
     def _create_board(self, window):
         self._board = gb.GameBoard(self._board_size, window)
 
+    """
+    _place_workers() is a private method, allowing the players' workers to be
+    placed onto the board. If there is already a worker there, find a new spot.
+    Continue until there is an empty coordinate to place the worker. 
+    """
     def _place_workers(self):
+        #For each player
         for num in range(self._num_players):
+            #For each worker given to the players
             for _ in range(self._num_workers):
+                #Until a suitable coordinate can be found, generate new
+                #coordinates.
                 while True:
                     i = r.randint(0, self._board_size-1)
                     j = r.randint(0, self._board_size-1)
@@ -88,9 +112,12 @@ class SantoriniGame:
                         pass
                     else:
                         break
+                #Once found, append them so they can be checked against.
                 self._coordinates_used.append((i, j))
                 board = self._board.get_all_coordinates()
                 canvas = tk.Canvas(board[i][j].get_button(), width = 60, height = 60, bg=c.EMPTY_SQUARE_COLOUR)
+                #Create a new worker, providing a canvas and coordinate.
+                #Add the worker to the players' worker list.
                 play_worker = w.Worker(self.window, self._board.get_coordinate(i, j), canvas, self._players[num].get_shape())
                 self._players[num].workers.append(play_worker)
 
