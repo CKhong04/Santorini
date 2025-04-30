@@ -13,15 +13,16 @@ import tkinter as tk
 from tkinter import messagebox
 import Coordinate
 import PlayerShape as ps
+import GameBoard
 
 class Worker:
 
-    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
+    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape, board: GameBoard):
         self._coord = coordinate
         self._shape = shape
         self.window = window
         self._canvas = canvas
-
+        self._board = board
         self.place_worker()
 
     def place_worker(self):
@@ -32,7 +33,7 @@ class Worker:
     def valid_move(self):
         pass
 
-    def _valid_build(self):
+    def valid_build(self):
         # coordinate occupied by worker
         # coordinate more than one block away
         valid_build_list = []
@@ -52,8 +53,8 @@ class Worker:
 
                 # check the new coordinates are within bounds of the game board
                 # how to access game board coords?
-                if 0 <= check_row < len(game_board) and 0 <= check_col < len(game_board[0]):
-                    neighbor = game_board[check_row][check_col]  # Get the neighboring coordinate
+                if 0 <= check_row < len(self._board.get_coordinate()) and 0 <= check_col < len(self._board.get_coordinate()[0]):
+                    neighbor = self._board.get_coordinate()[check_row][check_col]  # Get the neighboring coordinate
 
                     # Check if the coordinate is unoccupied by a worker and not blocked by a tower
                     # how to check if has dome
