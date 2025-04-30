@@ -60,7 +60,7 @@ class Worker:
                     if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False:
                         valid_build_list.append((check_row, check_col))
                     elif neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == True:
-                        if neighbor.get_tower().get_has_dome() == False:
+                        if len(neighbor.get_tower().get_block_list()) <= 3 and neighbor.get_tower().get_has_dome() == False:
                             valid_build_list.append((check_row, check_col))                        
     
     def get_coordinate(self):
