@@ -4,7 +4,7 @@ It includes methods to create the game board and the beginning logic of the
 game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
-Updated by: 
+Updated by: Chaitsee Mankad, 33110301
 Date last updated: 30/04/2025
 
 """
@@ -33,6 +33,7 @@ class SantoriniGame:
         self._num_workers = 2
         self._coordinates_used = []
         self._board = None
+        self.power_status = None
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -91,7 +92,7 @@ class SantoriniGame:
                 self._coordinates_used.append((i, j))
                 board = self._board.get_all_coordinates()
                 canvas = tk.Canvas(board[i][j].get_button(), width = 60, height = 60, bg=c.EMPTY_SQUARE_COLOUR)
-                play_worker = w.Worker(self.window, self._board.get_coordinate(i, j), canvas, self._players[num].get_shape())
+                play_worker = w.Worker(self.window, self._board.get_coordinate(i, j), canvas, self._players[num].get_shape(), self._board)
                 self._players[num].workers.append(play_worker)
 
             #Call the method to assign a god card to each player.
@@ -118,6 +119,10 @@ class SantoriniGame:
                 self._players[player].set_god_card(self._list_gods[rand_num])
                 messagebox.showinfo(title=f"Player {player+1}'s god Card Info", message=f"Player {player+1} has been assigned {self._players[player].get_god_card().god_name}, whose power is:\n\n {self._players[player].get_god_card().get_power_description()}")
                 break
+
+    def _check_power(self, player):
+        self.power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._players[player].get_god_card().god_name} power on this turn? ")
+        return self.power_status
 
     """Includes logic to run the entire game."""
     def _run(self):
