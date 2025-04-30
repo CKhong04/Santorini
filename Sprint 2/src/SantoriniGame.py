@@ -92,7 +92,7 @@ class SantoriniGame:
                 self._coordinates_used.append((i, j))
                 board = self._board.get_all_coordinates()
                 canvas = tk.Canvas(board[i][j].get_button(), width = 60, height = 60, bg=c.EMPTY_SQUARE_COLOUR)
-                play_worker = w.Worker(self.window, self._board.get_coordinate(i, j), canvas, self._players[num].get_shape())
+                play_worker = w.Worker(self.window, self._board.get_coordinate(i, j), canvas, self._players[num].get_shape(), self._board)
                 self._players[num].workers.append(play_worker)
 
             #Call the method to assign a god card to each player.
