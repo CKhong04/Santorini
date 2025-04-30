@@ -10,32 +10,44 @@ import tkinter as tk
 from tkinter import messagebox
 
 import Coordinate
-import Player as p
+import Player
+import GameBoard
+import Behaviour.Build as b
+import WinCondition as wc
+
 
 class Turn:
     
-    def __init__(self, window, player_num):
+    def __init__(self, window, canvas: tk.Canvas, workers: list, player: Player, board: GameBoard, power_status: bool):
         
         # self.__two_move = False # Strategy Design Pattern
         # self.__two_build = False
-        self.__valid_coordinates = []
+        self._valid_coordinates = []
         self.selected_coordinate = 0 # type Coordinate?
-        self.player = p.Player(player_num)
+        self._player = player
+        self._canvas = canvas
+        self._workers = workers #list
+        self._board = board
+        self._power_status = power_status
         # message box if player wants to use god card
 
     def select_worker(self):
         return self.selected_worker
 
     def select_coordinate(self):
+        # clear canvas 
         pass
 
     def build(self):
-        # while self.selected_coordinate is not in self.get_valid_moves
-            # select_coordinate()
-        # else
-            #
-
-        pass
+        # call build class
+        b.Build()
+        # check if god card activated 
+        if self._power_status == False:
+            b.Build()
+        # call win condition after moving
+        win_cond = wc.WinCondition(self._player.get_number()).check_win()
+        if win_cond != False:
+            messagebox.showinfo(title=f"Player {win_cond} Wins!", message=f"Player {win_cond} Wins!")
 
     def get_valid_moves(self):
         self.selected_worker
