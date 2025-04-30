@@ -9,109 +9,152 @@ Date last updated: 26/04/2025
 """
 
 import tkinter as tk
-from tkinter import messagebox
 import colours as c
 
 class PlayerShape():
     
+    """
+    When a new instance of PlayerShape is instantiated, the window, assignment
+    variable and canvas (if there is one) are passed in. 
+    """
     def __init__(self, window, play_shape, canvas = None):
         self.window = window
         if canvas is None:
-            self.canvas = tk.Canvas(window, height = 50, width = 50)
-        self.play_shape = play_shape
-        self.shape_selec = None
-        self.colour_selec = None
-        self.ok_gen = False
+            self._canvas = tk.Canvas(window, height = 50, width = 50)
+        self._play_shape = play_shape
+        self._shape_selec = None
+        self._colour_selec = None
+        self._ok_gen = False
 
+        #Check if play_shape has been assigned yet. If not, call 
+        #_create_dropdowns().
         if len(play_shape) == 0:
-            colour_options = ["blue", "green", "pink", "purple", "red", "yellow"]
-            shape_options = ["cross", "oval", "semicircle", "triangle"]
+            self._create_dropdowns()
 
-            menu_colour = tk.StringVar(window)
-            menu_colour.set("Select player colour:")
+    """
+    _create_dropdowns() is a private method used to create the appropriate
+    menus for the colour and shape, providing the player with their options.
+    """
+    def _create_dropdowns(self):
+        _colour_options = ["blue", "green", "pink", "purple", "red", "yellow"]
+        _shape_options = ["cross", "oval", "semicircle", "triangle"]
 
-            menu_shape = tk.StringVar(window)
-            menu_shape.set("Select player shape:")
+        _menu_colour = tk.StringVar(self.window)
+        _menu_colour.set("Select player colour:")
 
-            #Create Colour Dropdown menu
-            drop_col = tk.OptionMenu(self.window, menu_colour, *colour_options, command = self.callback_colour)
-            drop_col.grid(row=1, column = 0)
+        _menu_shape = tk.StringVar(self.window)
+        _menu_shape.set("Select player shape:")
 
-            #Create Shape Dropdown menu
-            drop_sha = tk.OptionMenu(self.window, menu_shape, *shape_options, command = self.callback_shape)
-            drop_sha.grid(row = 2, column = 0)
+        #Create Colour Dropdown menu
+        _drop_col = tk.OptionMenu(self.window, _menu_colour, *_colour_options, command = self._callback_colour)
+        _drop_col.grid(row=1, column = 0)
+
+        #Create Shape Dropdown menu
+        _drop_sha = tk.OptionMenu(self.window, _menu_shape, *_shape_options, command = self._callback_shape)
+        _drop_sha.grid(row = 2, column = 0)
     
-    def btn_ok_clicked(self):
-        self.play_shape.append((self.shape_selec, self.colour_selec))
+    """
+    _btn_ok_clicked is a private method, which adds the player's chosen shape
+    to the assignment variable, before annihilating the current window.
+    """
+    def _btn_ok_clicked(self):
+        self._play_shape.append((self._shape_selec, self._colour_selec))
         self.window.destroy()
 
-    def callback_colour(self, selection):
-        self.colour_selec = selection
-        if self.shape_selec is not None:
-            self.generate_image()
+    """
+    Given the colour selection, if a shape is also selected, create the image.
+    """
+    def _callback_colour(self, selection):
+        self._colour_selec = selection
+        if self._shape_selec is not None:
+            self._generate_image()
 
-    def callback_shape(self, selection):
-        self.shape_selec = selection
-        if self.colour_selec is not None:
-            self.generate_image()
+    """
+    Given the shape selection, if a colour is also selected, create the image.
+    """
+    def _callback_shape(self, selection):
+        self._shape_selec = selection
+        if self._colour_selec is not None:
+            self._generate_image()
     
-    def generate_image(self):
-        self.canvas.delete('all')
-        if self.shape_selec == "triangle":
-            self.triangle(self.colour_selec)
-        elif self.shape_selec == "oval":
-            self.oval(self.colour_selec)
-        elif self.shape_selec == "cross":
-            self.cross(self.colour_selec)
-        else:
-            self.semicircle(self.colour_selec)
-        
-        if self.ok_gen is False:
-            #Create 'Ok' Button to lock in choice.
-            btnOk = tk.Button(self.window, text="Ok", command=self.btn_ok_clicked)
-            btnOk.grid(row = 4, column = 0, pady = (0, 0))
-            self.ok_gen = True
+    """
+    _generate_image() clears the canvas if necessary, then it uses the previous
+    selections to call the appropriate shape to be created. After this, if an
+    'Ok' button has not been created, it should be created."""
+    def _generate_image(self):
+        self._canvas.delete('all')
 
-    def triangle(self, col, canvas = None):
+        #Check which shape is to be generated.
+        if self._shape_selec == "triangle":
+            self._triangle(self._colour_selec)
+        elif self._shape_selec == "oval":
+            self._oval(self._colour_selec)
+        elif self._shape_selec == "cross":
+            self._cross(self._colour_selec)
+        else:
+            self._semicircle(self._colour_selec)
+        
+        if self._ok_gen is False:
+            #Create 'Ok' Button to lock in choice.
+            btnOk = tk.Button(self.window, text="Ok", command=self._btn_ok_clicked)
+            btnOk.grid(row = 4, column = 0, pady = (0, 0))
+            self._ok_gen = True
+
+    """
+    _triangle() creates a triangle, in the given colour, onto a canvas. If
+    there is a canvas given, use that canvas, otherwise, use the canvas in the
+    window the shape uses.
+    """
+    def _triangle(self, col, canvas = None):
         points = [20, 40, 35, 10, 50, 40]
         if canvas is None:
-            can = self.canvas
+            can = self._canvas
         else:
             can = canvas
         can.create_polygon(points, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width =2)
         can.grid(row = 3, column = 0)
     
-    def oval(self, col, canvas = None):
+    """_oval() creates an oval, in the given colour, onto a canvas."""
+    def _oval(self, col, canvas = None):
         if canvas is None:
-            can = self.canvas
+            can = self._canvas
         else:
             can = canvas
         can.create_oval(20, 20, 50, 35, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.grid(row = 3, column = 0)
     
-    def cross(self, col, canvas = None):
+    """
+    _cross() creates a cross, filled with the given colour, onto a canvas.
+    """
+    def _cross(self, col, canvas = None):
         points = [20, 30, 30, 30, 30,20, 40, 20, 40, 30, 50, 30, 50, 40, 40, 40, 40, 50, 30, 50, 30, 40, 20, 40]
         if canvas is None:
-            can = self.canvas
+            can = self._canvas
         else:
             can = canvas
         can.create_polygon(points, outline="black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.grid(row = 3, column = 0)
 
-    def semicircle(self, col, canvas = None):
+    """_semicircle() creates a semicircle, filling it with the given colour,
+    using a canvas."""
+    def _semicircle(self, col, canvas = None):
         if canvas is None:
-            can = self.canvas
+            can = self._canvas
         else:
             can = canvas
         can.create_arc(20, 24, 50, 54, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.grid(row = 3, column = 0)
 
+    """
+    create_shape() is called by another class, creating the appropriate shape
+    onto the canvas that is given.
+    """
     def create_shape(self, canvas):
-        if self.play_shape[0] == "triangle":
-            self.triangle(self.play_shape[1], canvas)
-        elif self.play_shape[0] == "oval":
-            self.oval(self.play_shape[1], canvas)
-        elif self.play_shape[0] == "cross":
-            self.cross(self.play_shape[1], canvas)
+        if self._play_shape[0] == "triangle":
+            self._triangle(self._play_shape[1], canvas)
+        elif self._play_shape[0] == "oval":
+            self._oval(self._play_shape[1], canvas)
+        elif self._play_shape[0] == "cross":
+            self._cross(self._play_shape[1], canvas)
         else:
-            self.semicircle(self.play_shape[1], canvas)
+            self._semicircle(self._play_shape[1], canvas)

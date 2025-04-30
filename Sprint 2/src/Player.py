@@ -1,13 +1,13 @@
 """
-<<Class description>>
+Player is a class which represents each player in Santorini. It keeps track of
+its own workers, its god card (if it has one), its player number and shape.
 
-Created by: 
-Date last updated: 
+Created by: Carissa Khong, 33111065
+Date last updated: 30/04/2025
 
 """
 
 import tkinter as tk
-from tkinter import messagebox
 import PlayerShape as ps
 
 class Player:
@@ -18,11 +18,16 @@ class Player:
         self.workers = []
         self.god_card = None
 
+    """get_shape() returns the shape the player has chosen."""
     def get_shape(self):
         if len(self._shape)>0:
             return self._shape[0]
         return self._shape
     
+    """
+    set_shape() is used to let the player set their shape. It creates a new
+    window, where the player can choose their shape.
+    """
     def set_shape(self, window):
         shape_window = tk.Toplevel(window)
         shape_window.title(f"Player {self.play_num + 1}'s Shape Choice")
@@ -33,14 +38,20 @@ class Player:
         labelInstr.grid(pady = (10, 0), padx = (20, 0))
         ps.PlayerShape(shape_window, self._shape)
 
+    """get_number() returns the player's player number."""
     def get_number(self):
         return self.play_num
     
+    """get_workers() returns the player's worker list."""
     def get_workers(self):
         return self.workers
     
+    """get_god_card() returns the player's god card."""
     def get_god_card(self):
         return self.god_card
     
+    """
+    set_god_card() allows the player to assign its god card to the given value.
+    """
     def set_god_card(self, god_card):
         self.god_card = god_card
