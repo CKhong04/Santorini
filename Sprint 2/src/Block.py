@@ -1,7 +1,8 @@
 """
-<<Class description>>
+Block is class the represents the blocks that are built by workers during turns
 
 Created by: Chaitsee Mankad, 33110301
+Updated by: 
 Date last updated: 30/04/2025
 
 """
