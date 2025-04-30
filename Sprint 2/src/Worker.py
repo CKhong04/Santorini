@@ -53,13 +53,15 @@ class Worker:
 
                 # check the new coordinates are within bounds of the game board
                 # how to access game board coords?
-                if 0 <= check_row < len(self._board.get_coordinate()) and 0 <= check_col < len(self._board.get_coordinate()[0]):
-                    neighbor = self._board.get_coordinate()[check_row][check_col]  # Get the neighboring coordinate
+                if 0 <= check_row < self._board.board_size and 0 <= check_col < self._board.board_size:
+                    neighbor = self._board.get_coordinate(check_row, check_col)  # Get the neighboring coordinate
 
-                    # Check if the coordinate is unoccupied by a worker and not blocked by a tower
-                    # how to check if has dome
-                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False and neighbor.get_tower().get_has_dome() == True:
+                    # Check if the coordinate is unoccupied by a worker and not blocked by a domed tower
+                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False:
                         valid_build_list.append((check_row, check_col))
+                    elif neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == True:
+                        if neighbor.get_tower().get_has_dome() == False:
+                            valid_build_list.append((check_row, check_col))                        
     
     def get_coordinate(self):
         return self._coord
