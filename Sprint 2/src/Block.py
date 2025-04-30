@@ -1,8 +1,8 @@
 """
 <<Class description>>
 
-Created by: 
-Date last updated: 
+Created by: Chaitsee Mankad, 33110301
+Date last updated: 30/04/2025
 
 """
 
