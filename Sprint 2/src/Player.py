@@ -14,14 +14,14 @@ class Player:
     
     def __init__(self, play_num):
         self.play_num = play_num
-        self.__shape = []
+        self._shape = []
         self.workers = []
         self.god_card = None
 
     def get_shape(self):
-        if len(self.__shape)>0:
-            return self.__shape[0]
-        return self.__shape
+        if len(self._shape)>0:
+            return self._shape[0]
+        return self._shape
     
     def set_shape(self, window):
         shape_window = tk.Toplevel(window)
@@ -31,7 +31,7 @@ class Player:
         #Create label to tell player what to do
         labelInstr = tk.Label(shape_window, text = f"Player {self.play_num + 1}, please choose a shape and colour:")
         labelInstr.grid(pady = (10, 0), padx = (20, 0))
-        ps.PlayerShape(shape_window, self.__shape)
+        ps.PlayerShape(shape_window, self._shape)
 
     def get_number(self):
         return self.play_num

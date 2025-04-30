@@ -15,45 +15,45 @@ import tkinter as tk
 
 class Coordinate:
     def __init__(self, i, j, button: tk.Button):
-        self.__row = i
-        self.__column = j
-        self.__worker_occupied = False
-        self.__tower_occupied = False
-        self.__tower = None
-        self.__button = button
+        self._row = i
+        self._column = j
+        self._worker_occupied = False
+        self._tower_occupied = False
+        self._tower = None
+        self._button = button
 
     """
     get_worker_occupied returns True where there is a worker and False where
     there is no worker on the Coordinate.
     """
     def get_worker_occupied(self):
-        return self.__worker_occupied
+        return self._worker_occupied
 
-    """set_worker_occupied() sets the value of __worker_occupied."""
+    """set_worker_occupied() sets the value of _worker_occupied."""
     def set_worker_occupied(self, val: bool):
-        self.__worker_occupied = val
+        self._worker_occupied = val
 
     """get_coordinate() returns the location of the Coordinate."""
     def get_coordinate(self):
-        return (self.__row, self.__column)
+        return (self._row, self._column)
 
     """get_tower_occupied() returns whether a Tower occupies the Coordinate."""
     def get_tower_occupied(self):
-        return self.__tower_occupied
+        return self._tower_occupied
 
     """
-    set_tower_occupied() sets the value of __tower_occupied, as well as the
-      __tower attribute.
+    set_tower_occupied() sets the value of _tower_occupied, as well as the
+      _tower attribute.
     """
     def set_tower_occupied(self, val: bool, tower: tow = None):
         if val:
-            self.__tower_occupied = val
-            self.__tower = tower
+            self._tower_occupied = val
+            self._tower = tower
 
     """get_tower() returns the tower located on the Coordinate."""
     def get_tower(self):
-        return self.__tower
+        return self._tower
     
     """get_button() returns its associated button."""
     def get_button(self):
-        return self.__button
+        return self._button

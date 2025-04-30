@@ -17,31 +17,31 @@ import PlayerShape as ps
 class Worker:
 
     def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
-        self.__coord = coordinate
-        self.__shape = shape
+        self._coord = coordinate
+        self._shape = shape
         self.window = window
-        self.__canvas = canvas
+        self._canvas = canvas
 
         self.place_worker()
 
     def place_worker(self):
-        shape = ps.PlayerShape(self.window, self.__shape, self.__canvas)
-        shape.create_shape(self.__canvas)
-        self.__coord.set_worker_occupied(True)
+        shape = ps.PlayerShape(self.window, self._shape, self._canvas)
+        shape.create_shape(self._canvas)
+        self._coord.set_worker_occupied(True)
     
     def valid_move(self):
         pass
 
-    def __valid_build(self):
+    def _valid_build(self):
         # coordinate occupied by worker
         # coordinate more than one block away
         valid_build_list = []
         
-        row, col = self.__cord.get_coordinate()
+        row, col = self._cord.get_coordinate()
         
         # # tower has three levels and dome
-        # if self.__coord.get_tower_occupied() == True:
-        #     self.__coord.get_tower().get_has_dome == True
+        # if self._coord.get_tower_occupied() == True:
+        #     self._coord.get_tower().get_has_dome == True
         
 
         # Loop through all the surrounding grid centered around the current position
@@ -61,7 +61,7 @@ class Worker:
                         valid_build_list.append((check_row, check_col))
     
     def get_coordinate(self):
-        return self.__coord
+        return self._coord
     
     def set_coordinate(self, coordinate: Coordinate):
-        self.__coord = coordinate
+        self._coord = coordinate

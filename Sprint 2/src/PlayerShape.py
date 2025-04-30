@@ -12,7 +12,7 @@ import tkinter as tk
 from tkinter import messagebox
 import colours as c
 
-class PlayerShape(tk.Frame):
+class PlayerShape():
     
     def __init__(self, window, play_shape, canvas = None):
         self.window = window
