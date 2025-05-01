@@ -19,6 +19,7 @@ import Player as p
 import random as r
 import Worker as w
 import colours as c
+import Turn as t
 
 class SantoriniGame():
     def __init__(self):
@@ -53,7 +54,11 @@ class SantoriniGame():
         #Create the players
         self._create_players()
 
-        self.window.mainloop()
+        self._run()
+
+        
+
+
 
     """A private method to create the players for the game."""
     def _create_players(self):
@@ -148,7 +153,13 @@ class SantoriniGame():
 
     """Includes logic to run the entire game."""
     def _run(self):
-        pass
+        for player in self._players:
+            t.Turn(self.window, player, self._board) 
+
 
 if __name__ == "__main__":
-    SantoriniGame()
+    game = SantoriniGame()
+    game.window.mainloop()
+    while True:
+        game._run()
+        game.window.mainloop()

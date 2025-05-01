@@ -55,3 +55,6 @@ class Player:
     """
     def set_god_card(self, god_card):
         self.god_card = god_card
+
+    def get_player_num(self):
+        return self.play_num
