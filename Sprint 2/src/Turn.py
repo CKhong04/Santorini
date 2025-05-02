@@ -14,7 +14,7 @@ import Coordinate
 import Player as p
 from Conditions import LoseCondition as lc
 
-import Behaviour.Build as b 
+from Behaviour import Build as b 
 
 class Turn:
     
@@ -27,7 +27,7 @@ class Turn:
         self._player = player
         self._window = window
         self._game_board = game_board
-        self._power_status = None
+        self._power_status = power_status
 
     def select_worker(self):
         self._selected_worker = None
@@ -133,12 +133,12 @@ class Turn:
         return neighbours
     
  
-    def _valid_build(self):
+    def get_valid_build(self):
         # coordinate occupied by worker
         # coordinate more than one block away
         valid_build_list = []
         
-        row, col = self._cord.get_coordinate()
+        row, col = self._curr_coordinate.get_coordinate()
         
         # # tower has three levels and dome
         # if self._coord.get_tower_occupied() == True:
@@ -154,7 +154,7 @@ class Turn:
 
                 # check the new coordinates are within bounds of the game board
                 # how to access game board coords?
-                if 0 <= check_row < self._game_board.board_size and 0 <= check_col < self._board.board_size:
+                if 0 <= check_row < self._game_board.board_size and 0 <= check_col < self._game_board.board_size:
                     neighbor = self._game_board.get_coordinate(check_row, check_col)  # Get the neighboring coordinate
 
                     # Check if the coordinate is unoccupied by a worker and not blocked by a domed tower
