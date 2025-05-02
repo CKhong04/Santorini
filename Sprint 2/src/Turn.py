@@ -10,16 +10,13 @@ Date last updated: 02/05/2025
 import tkinter as tk
 from tkinter import messagebox
 
-import Coordinate
-import Player as p
 from Conditions import LoseCondition as lc
 
 from Behaviour import Build as b 
 
 class Turn:
     
-    def __init__(self, window, player, game_board, waiting, power_status):
-    def __init__(self, window, player, game_board, waiting, power_status):
+    def __init__(self, window, player, game_board, power_status: bool, wait_var: tk.IntVar):
         
         self._valid_coordinates = [] # ahhh is this for which it can be built or moved to???
         self._selected_coordinate = None # type Coordinate
@@ -28,8 +25,8 @@ class Turn:
         self._player = player
         self._window = window
         self._game_board = game_board
-        self._waiting = waiting
         self._power_status = power_status
+        self._waiting = wait_var
 
     def select_worker(self):
         self._selected_worker = None
@@ -66,9 +63,6 @@ class Turn:
 
             if self._selected_worker is None:
                 return
-
-            #if self.selected_worker is None:
-                #return
             
             # select coordinate to move to
             label.configure(text="Please choose a coordinate to move to")
@@ -77,13 +71,15 @@ class Turn:
             # no valid moves 
             if movable_coordinates is None:
                 messagebox.showinfo("No valid moves", "This worker has no valid moves")
-
+                return
             # valid moves
             else:
+                #Wait until a new button has been clicked
+                self._window.wait_variable(self.waiting)
                 # for now ignoring god cards 
 
 
-                # select valid coordiante to move to
+                # select valid coordinate to move to
                 new_coordinate = self._game_board.get_selected_coordinate()
                 if new_coordinate in movable_coordinates:
                     
@@ -95,10 +91,6 @@ class Turn:
                     self.select_worker.place_worker(new_coordinate)
 
                     return self._game_board.get_selected_coordinate()
-                
-                    return self.game_board.get_selected_coordinate()
-            
-            self._window.wait_variable(self.waiting) # is this right??
 
 
     
@@ -117,22 +109,26 @@ class Turn:
 
     def get_valid_moves(self):
         neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+        temp = []
         for i in range(len(neighbours)):
             nb = neighbours[i]
             #If a worker is already on the coordinate, cannot move there
             if nb.get_worker_occupied():
-                neighbours.pop(i)
+                continue
             #Both the neighbour and current coordinate have towers on them
             elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
                 #Check if the neighbouring tower is two or more levels above the current.
                     if len(nb.get_tower()) > len(self._curr_coordinate.get_tower() + 1):
-                        neighbours.pop(i)
+                        continue
             #Only the neighbouring coordinate has a tower
             elif nb.get_tower_occupied():
                 if len(nb.get_tower()) >= 2:
-                    neighbours.pop(i)
-        self._selected_worker.set_valid_moves(neighbours)
-        return neighbours
+                    continue
+            #Everything else can be appended
+            else:
+                temp.append(nb)
+        self._selected_worker.set_valid_moves(temp)
+        return temp
     
  
     def get_valid_build(self):
