@@ -21,6 +21,8 @@ class Worker:
         self._coord.set_canvas(canvas)
         self._shape = shape
         self.window = window
+        self._valid_moves = []
+        self._valid_builds = []
 
         self._place_worker()
 
@@ -98,3 +100,19 @@ class Worker:
     """set_coordinate() sets the workers coordinate to the given value."""
     def set_coordinate(self, coordinate: Coordinate):
         self._coord = coordinate
+
+    """get_valid_moves() returns the list of valid moves for the worker."""
+    def get_valid_moves(self):
+        return self._valid_moves
+
+    """set_valid_moves() changes the list of valid moves to the input."""
+    def set_valid_moves(self, moves: list):
+        self._valid_moves = moves
+    
+    """get_valid_builds() returns the list of valid builds for the worker."""
+    def get_valid_builds(self):
+        return self._valid_builds
+
+    """set_valid_builds() changes the list of valid builds to the input."""
+    def set_valid_builds(self, builds: list):
+        self._valid_builds = builds

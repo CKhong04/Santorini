@@ -5,7 +5,7 @@ the case, the player's number should be returned, which will cause the game to
 end. Otherwise, it should return False.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 30/04/2025
+Date last updated: 02/05/2025
 """
 
 class LoseCondition:
@@ -19,7 +19,9 @@ class LoseCondition:
     def check_lose(self, workers: list):
         for worker in workers:
             #If the list of valid moves is not empty, the player has not lost.
-            if len(worker.valid_move()) > 0:
+            if len(worker.get_valid_moves) > 0:
+                return False
+            elif len(worker.get_valid_builds) > 0:
                 return False
         #If the early exit condition is not satisfied, the player has lost.
         return self.player_num

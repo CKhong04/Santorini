@@ -12,7 +12,7 @@ from tkinter import messagebox
 
 import Coordinate
 import Player as p
-import LoseCondition as lc
+from Conditions import LoseCondition as lc
 
 class Turn:
     
@@ -104,5 +104,6 @@ class Turn:
             elif nb.get_tower_occupied():
                 if len(nb.get_tower()) >= 2:
                     neighbours.pop(i)
+        self.selected_worker.set_valid_moves(neighbours)
         return neighbours
     
