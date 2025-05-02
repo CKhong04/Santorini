@@ -4,26 +4,29 @@ It includes logic to create the board.
 
 Created by: Carissa Khong, 33111065
 Updated by: 
-Date last updated: 30/04/2025
+Date last updated: 02/05/2025
 
 """
 
 import tkinter as tk
 import Coordinate as c
 import colours
+import random as r
 
 class GameBoard:
 
     """
     When GameBoard is instantiated, its board size and empty coordinate list
-    should be established. The window where it exists is also passed used.
+    should be established. The window where it exists is also passed through.
     """
-    def __init__(self, board_size, window):
+    def __init__(self, board_size, window, waiting: tk.IntVar):
         #Class variables
 
         self.board_size = board_size
         self._coordinate = [[] for _ in range(board_size)]
         self.window = window
+        self.selected_coordinate = None
+        self.waiting = waiting
 
         #Generate the board
         self._create_coordinates()
@@ -40,12 +43,12 @@ class GameBoard:
                                                             font=('Arial', 24),
                                                             width=4,
                                                             height = 2,
-                                                            bg = colours.EMPTY_SQUARE_COLOUR
-                                                            ))) #Button programming to be added)
-        #Use the grid structure for all of the buttons so they can be used.
+                                                            bg = colours.EMPTY_SQUARE_COLOUR,
+                                                            command=lambda button = i*self.board_size+j: self._choose_btn_logic(button))
+                                                            ))
         for row in range(self.board_size):
             for col in range(self.board_size):
-                self._coordinate[row][col].get_button().grid(row=row + 1, column=col)
+                self._coordinate[row][col].get_button().grid(row=row + 2, column=col)
     
     """get_coordinate() is a getter which returns the specified coordinate."""
     def get_coordinate(self, i, j):
@@ -56,3 +59,19 @@ class GameBoard:
     """
     def get_all_coordinates(self):
         return self._coordinate
+    
+    def get_selected_coordinate(self):
+        return self.selected_coordinate
+    
+    def set_selected_coordinate(self, coordinate):
+        self.selected_coordinate = coordinate
+
+    def _choose_btn_logic(self, id):
+        while True:
+            num = r.randint(0, 5)
+            if self.waiting.get() !=num:
+                self.waiting.set(num)
+                break
+        i = id // self.board_size
+        j = id % self.board_size
+        self.set_selected_coordinate(self.get_coordinate(i,j))

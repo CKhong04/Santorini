@@ -28,15 +28,38 @@ class Worker:
     _place_worker() is a private method that calls the create_shape method of
     the PlayerShape class, setting the coordinate to say it has a worker on it.
     """
+    
+    def remove_worker(self, old_coordinate):
+        # remove worker from old coordinate
+        old_coordinate.set_worker_occupied(False)
+        old_coordinate._canvas.delete()
+
+    
     def _place_worker(self):
         shape = ps.PlayerShape(self.window, self._shape, self._coord.get_canvas())
         shape.create_shape(self._coord.get_canvas())
         self._coord.set_worker_occupied(True)
     
     def valid_move(self):
-        pass
+        valid_move_list = []
 
-    def _valid_build(self):
+        for i in [-1,1]:
+            for j in [-1,1]:
+                check_row, check_col = self._coord.get_coordinate()[0] + i, self._coord.get_coordinate()[1] + j
+
+                # check the new coordinates are within bounds of the game board
+                if 0 <= check_row < len(game_board) and 0 <= check_col < len(game_board[0]):
+                    neighbor = game_board[check_row][check_col]
+
+                    if neighbor.get_worker_occupied() == False:
+                        # Check if the tower height is less than or equal to the current worker's tower height + 1
+                        if neighbor.get_tower().get_height() <= self._coord.get_tower().get_height() + 1:
+                            valid_move_list.append((check_row, check_col))
+
+        return valid_move_list
+
+
+    def _valid_build(self, game_board):
         # coordinate occupied by worker
         # coordinate more than one block away
         valid_build_list = []
@@ -49,8 +72,10 @@ class Worker:
         
 
         # Loop through all the surrounding grid centered around the current position
-        for i in [-1, 1]: 
-            for j in [-1, 1]:
+        for i in [-1,0, 1]: 
+            for j in [-1,0, 1]:
+                if i == 0 and j == 0:
+                    continue  # Skip current tile
 
                 check_row, check_col = row + i, col + j
 
