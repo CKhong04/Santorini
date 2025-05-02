@@ -15,16 +15,17 @@ import Dome as d
 import Block as b
 import Tower as t
 import Player
+import GameBoard
 
 class Build:
-    def __init__(self, selected_coord: Coordinate, player: Player, board):
+    def __init__(self, selected_coord: Coordinate, player: Player, board: GameBoard):
         self.selected_coord = selected_coord #coordinate being built on
         self.player = player
         self._board = board
 
         self.click_count = 0
-        self.row, self.col = selected_coord
-        self._board.get_coordinate[self.row, self.col]
+        self.row, self.col = selected_coord.get_coordinate()
+        # self._board.get_coordinate[self.row, self.col]
 
         self.levels = {
             1: "#D3D3D3",  # Light Gray
@@ -49,16 +50,16 @@ class Build:
                 self.selected_coord.get_tower.set_has_dome(True)
                 visual_rep = ""
                 
-                self._board.get_coordinate[self.row][self.col].config(bg=self.levels[self.click_count], text=visual_rep)
+                self._board.get_coordinate(self.row,self.col).config(bg=self.levels[self.click_count], text=visual_rep)
                             
-                canvas = tk.Canvas(self._board.get_coordinate[self.row][self.col], width=60, height=60, bg=self.levels[self.click_count], highlightthickness=0)
+                canvas = tk.Canvas(self._board.get_coordinate(self.row, self.col), width=60, height=60, bg=self.levels[self.click_count], highlightthickness=0)
                 canvas.place(relx=0.5, rely=0.5, anchor="center")
                 canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
 
             else:
                 tower_list.append(b.Block(self.selected_coord, len(tower_list)+1))
                 visual_rep = "* " * self.click_count 
-                self._board.get_coordinate[self.row][self.col].config(bg=self.levels[self.click_count], text=visual_rep) 
+                self._board.get_coordinate(self.row, self.col).config(bg=self.levels[self.click_count], text=visual_rep) 
 
         elif self.selected_coord.get_tower_occupied() == False:
             t.Tower(self.selected_coord).get_block_list().append(b.Block(self.selected_coord, 1))
