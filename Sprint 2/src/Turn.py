@@ -113,8 +113,8 @@ class Turn:
                     neighbours.pop(i)
         self._selected_worker.set_valid_moves(neighbours)
         return neighbours
-
-
+    
+ 
     def _valid_build(self):
         # coordinate occupied by worker
         # coordinate more than one block away
