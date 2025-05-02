@@ -31,41 +31,54 @@ class Turn:
 
     def select_worker(self):
         self._selected_worker = None
+        
+        # check if the coordinate has a worker on it
         if not self._curr_coordinate.get_worker_occupied():
             messagebox.showinfo("No worker selected", "Please select a worker to move")
             return
+       
         for worker in self._player.get_workers():
             if worker.get_coordinate() == self._curr_coordinate:
                 self._selected_worker = worker
         if self._selected_worker is None:
             messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
-    def move(self):
+    def move(self,label):
+        # check if the players workers can move (ie. lose condition)
         game_lost = lc.LoseCondition(self._player.get_player_num())
+        
+        # game lost - no valid moves
         if game_lost == self._player.get_player_num():
             messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
             return (self._player.get_player_num(), "Lose")
 
+        # game continues
         else:
+            # select worker to move
+            label.configure(text="Please choose a worker to move")
+            
+            self.window.wait_variable(self.waiting) # wait until worker is selected
+
             self._curr_coordinate = self._game_board.get_selected_coordinate()
-        #get worker and valid move coordinates
             self.select_worker()
 
             if self._selected_worker is None:
                 return
+
+            #if self.selected_worker is None:
+                #return
             
+            # select coordinate to move to
+            label.configure(text="Please choose a coordinate to move to")
             movable_coordinates = self.get_valid_moves()
-        
+
+            # no valid moves 
             if movable_coordinates is None:
                 messagebox.showinfo("No valid moves", "This worker has no valid moves")
 
+            # valid moves
             else:
-                
-            # for now ignoring god cards 
-            
-                #print("Select a coordinate to move to")
-                
-                # check losing condition
+                # for now ignoring god cards 
 
 
                 # select valid coordiante to move to
@@ -81,6 +94,11 @@ class Turn:
 
                     return self._game_board.get_selected_coordinate()
                 
+                    return self.game_board.get_selected_coordinate()
+            
+            self.window.wait_variable(self.waiting) # is this right??
+
+
     
     def build(self):
         # call build class
