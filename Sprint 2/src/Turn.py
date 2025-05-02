@@ -34,8 +34,7 @@ class Turn:
     def select_coordinate(self):
         pass
 
-    def move(self):
-        
+    def move(self, label: tk.Label):
         game_lost = lc.LoseCondition(self.player.get_player_num())
         if game_lost == self.player.get_player_num():
             messagebox.showinfo(f"Player {self.player.get_player_num() + 1} Loses!", f"Player {self.player.get_player_num()+1} has lost the game!")
@@ -44,8 +43,8 @@ class Turn:
         else:
         #get worker and valid move coordinates
             #print("Select a worker to move")
-            
-            #self.selected_coordinate = self.player.get_workers()[0].get_coordinate() # debugging purposes
+            label.configure(text="Select a worker to move.")
+            self.selected_coordinate = self.player.get_workers()[0].get_coordinate() # debugging purposes
             
             self.select_worker()
             
@@ -92,4 +91,6 @@ class Turn:
         pass
 
     def get_valid_moves(self):
-        self.selected_worker
+        self.selected_coordinate.get_neighbours(self.game_board)
+        #Check if these coordinates already have a worker on them or a tower that's too tall.
+    

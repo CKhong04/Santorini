@@ -46,7 +46,7 @@ class GameBoard:
                                                             ))) 
         for row in range(self.board_size):
             for col in range(self.board_size):
-                self._coordinate[row][col].get_button().grid(row=row + 1, column=col)
+                self._coordinate[row][col].get_button().grid(row=row + 2, column=col)
     
     """get_coordinate() is a getter which returns the specified coordinate."""
     def get_coordinate(self, i, j):

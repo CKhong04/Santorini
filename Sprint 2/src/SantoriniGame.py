@@ -47,6 +47,10 @@ class SantoriniGame():
         self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 3, font=("Arial", 18, "bold"))
         self.lbl_game_information.grid(row = 0, column = 0, columnspan = self._board_size)
 
+        #Create label to give additional information to players
+        self.lbl_turn_info = tk.Label(self.window, text = "", font = ("Arial", 14))
+        self.lbl_turn_info.grid(row = 1, column = 0, columnspan=self._board_size)
+
         #Create buttons for creating player shapes
         self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
         self.btn_player_shape.grid(row = self._board_size + 2 , column = 0, columnspan = self._board_size)
@@ -76,7 +80,7 @@ class SantoriniGame():
         if self._counter  == self._num_players and len(self._players[self._counter - 1].get_shape()) != 0:
             self.btn_player_shape.destroy()
             self.btn_workers_place = tk.Button(self.window, text = "Click to place workers.", command = self._place_workers)
-            self.btn_workers_place.grid(row=self._board_size + 2, column = 0, columnspan = self._board_size)
+            self.btn_workers_place.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
             return
 
         #Check if the player before (if there is one) has successfully chosen a
@@ -157,7 +161,7 @@ class SantoriniGame():
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 turn = t.Turn(self.window, player, self._board)
-                move = turn.move()
+                move = turn.move(self.lbl_turn_info)
                 if move is not None and len(move) == 2:
                     self._change_game_status(move)
                 build = turn.build()
