@@ -21,6 +21,7 @@ class Turn:
         self.__valid_coordinates = [] # ahhh is this for which it can be built or moved to???
         self.selected_coordinate = None # type Coordinate
         self.selected_worker = None
+        self.curr_coordinate = None
         self.player = player
         self.window = window
         self.game_board = game_board
@@ -42,7 +43,6 @@ class Turn:
 
         else:
         #get worker and valid move coordinates
-            #print("Select a worker to move")
             label.configure(text="Select a worker to move.")
             self.selected_coordinate = self.player.get_workers()[0].get_coordinate() # debugging purposes
             
@@ -91,6 +91,15 @@ class Turn:
         pass
 
     def get_valid_moves(self):
-        self.selected_coordinate.get_neighbours(self.game_board.get_all_coordinates())
+        neighbours = self.selected_coordinate.get_neighbours(self.game_board.get_all_coordinates())
+        for i in range(len(neighbours)):
+            nb = neighbours[i]
+            #If a worker is already on the coordinate, cannot move there
+            if nb.get_worker_occupied():
+                neighbours.pop(i)
+            elif nb.get_tower_occupied():
+
+                if len(nb.get_tower())== 1:
+                    pass
         #Check if these coordinates already have a worker on them or a tower that's too tall.
     

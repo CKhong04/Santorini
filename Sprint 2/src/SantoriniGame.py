@@ -25,7 +25,7 @@ class SantoriniGame():
     def __init__(self):
         #Default values for variables are given below. For extension, these may
         # be defined through user input.
-        self._num_players = 1
+        self._num_players = 2
         self._board_size = 5
         self._list_gods = [a.Artemis(), d.Demeter()]
         self._used_gods = []
@@ -34,14 +34,16 @@ class SantoriniGame():
         self._num_workers = 2
         self._coordinates_used = []
         self._board = None
+        self._first_turn = True
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
         self.window.title("Santorini")
-        self.window.geometry('800x600')
-
+        self.window.geometry('600x600')
+        
+        self.waiting = tk.IntVar(self.window)
         #Create the game board
-        self._create_board(self.window)
+        self._create_board(self.window, self.waiting)
 
         #Create label to tell players what to do
         self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 3, font=("Arial", 18, "bold"))
@@ -99,8 +101,8 @@ class SantoriniGame():
     _create_board() is a private method to create the board, initialising a new
     instance of GameBoard.
     """
-    def _create_board(self, window):
-        self._board = gb.GameBoard(self._board_size, window)
+    def _create_board(self, window, wait):
+        self._board = gb.GameBoard(self._board_size, window, wait)
 
     """
     _place_workers() is a private method, allowing the players' workers to be
@@ -160,9 +162,16 @@ class SantoriniGame():
 
     """Includes logic to run the entire game."""
     def _run(self):
+        if self._first_turn:
+            self.btn_start_game.destroy()
+            self._first_turn = False
+            #Create 'quit' button
+            self.btn_quit = tk.Button(self.window, text="Click to quit", command=self.quit)
+            self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
         while True:
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
+                self.window.wait_variable(self.waiting)
                 turn = t.Turn(self.window, player, self._board)
                 move = turn.move(self.lbl_turn_info)
                 if move is not None and len(move) == 2:
@@ -188,5 +197,10 @@ class SantoriniGame():
             else:
                 messagebox.showinfo(f"Player {player_num+1} Wins!", f"Congratulations Player {player_num+1}! You have won!")
                 exit
+
+    def quit(self):
+        messagebox.showinfo("Bye!", "Thank you for playing Santorini!")
+        self.window.destroy()
+
 if __name__ == "__main__":
     SantoriniGame()

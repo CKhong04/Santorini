@@ -78,7 +78,7 @@ class Coordinate:
         for nx in range(self._row-1, self._row+2):
             for ny in range(self._column - 1, self._column + 2):
                 if self._check_neighbour_conditions(nx, ny, max_x, max_y):
-                    neighbours.append((nx, ny))
+                    neighbours.append((coordinates[nx][ny]))
         return neighbours
     
     """

@@ -11,20 +11,22 @@ Date last updated: 02/05/2025
 import tkinter as tk
 import Coordinate as c
 import colours
+import random as r
 
 class GameBoard:
 
     """
     When GameBoard is instantiated, its board size and empty coordinate list
-    should be established. The window where it exists is also passed used.
+    should be established. The window where it exists is also passed through.
     """
-    def __init__(self, board_size, window):
+    def __init__(self, board_size, window, waiting):
         #Class variables
 
         self.board_size = board_size
         self._coordinate = [[] for _ in range(board_size)]
         self.window = window
         self.selected_coordinate = None
+        self.waiting = waiting
 
         #Generate the board
         self._create_coordinates()
@@ -65,4 +67,5 @@ class GameBoard:
         self.selected_coordinate = coordinate
 
     def _choose_btn_logic(self, i, j):
+        self.waiting.set(r.randint(0, 40))
         self.set_selected_coordinate(self.get_coordinate(i,j))
