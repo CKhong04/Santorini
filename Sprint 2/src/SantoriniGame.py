@@ -4,8 +4,8 @@ It includes methods to create the game board and the beginning logic of the
 game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
-Updated by: 
-Date last updated: 30/04/2025
+Updated by: De-Arne Baker, 33106797
+Date last updated: 02/05/2025
 
 """
 
@@ -54,7 +54,7 @@ class SantoriniGame():
         #Create the players
         self._create_players()
 
-        self._run()
+        self.window.mainloop()
 
         
 
@@ -128,10 +128,10 @@ class SantoriniGame():
 
             #Call the method to assign a god card to each player.
             self._assign_god_card(num)
-            print()
         
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
+        self._run()
 
     """
     _assign_god_card() is a private method, used to randomly assign each
@@ -153,13 +153,33 @@ class SantoriniGame():
 
     """Includes logic to run the entire game."""
     def _run(self):
-        for player in self._players:
-            t.Turn(self.window, player, self._board) 
-
-
+        while True:
+            for player in self._players:
+                self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
+                turn = t.Turn(self.window, player, self._board)
+                move = turn.move()
+                if move is not None and len(move) == 2:
+                    self._change_game_status(move)
+                build = turn.build()
+                
+    """
+    _change_game_status() is a private method, which only gets called when,
+    on a turn, a player loses or wins. Then, the game is updated as appropriate.
+    """
+    def _change_game_status(self, action):
+        if action is not None and len(action) == 2:
+            player_num = self.action[0]
+            condition = self.action[1]
+            #Where a player has lost the game, remove them from the list.
+            if condition == "Lose":
+                self._players.pop(player_num)
+                #Only one player remains, celebrate them as a winner and exit the application.
+                if len(self._players) == 1:
+                    messagebox.showinfo(f"Player {self._players[0]+1} Wins!", f"Congratulations Player {self._players[0]+1}! You have won!")
+                    exit
+            #A player has won the game, create appropriate message box and exit the application.
+            else:
+                messagebox.showinfo(f"Player {player_num+1} Wins!", f"Congratulations Player {player_num+1}! You have won!")
+                exit
 if __name__ == "__main__":
-    game = SantoriniGame()
-    game.window.mainloop()
-    while True:
-        game._run()
-        game.window.mainloop()
+    SantoriniGame()

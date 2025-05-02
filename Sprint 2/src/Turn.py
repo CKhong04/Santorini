@@ -2,7 +2,8 @@
 <<Class description>>
 
 Created by: Chaitsee Mankad, 33110301
-Date last updated: 30/02/2025
+Updated by: De-arne Baker, 33106797 and Carissa Khong, 33111065
+Date last updated: 02/05/2025
 
 """
 
@@ -24,9 +25,6 @@ class Turn:
         self.window = window
         self.game_board = game_board
 
-        self.move()
-
-
     def select_worker(self):
         for worker in self.player.get_workers():
             if worker.get_coordinate() == self.selected_coordinate:
@@ -39,8 +37,9 @@ class Turn:
     def move(self):
         
         game_lost = lc.LoseCondition(self.player.get_player_num())
-        if game_lost == False:
-            print("You have lost the game")
+        if game_lost == self.player.get_player_num():
+            messagebox.showinfo(f"Player {self.player.get_player_num() + 1} Loses!", f"Player {self.player.get_player_num()+1} has lost the game!")
+            return (self.player.get_player_num(), "Lose")
 
         else:
         #get worker and valid move coordinates
