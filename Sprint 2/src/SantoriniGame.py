@@ -160,6 +160,10 @@ class SantoriniGame():
                 messagebox.showinfo(title=f"Player {player+1}'s god Card Info", message=f"Player {player+1} has been assigned {self._players[player].get_god_card().god_name}, whose power is:\n\n {self._players[player].get_god_card().get_power_description()}")
                 break
 
+    def _check_power(self, player):
+        self.power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._players[player].get_god_card().god_name} power on this turn? ")
+        return self.power_status
+
     """Includes logic to run the entire game."""
     def _run(self):
         if self._first_turn:

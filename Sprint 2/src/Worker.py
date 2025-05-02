@@ -13,10 +13,11 @@ import tkinter as tk
 from tkinter import messagebox
 import Coordinate
 import PlayerShape as ps
+import GameBoard
 
 class Worker:
 
-    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
+    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape, board: GameBoard):
         self._coord = coordinate
         self._coord.set_canvas(canvas)
         self._shape = shape
@@ -83,13 +84,16 @@ class Worker:
 
                 # check the new coordinates are within bounds of the game board
                 # how to access game board coords?
-                if 0 <= check_row < len(game_board) and 0 <= check_col < len(game_board[0]):
-                    neighbor = game_board[check_row][check_col]  # Get the neighboring coordinate
+                if 0 <= check_row < self._board.board_size and 0 <= check_col < self._board.board_size:
+                    neighbor = self._board.get_coordinate(check_row, check_col)  # Get the neighboring coordinate
 
-                    # Check if the coordinate is unoccupied by a worker and not blocked by a tower
-                    # how to check if has dome
-                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False and neighbor.get_tower().get_has_dome() == True:
+                    # Check if the coordinate is unoccupied by a worker and not blocked by a domed tower
+                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False:
                         valid_build_list.append((check_row, check_col))
+                    elif neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == True:
+                        if len(neighbor.get_tower().get_block_list()) <= 3 and neighbor.get_tower().get_has_dome() == False:
+                            valid_build_list.append((check_row, check_col))       
+        return valid_build_list                 
     
     """
     get_coordinate() returns the coordinate where the worker is currently on.

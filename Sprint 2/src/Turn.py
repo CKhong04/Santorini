@@ -81,12 +81,17 @@ class Turn:
 
     
     def build(self):
-        # while self.selected_coordinate is not in self.get_valid_moves
-            # select_coordinate()
-        # else
-            #
+        # call build class
+        b.Build(self.selected_coordinate, self._player, self._board)
+        # check if god card activated 
+        if self._power_status == False:
+            b.Build(self.selected_coordinate, self._player, self._board)
+        # call win condition after moving
 
-        pass
+        # win_cond = wc.WinCondition(self._player.get_number()).check_win()
+        # lose_cond = lc.LoseCondition(self._player.get_number()).check_lose()
+        # if win_cond != False and lose_cond != False:
+        #     messagebox.showinfo(title=f"Player {win_cond} Wins!", message=f"Player {win_cond} Wins!")
 
     def get_valid_moves(self):
         neighbours = self.curr_coordinate.get_neighbours(self.game_board.get_all_coordinates())

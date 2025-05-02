@@ -1,13 +1,26 @@
 """
-<<Class description>>
+Block is class the represents the blocks that are built by workers during turns
 
-Created by: 
-Date last updated: 
+Created by: Chaitsee Mankad, 33110301
+Updated by: 
+Date last updated: 30/04/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
 
+import Coordinate
+
 class Block:
-    print("Block")
+
+    def __init__(self, coordinate: Coordinate, block_level: int):
+        self._coord = coordinate
+        # self._shape = shape
+        # self.window = window
+        # self._canvas = canvas
+
+        self._block_level = block_level
+
+    def get_block_level(self):
+        return self._block_level
