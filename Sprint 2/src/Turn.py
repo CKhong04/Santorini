@@ -27,9 +27,15 @@ class Turn:
         self.game_board = game_board
 
     def select_worker(self):
+        self.selected_worker = None
+        if not self.curr_coordinate.get_worker_occupied():
+            messagebox.showinfo("No worker selected", "Please select a worker to move")
+            return
         for worker in self.player.get_workers():
             if worker.get_coordinate() == self.curr_coordinate:
                 self.selected_worker = worker
+        if self.selected_worker is None:
+            messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
     def move(self):
         game_lost = lc.LoseCondition(self.player.get_player_num())
@@ -41,36 +47,36 @@ class Turn:
             self.curr_coordinate = self.game_board.get_selected_coordinate()
         #get worker and valid move coordinates
             self.select_worker()
-            
+
             if self.selected_worker is None:
-                messagebox.showinfo("No worker selected", "Please select a worker to move")
-            else:
-                movable_coordinates = self.get_valid_moves()
+                return
             
-                if movable_coordinates is None:
-                   messagebox.showinfo("No valid moves", "This worker has no valid moves")
+            movable_coordinates = self.get_valid_moves()
+        
+            if movable_coordinates is None:
+                messagebox.showinfo("No valid moves", "This worker has no valid moves")
 
-                else:
-                    
-                # for now ignoring god cards 
+            else:
                 
-                    #print("Select a coordinate to move to")
+            # for now ignoring god cards 
+            
+                #print("Select a coordinate to move to")
+                
+                # check losing condition
+
+
+                # select valid coordiante to move to
+                new_coordinate = self.game_board.get_selected_coordinate()
+                if new_coordinate in movable_coordinates:
                     
-                    # check losing condition
+                    # remove worker off current coordinate
+                    self.select_worker.remove_worker(self.worker.get_coordinate())
 
+                    # set selected coordinate to the new coordinate
+                    self.worker.set_coordinate(new_coordinate)
+                    self.select_worker.place_worker(new_coordinate)
 
-                    # select valid coordiante to move to
-                    new_coordinate = self.game_board.get_selected_coordinate()
-                    if new_coordinate in movable_coordinates:
-                        
-                        # remove worker off current coordinate
-                        self.select_worker.remove_worker(self.worker.get_coordinate())
-
-                        # set selected coordinate to the new coordinate
-                        self.worker.set_coordinate(new_coordinate)
-                        self.select_worker.place_worker(new_coordinate)
-
-                        return self.game_board.get_selected_coordinate()
+                    return self.game_board.get_selected_coordinate()
 
 
     
