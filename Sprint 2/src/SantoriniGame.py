@@ -174,7 +174,7 @@ class SantoriniGame():
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 self.lbl_turn_info.configure(text="Please choose a worker to move")
-                turn = t.Turn(self.window, player, self._board, self._check_power)
+                turn = t.Turn(self.window, player, self._board, self._check_power,self.waiting,self.power_status)
                 while True:
                     #Hold play until self.waiting's value changes: This is linked to the game board's buttons.
                     #self.window.wait_variable(self.waiting)

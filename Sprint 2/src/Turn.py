@@ -19,6 +19,7 @@ from Behaviour import Build as b
 class Turn:
     
     def __init__(self, window, player, game_board, waiting, power_status):
+    def __init__(self, window, player, game_board, waiting, power_status):
         
         self._valid_coordinates = [] # ahhh is this for which it can be built or moved to???
         self._selected_coordinate = None # type Coordinate
