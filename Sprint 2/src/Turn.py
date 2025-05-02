@@ -89,15 +89,20 @@ class Turn:
         pass
 
     def get_valid_moves(self):
-        neighbours = self.selected_coordinate.get_neighbours(self.game_board.get_all_coordinates())
+        neighbours = self.curr_coordinate.get_neighbours(self.game_board.get_all_coordinates())
         for i in range(len(neighbours)):
             nb = neighbours[i]
             #If a worker is already on the coordinate, cannot move there
             if nb.get_worker_occupied():
                 neighbours.pop(i)
+            #Both the neighbour and current coordinate have towers on them
+            elif nb.get_tower_occupied() and self.curr_coordinate.get_tower_occupied():
+                #Check if the neighbouring tower is two or more levels above the current.
+                    if len(nb.get_tower()) > len(self.curr_coordinate.get_tower() + 1):
+                        neighbours.pop(i)
+            #Only the neighbouring coordinate has a tower
             elif nb.get_tower_occupied():
-
-                if len(nb.get_tower())== 1:
-                    pass
-        #Check if these coordinates already have a worker on them or a tower that's too tall.
+                if len(nb.get_tower()) >= 2:
+                    neighbours.pop(i)
+        return neighbours
     

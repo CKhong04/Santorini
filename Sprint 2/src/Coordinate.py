@@ -87,8 +87,6 @@ class Coordinate:
     """
     def _check_neighbour_conditions(self, ny, nx, max_x, max_y):
         conditions = [
-            0 <= self._row <= max_x,
-            0 <= self._column <= max_y,
             0 <= nx <= max_x,
             0 <= ny <= max_y,
             self._row != nx or self._column != ny
