@@ -35,6 +35,7 @@ class SantoriniGame():
         self._coordinates_used = []
         self._board = None
         self._first_turn = True
+        self.power_status = False
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -61,9 +62,6 @@ class SantoriniGame():
         self._create_players()
 
         self.window.mainloop()
-
-        
-
 
 
     """A private method to create the players for the game."""
