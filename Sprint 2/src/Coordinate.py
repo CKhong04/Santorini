@@ -5,7 +5,7 @@ The Coordinate class keeps track of its own location and whether it has a
 worker or tower on top of it.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 26/04/2025
+Date last updated: 02/05/2025
 
 """
 
@@ -21,6 +21,7 @@ class Coordinate:
         self._tower_occupied = False
         self._tower = None
         self._button = button
+        self._canvas = None
 
     """
     get_worker_occupied returns True where there is a worker and False where
@@ -57,3 +58,37 @@ class Coordinate:
     """get_button() returns its associated button."""
     def get_button(self):
         return self._button
+    
+    """get_canvas() returns the canvas on the Coordinate."""
+    def get_canvas(self):
+        return self._canvas
+    
+    """set_canvas() sets the value of self._canvas to the supplied canvas."""
+    def set_canvas(self, canvas):
+        self._canvas = canvas
+    
+    """
+    The get_neighbours() function assumes a rectangular board is used,
+    returning all of a given coordinates neighbours.
+    """
+    def get_neighbours(self, coordinates):
+        max_x = len(coordinates)-1
+        max_y = len(coordinates[0])-1
+        neighbours = []
+        for nx in range(self._row-1, self._row+2):
+            for ny in range(self._column - 1, self._column + 2):
+                if self._check_neighbour_conditions(nx, ny, max_x, max_y):
+                    neighbours.append((coordinates[nx][ny]))
+        return neighbours
+    
+    """
+    _check_neighbour_conditions() is a helper function to get_neighbours, which
+    checks five different conditions, only returning True where all are True.
+    """
+    def _check_neighbour_conditions(self, ny, nx, max_x, max_y):
+        conditions = [
+            0 <= nx <= max_x,
+            0 <= ny <= max_y,
+            self._row != nx or self._column != ny
+        ]
+        return all(conditions)
