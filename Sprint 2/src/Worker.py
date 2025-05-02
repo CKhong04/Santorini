@@ -13,11 +13,10 @@ import tkinter as tk
 from tkinter import messagebox
 import Coordinate
 import PlayerShape as ps
-import GameBoard
 
 class Worker:
 
-    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape, board: GameBoard):
+    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
         self._coord = coordinate
         self._coord.set_canvas(canvas)
         self._shape = shape
@@ -42,59 +41,8 @@ class Worker:
         shape = ps.PlayerShape(self.window, self._shape, self._coord.get_canvas())
         shape.create_shape(self._coord.get_canvas())
         self._coord.set_worker_occupied(True)
-    
-    def valid_move(self):
-        valid_move_list = []
-
-        for i in [-1,1]:
-            for j in [-1,1]:
-                check_row, check_col = self._coord.get_coordinate()[0] + i, self._coord.get_coordinate()[1] + j
-
-                # check the new coordinates are within bounds of the game board
-                if 0 <= check_row < len(game_board) and 0 <= check_col < len(game_board[0]):
-                    neighbor = game_board[check_row][check_col]
-
-                    if neighbor.get_worker_occupied() == False:
-                        # Check if the tower height is less than or equal to the current worker's tower height + 1
-                        if neighbor.get_tower().get_height() <= self._coord.get_tower().get_height() + 1:
-                            valid_move_list.append((check_row, check_col))
-
-        return valid_move_list
 
 
-    def _valid_build(self, game_board):
-        # coordinate occupied by worker
-        # coordinate more than one block away
-        valid_build_list = []
-        
-        row, col = self._cord.get_coordinate()
-        
-        # # tower has three levels and dome
-        # if self._coord.get_tower_occupied() == True:
-        #     self._coord.get_tower().get_has_dome == True
-        
-
-        # Loop through all the surrounding grid centered around the current position
-        for i in [-1,0, 1]: 
-            for j in [-1,0, 1]:
-                if i == 0 and j == 0:
-                    continue  # Skip current tile
-
-                check_row, check_col = row + i, col + j
-
-                # check the new coordinates are within bounds of the game board
-                # how to access game board coords?
-                if 0 <= check_row < self._board.board_size and 0 <= check_col < self._board.board_size:
-                    neighbor = self._board.get_coordinate(check_row, check_col)  # Get the neighboring coordinate
-
-                    # Check if the coordinate is unoccupied by a worker and not blocked by a domed tower
-                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False:
-                        valid_build_list.append((check_row, check_col))
-                    elif neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == True:
-                        if len(neighbor.get_tower().get_block_list()) <= 3 and neighbor.get_tower().get_has_dome() == False:
-                            valid_build_list.append((check_row, check_col))       
-        return valid_build_list                 
-    
     """
     get_coordinate() returns the coordinate where the worker is currently on.
     """
