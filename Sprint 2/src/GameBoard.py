@@ -4,7 +4,7 @@ It includes logic to create the board.
 
 Created by: Carissa Khong, 33111065
 Updated by: 
-Date last updated: 30/04/2025
+Date last updated: 02/05/2025
 
 """
 
@@ -42,8 +42,8 @@ class GameBoard:
                                                             width=4,
                                                             height = 2,
                                                             bg = colours.EMPTY_SQUARE_COLOUR,
-                                                            command=lambda: self.set_selected_coordinate(self.get_coordinate(i,j))
-                                                            ))) 
+                                                            command=lambda: self._choose_btn_logic(i, j))
+                                                            ))
         for row in range(self.board_size):
             for col in range(self.board_size):
                 self._coordinate[row][col].get_button().grid(row=row + 2, column=col)
@@ -63,3 +63,6 @@ class GameBoard:
     
     def set_selected_coordinate(self, coordinate):
         self.selected_coordinate = coordinate
+
+    def _choose_btn_logic(self, i, j):
+        self.set_selected_coordinate(self.get_coordinate(i,j))

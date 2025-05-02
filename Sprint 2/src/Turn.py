@@ -52,7 +52,7 @@ class Turn:
                 #messagebox.showinfo("No worker selected", "Please select a worker to move")
                 pass
             else:
-                movable_coordinates = self.selected_worker.get_valid_move(self.game_board)
+                movable_coordinates = self.get_valid_moves()
             
                 if movable_coordinates is None:
                    # messagebox.showinfo("No valid moves", "This worker has no valid moves")
@@ -91,6 +91,6 @@ class Turn:
         pass
 
     def get_valid_moves(self):
-        self.selected_coordinate.get_neighbours(self.game_board)
+        self.selected_coordinate.get_neighbours(self.game_board.get_all_coordinates())
         #Check if these coordinates already have a worker on them or a tower that's too tall.
     

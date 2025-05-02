@@ -25,7 +25,7 @@ class SantoriniGame():
     def __init__(self):
         #Default values for variables are given below. For extension, these may
         # be defined through user input.
-        self._num_players = 2
+        self._num_players = 1
         self._board_size = 5
         self._list_gods = [a.Artemis(), d.Demeter()]
         self._used_gods = []
@@ -135,7 +135,10 @@ class SantoriniGame():
         
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
-        self._run()
+        
+        #Create a "start game" button.
+        self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
+        self.btn_start_game.grid(row = self._board_size + 3, column = 0, columnspan=self._board_size)
 
     """
     _assign_god_card() is a private method, used to randomly assign each
