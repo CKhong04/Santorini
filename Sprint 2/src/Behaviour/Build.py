@@ -20,10 +20,12 @@ class Build:
     def __init__(self, selected_coord: Coordinate, player: Player, board):
         self.selected_coord = selected_coord #coordinate being built on
         self.player = player
-        self.board = board
+        self._board = board
 
         self.click_count = 0
-        self.row, self.col = selected_coord.get_coordinates()
+        self.row, self.col = selected_coord
+        self._board.get_coordinate[self.row, self.col]
+
         self.levels = {
             1: "#D3D3D3",  # Light Gray
             2: "#A9A9A9",  # Dark Gray
@@ -35,9 +37,9 @@ class Build:
         # check if existing tower
         # check tower height
 
-        self.click_count = self.board[self.row][self.col]
+        self.click_count = self._board[self.row][self.col]
         self.click_count += 1
-        self.board[self.row][self.col] = self.click_count
+        self._board[self.row][self.col] = self.click_count
 
 
         if self.selected_coord.get_tower_occupied() == True:
