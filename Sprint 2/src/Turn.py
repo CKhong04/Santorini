@@ -14,41 +14,44 @@ import Coordinate
 import Player as p
 from Conditions import LoseCondition as lc
 
+import Behaviour.Build as b 
+
 class Turn:
     
-    def __init__(self, window, player, game_board):
+    def __init__(self, window, player, game_board, power_status):
         
-        self.__valid_coordinates = [] # ahhh is this for which it can be built or moved to???
-        self.selected_coordinate = None # type Coordinate
-        self.selected_worker = None
-        self.curr_coordinate = None
-        self.player = player
-        self.window = window
-        self.game_board = game_board
+        self._valid_coordinates = [] # ahhh is this for which it can be built or moved to???
+        self._selected_coordinate = None # type Coordinate
+        self._selected_worker = None
+        self._curr_coordinate = None
+        self._player = player
+        self._window = window
+        self._game_board = game_board
+        self._power_status = None
 
     def select_worker(self):
-        self.selected_worker = None
-        if not self.curr_coordinate.get_worker_occupied():
+        self._selected_worker = None
+        if not self._curr_coordinate.get_worker_occupied():
             messagebox.showinfo("No worker selected", "Please select a worker to move")
             return
-        for worker in self.player.get_workers():
-            if worker.get_coordinate() == self.curr_coordinate:
-                self.selected_worker = worker
-        if self.selected_worker is None:
+        for worker in self._player.get_workers():
+            if worker.get_coordinate() == self._curr_coordinate:
+                self._selected_worker = worker
+        if self._selected_worker is None:
             messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
     def move(self):
-        game_lost = lc.LoseCondition(self.player.get_player_num())
-        if game_lost == self.player.get_player_num():
-            messagebox.showinfo(f"Player {self.player.get_player_num() + 1} Loses!", f"Player {self.player.get_player_num()+1} has lost the game!")
-            return (self.player.get_player_num(), "Lose")
+        game_lost = lc.LoseCondition(self._player.get_player_num())
+        if game_lost == self._player.get_player_num():
+            messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
+            return (self._player.get_player_num(), "Lose")
 
         else:
-            self.curr_coordinate = self.game_board.get_selected_coordinate()
+            self._curr_coordinate = self._game_board.get_selected_coordinate()
         #get worker and valid move coordinates
             self.select_worker()
 
-            if self.selected_worker is None:
+            if self._selected_worker is None:
                 return
             
             movable_coordinates = self.get_valid_moves()
@@ -66,7 +69,7 @@ class Turn:
 
 
                 # select valid coordiante to move to
-                new_coordinate = self.game_board.get_selected_coordinate()
+                new_coordinate = self._game_board.get_selected_coordinate()
                 if new_coordinate in movable_coordinates:
                     
                     # remove worker off current coordinate
@@ -76,16 +79,15 @@ class Turn:
                     self.worker.set_coordinate(new_coordinate)
                     self.select_worker.place_worker(new_coordinate)
 
-                    return self.game_board.get_selected_coordinate()
-
-
+                    return self._game_board.get_selected_coordinate()
+                
     
     def build(self):
         # call build class
-        b.Build(self.selected_coordinate, self._player, self._board)
+        b.Build(self._selected_coordinate, self._player, self._game_board)
         # check if god card activated 
         if self._power_status == False:
-            b.Build(self.selected_coordinate, self._player, self._board)
+            b.Build(self._selected_coordinate, self._player, self._game_board)
         # call win condition after moving
 
         # win_cond = wc.WinCondition(self._player.get_number()).check_win()
@@ -94,21 +96,53 @@ class Turn:
         #     messagebox.showinfo(title=f"Player {win_cond} Wins!", message=f"Player {win_cond} Wins!")
 
     def get_valid_moves(self):
-        neighbours = self.curr_coordinate.get_neighbours(self.game_board.get_all_coordinates())
+        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
         for i in range(len(neighbours)):
             nb = neighbours[i]
             #If a worker is already on the coordinate, cannot move there
             if nb.get_worker_occupied():
                 neighbours.pop(i)
             #Both the neighbour and current coordinate have towers on them
-            elif nb.get_tower_occupied() and self.curr_coordinate.get_tower_occupied():
+            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
                 #Check if the neighbouring tower is two or more levels above the current.
-                    if len(nb.get_tower()) > len(self.curr_coordinate.get_tower() + 1):
+                    if len(nb.get_tower()) > len(self._curr_coordinate.get_tower() + 1):
                         neighbours.pop(i)
             #Only the neighbouring coordinate has a tower
             elif nb.get_tower_occupied():
                 if len(nb.get_tower()) >= 2:
                     neighbours.pop(i)
-        self.selected_worker.set_valid_moves(neighbours)
+        self._selected_worker.set_valid_moves(neighbours)
         return neighbours
-    
+
+
+    def _valid_build(self):
+        # coordinate occupied by worker
+        # coordinate more than one block away
+        valid_build_list = []
+        
+        row, col = self._cord.get_coordinate()
+        
+        # # tower has three levels and dome
+        # if self._coord.get_tower_occupied() == True:
+        #     self._coord.get_tower().get_has_dome == True
+
+        # Loop through all the surrounding grid centered around the current position
+        for i in [-1,0, 1]: 
+            for j in [-1,0, 1]:
+                if i == 0 and j == 0:
+                    continue  # Skip current tile
+
+                check_row, check_col = row + i, col + j
+
+                # check the new coordinates are within bounds of the game board
+                # how to access game board coords?
+                if 0 <= check_row < self._game_board.board_size and 0 <= check_col < self._board.board_size:
+                    neighbor = self._game_board.get_coordinate(check_row, check_col)  # Get the neighboring coordinate
+
+                    # Check if the coordinate is unoccupied by a worker and not blocked by a domed tower
+                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False:
+                        valid_build_list.append((check_row, check_col))
+                    elif neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == True:
+                        if len(neighbor.get_tower().get_block_list()) <= 3 and neighbor.get_tower().get_has_dome() == False:
+                            valid_build_list.append((check_row, check_col))       
+        return valid_build_list                 
