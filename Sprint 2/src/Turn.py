@@ -28,35 +28,27 @@ class Turn:
 
     def select_worker(self):
         for worker in self.player.get_workers():
-            if worker.get_coordinate() == self.selected_coordinate:
+            if worker.get_coordinate() == self.curr_coordinate:
                 self.selected_worker = worker
 
-
-    def select_coordinate(self):
-        pass
-
-    def move(self, label: tk.Label):
+    def move(self):
         game_lost = lc.LoseCondition(self.player.get_player_num())
         if game_lost == self.player.get_player_num():
             messagebox.showinfo(f"Player {self.player.get_player_num() + 1} Loses!", f"Player {self.player.get_player_num()+1} has lost the game!")
             return (self.player.get_player_num(), "Lose")
 
         else:
+            self.curr_coordinate = self.game_board.get_selected_coordinate()
         #get worker and valid move coordinates
-            label.configure(text="Select a worker to move.")
-            self.selected_coordinate = self.player.get_workers()[0].get_coordinate() # debugging purposes
-            
             self.select_worker()
             
             if self.selected_worker is None:
-                #messagebox.showinfo("No worker selected", "Please select a worker to move")
-                pass
+                messagebox.showinfo("No worker selected", "Please select a worker to move")
             else:
                 movable_coordinates = self.get_valid_moves()
             
                 if movable_coordinates is None:
-                   # messagebox.showinfo("No valid moves", "This worker has no valid moves")
-                   pass
+                   messagebox.showinfo("No valid moves", "This worker has no valid moves")
 
                 else:
                     

@@ -19,7 +19,7 @@ class GameBoard:
     When GameBoard is instantiated, its board size and empty coordinate list
     should be established. The window where it exists is also passed through.
     """
-    def __init__(self, board_size, window, waiting):
+    def __init__(self, board_size, window, waiting: tk.IntVar):
         #Class variables
 
         self.board_size = board_size
@@ -44,7 +44,7 @@ class GameBoard:
                                                             width=4,
                                                             height = 2,
                                                             bg = colours.EMPTY_SQUARE_COLOUR,
-                                                            command=lambda: self._choose_btn_logic(i, j))
+                                                            command=lambda button = i*self.board_size+j: self._choose_btn_logic(button))
                                                             ))
         for row in range(self.board_size):
             for col in range(self.board_size):
@@ -66,6 +66,12 @@ class GameBoard:
     def set_selected_coordinate(self, coordinate):
         self.selected_coordinate = coordinate
 
-    def _choose_btn_logic(self, i, j):
-        self.waiting.set(r.randint(0, 40))
+    def _choose_btn_logic(self, id):
+        while True:
+            num = r.randint(0, 5)
+            if self.waiting.get() !=num:
+                self.waiting.set(num)
+                break
+        i = id // self.board_size
+        j = id % self.board_size
         self.set_selected_coordinate(self.get_coordinate(i,j))

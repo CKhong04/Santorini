@@ -171,9 +171,10 @@ class SantoriniGame():
         while True:
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
-                self.window.wait_variable(self.waiting)
+                self.lbl_turn_info.configure(text="Please choose a worker to move")
                 turn = t.Turn(self.window, player, self._board)
-                move = turn.move(self.lbl_turn_info)
+                self.window.wait_variable(self.waiting)
+                move = turn.move()
                 if move is not None and len(move) == 2:
                     self._change_game_status(move)
                 build = turn.build()
