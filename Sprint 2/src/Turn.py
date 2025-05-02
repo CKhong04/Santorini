@@ -18,7 +18,7 @@ from Behaviour import Build as b
 
 class Turn:
     
-    def __init__(self, window, player, game_board, power_status):
+    def __init__(self, window, player, game_board, waiting, power_status):
         
         self._valid_coordinates = [] # ahhh is this for which it can be built or moved to???
         self._selected_coordinate = None # type Coordinate
@@ -27,6 +27,7 @@ class Turn:
         self._player = player
         self._window = window
         self._game_board = game_board
+        self._waiting = waiting
         self._power_status = power_status
 
     def select_worker(self):
@@ -57,7 +58,7 @@ class Turn:
             # select worker to move
             label.configure(text="Please choose a worker to move")
             
-            self.window.wait_variable(self.waiting) # wait until worker is selected
+            self._window.wait_variable(self._waiting) # wait until worker is selected
 
             self._curr_coordinate = self._game_board.get_selected_coordinate()
             self.select_worker()
@@ -96,7 +97,7 @@ class Turn:
                 
                     return self.game_board.get_selected_coordinate()
             
-            self.window.wait_variable(self.waiting) # is this right??
+            self._window.wait_variable(self.waiting) # is this right??
 
 
     
