@@ -35,7 +35,7 @@ class SantoriniGame():
         self._coordinates_used = []
         self._board = None
         self._first_turn = True
-        self.power_status = False
+        self._power_status = False
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -47,7 +47,7 @@ class SantoriniGame():
         self._create_board(self.window, self.waiting)
 
         #Create label to tell players what to do
-        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 3, font=("Arial", 18, "bold"))
+        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 2, font=("Arial", 18, "bold"))
         self.lbl_game_information.grid(row = 0, column = 0, columnspan = self._board_size)
 
         #Create label to give additional information to players
@@ -173,8 +173,8 @@ class SantoriniGame():
         while True:
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
-                #self.lbl_turn_info.configure(text="Please choose a worker to move")
-                turn = t.Turn(self.window, player, self._board)
+                self.lbl_turn_info.configure(text="Please choose a worker to move")
+                turn = t.Turn(self.window, player, self._board, self._check_power)
                 while True:
                     #Hold play until self.waiting's value changes: This is linked to the game board's buttons.
                     #self.window.wait_variable(self.waiting)
