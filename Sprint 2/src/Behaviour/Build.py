@@ -41,7 +41,7 @@ class Build(Behaviour):
             #Wait until player clicks a button, changing the value of _waiting.
             self._window.wait_variable(self._waiting)
 
-            buildable_coordinates = self.get_valid_build()
+            buildable_coordinates = self.validation()
             new_coordinate = self._game_board.get_selected_coordinate()
 
             #Perform validation, if it does not pass, return None, allowing the
