@@ -56,6 +56,9 @@ class Coordinate:
     def get_tower(self):
         return self._tower
     
+    def set_tower(self, tower: tow):
+        tower = self._tower
+    
     """get_button() returns its associated button."""
     def get_button(self):
         return self._button

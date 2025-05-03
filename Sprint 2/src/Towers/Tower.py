@@ -13,8 +13,7 @@ import Coordinate
 
 class Tower:
     
-    def __init__(self, coordinate: Coordinate):
-        self._coord = coordinate
+    def __init__(self):
         self._block_list = []
         self._has_dome = bool
 
