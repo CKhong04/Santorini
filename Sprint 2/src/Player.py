@@ -8,7 +8,7 @@ Date last updated: 30/04/2025
 """
 
 import tkinter as tk
-import PlayerShape as ps
+from Aesthetics import PlayerShape as ps
 
 class Player:
     
