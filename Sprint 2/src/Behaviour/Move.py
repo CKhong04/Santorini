@@ -48,15 +48,13 @@ class Move(Behaviour):
             else:
                 # for now ignoring god cards 
 
-                # select valid coordinate to move to
-                if new_coordinate in movable_coordinates:   # don't really need this check
-                    
-                    # remove worker off current coordinate
-                    self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
+                # remove worker off current coordinate
+                self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
 
-                    # set selected coordinate to the new coordinate
-                    self._selected_worker.set_coordinate(new_coordinate)
-                    return self._game_board.get_selected_coordinate()
+                # set selected coordinate to the new coordinate
+                self._selected_worker.set_coordinate(new_coordinate)
+                self._selected_worker._place_worker()
+                return self._game_board.get_selected_coordinate()
 
 
     def validation(self):

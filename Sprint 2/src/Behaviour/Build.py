@@ -74,7 +74,7 @@ class Build(Behaviour):
     validation() outlines the logic for which squares the worker can build on and appends them to a list.
     """
     def validation(self):
-        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+        neighbours = self._selected_worker.get_coordinate().get_neighbours(self._game_board.get_all_coordinates())
         temp = []
         for i in range(len(neighbours)):
             nb = neighbours[i]
@@ -96,13 +96,9 @@ class Build(Behaviour):
         dome = d.Dome(new_coordinate)
         tower_list.append(dome)
         new_coordinate.get_tower().set_has_dome(True, dome)
-        visual_rep = ""
+        visual_rep = "o"
 
-        self._game_board.get_coordinate(self.row,self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep)
-        # 
-        canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
-        canvas.place(relx=0.5, rely=0.5, anchor="center")
-        canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
+        self._game_board.get_coordinate(self.row,self.col).get_button().config(text=visual_rep, fg=colours.DOME_COLOUR)
 
     """
     _create_block() is a helper method for behaviour() to instantiate a Block and outlines the visual logic pertaining to it.

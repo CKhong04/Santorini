@@ -79,7 +79,7 @@ class Coordinate:
         max_x = len(coordinates)-1
         max_y = len(coordinates[0])-1
         neighbours = []
-        for nx in range(self._row-1, self._row+2):
+        for nx in range(self._row - 1, self._row + 2):
             for ny in range(self._column - 1, self._column + 2):
                 if self._check_neighbour_conditions(nx, ny, max_x, max_y):
                     neighbours.append((coordinates[nx][ny]))
@@ -87,9 +87,9 @@ class Coordinate:
     
     """
     _check_neighbour_conditions() is a helper function to get_neighbours, which
-    checks five different conditions, only returning True where all are True.
+    checks three different conditions, only returning True where all are True.
     """
-    def _check_neighbour_conditions(self, ny, nx, max_x, max_y):
+    def _check_neighbour_conditions(self, nx, ny, max_x, max_y):
         conditions = [
             0 <= nx <= max_x,
             0 <= ny <= max_y,
