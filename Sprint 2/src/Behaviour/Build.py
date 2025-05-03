@@ -13,7 +13,7 @@ from tkinter import messagebox
 
 import Towers.Dome as d
 import Towers.Block as b
-import Towers.Tower as b
+import Towers.Tower as t
 
 from Aesthetics import colours
 
