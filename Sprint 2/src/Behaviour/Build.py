@@ -20,32 +20,24 @@ import GameBoard
 from Aesthetics import colours
 
 class Build:
-    def __init__(self, _game_board: GameBoard, worker: Worker, label):
+    def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate):
         # self.selected_coord = selected_coord #coordinate being built on
-        self._game_board = _game_board
-        self.worker = worker
-        self.click_count = 0
+        self._window = window
         self._label = label
-        # self.row, self.col = selected_coord.get_coordinate()
-        # self._board.get_coordinate[self.row, self.col]
+        self._game_board = game_board
+        self._waiting = wait_var
+        self._selected_worker = selected_worker
+        self._curr_coordinate = curr_coordinate
 
-        self.levels = {colours.BLOCK_COLOURS}
+        self.levels = colours.BLOCK_COLOURS
 
 
-    def build(self, label):
+    def behaviour(self):
     
-        # select worker to build
-        label.configure(text="Please choose a worker to build")
-        
-        self._window.wait_variable(self._waiting) # wait until worker is selected
-
-        self._curr_coordinate = self._game_board.get_selected_coordinate()
-        self.select_worker()
-
         if self._selected_worker is not None:
         
             # select coordinate to build on
-            label.configure(text="Please choose a coordinate to build on")
+            self._label.configure(text="Please choose a coordinate to build on")
             
             self._window.wait_variable(self._waiting)
 
@@ -96,4 +88,28 @@ class Build:
                         tower_list = tower.get_block_list()
 
                         visual_rep = "* " * len(tower_list) 
-                        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self.levels[len(tower_list)], text=visual_rep, ) 
+                        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self.levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
+
+
+    def validation(self):
+        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+        temp = []
+        for i in range(len(neighbours)):
+            nb = neighbours[i]
+            #If a worker is already on the coordinate, cannot move there
+            if nb.get_worker_occupied():
+                continue
+            #Both the neighbour and current coordinate have towers on them
+            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
+                #Check if the neighbouring tower is two or more levels above the current.
+                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list() + 1):
+                        continue
+            #Only the neighbouring coordinate has a tower
+            elif nb.get_tower_occupied():
+                if len(nb.get_tower().get_block_list()) >= 2:
+                    continue
+            #Everything else can be appended
+            else:
+                temp.append(nb)
+        self._selected_worker.set_valid_builds(temp)
+        return temp
