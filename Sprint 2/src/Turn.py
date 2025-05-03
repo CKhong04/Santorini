@@ -3,7 +3,7 @@
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: De-arne Baker, 33106797 and Carissa Khong, 33111065
-Date last updated: 02/05/2025
+Date last updated: 03/05/2025
 
 """
 
@@ -69,24 +69,27 @@ class Turn:
             
                 # select coordinate to move to
                 label.configure(text="Please choose a coordinate to move to")
+                
                 self._window.wait_variable(self._waiting)
 
                 movable_coordinates = self.get_valid_moves()
+                new_coordinate = self._game_board.get_selected_coordinate()
 
+            
                 # no valid moves 
                 if movable_coordinates is None:
                     messagebox.showinfo("No valid moves", "This worker has no valid moves")
                     return
+                # chick invalid move
+                elif new_coordinate not in movable_coordinates:
+                    messagebox.showinfo("Invalid move", "Please select a valid coordinate to move to")
+                    return
                 # valid moves
                 else:
-                    #Wait until a new button has been clicked
-                    
                     # for now ignoring god cards 
 
-
                     # select valid coordinate to move to
-                    new_coordinate = self._game_board.get_selected_coordinate()
-                    if new_coordinate in movable_coordinates:
+                    if new_coordinate in movable_coordinates:   # don't really need this check
                         
                         # remove worker off current coordinate
                         self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
