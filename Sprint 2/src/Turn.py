@@ -119,13 +119,15 @@ class Turn:
             self._window.wait_variable(self._waiting)
             self._curr_coordinate = self._game_board.get_selected_coordinate()
             
-            build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+            build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_build_coord).behaviour()
             #Build will have returned None if the validation was not
             #successful. Then, the player should be prompted to build again.
             if build is not None:
                 break
 
-            # if god card move ability is activated
+        self._previous_build_coord = self._game_board.get_selected_coordinate()
+        
+        # if god card move ability is activated
         if self._player.get_god_card().use_power() == "Build":
             self._check_power(self._player.get_player_num()) 
 
@@ -135,7 +137,7 @@ class Turn:
                     self._window.wait_variable(self._waiting)
                     self._curr_coordinate = self._game_board.get_selected_coordinate()
                     
-                    build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                    build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_build_coord).behaviour()
                     #Build will have returned None if the validation was not
                     #successful. Then, the player should be prompted to build again.
                     if build is not None:

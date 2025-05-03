@@ -20,13 +20,14 @@ from Aesthetics import colours
 from .Behaviour import Behaviour
 
 class Build(Behaviour):
-    def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate):
+    def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate,previous_coord):
         self._window = window
         self._label = label
         self._game_board = game_board
         self._waiting = wait_var
         self._selected_worker = selected_worker
         self._curr_coordinate = curr_coordinate
+        self._previous_coord = previous_coord
 
         self._levels = colours.BLOCK_COLOURS
 
@@ -50,6 +51,10 @@ class Build(Behaviour):
             # Check invalid build
             elif new_coordinate not in buildable_coordinates:
                 messagebox.showinfo("Invalid build", "Please select a valid coordinate to build on")
+                return
+            # Check if previously built on same coordinate
+            elif new_coordinate == self._previous_coord:
+                messagebox.showinfo("Invalid build", "Please select a different coordinate to build on")
                 return
             # Valid builds
             else:
