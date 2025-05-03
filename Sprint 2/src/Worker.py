@@ -34,7 +34,7 @@ class Worker:
     def remove_worker(self, old_coordinate):
         # remove worker from old coordinate
         old_coordinate.set_worker_occupied(False)
-        old_coordinate._canvas.delete()
+        old_coordinate.set_canvas(None)
 
     
     def _place_worker(self):

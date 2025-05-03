@@ -5,7 +5,8 @@ The Coordinate class keeps track of its own location and whether it has a
 worker or tower on top of it.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 02/05/2025
+Updated by: De-arne Baker, 33106797
+Date last updated: 03/05/2025
 
 """
 
@@ -65,7 +66,10 @@ class Coordinate:
     
     """set_canvas() sets the value of self._canvas to the supplied canvas."""
     def set_canvas(self, canvas):
-        self._canvas = canvas
+        if canvas != None:
+            self._canvas = canvas
+        else:
+            self._canvas.destroy()
     
     """
     The get_neighbours() function assumes a rectangular board is used,
