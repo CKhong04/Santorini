@@ -12,7 +12,7 @@ Updated by: Chaitsee Mankad, 33110301, De-arne Baker, 33106797
 import tkinter as tk
 import Coordinate
 import Aesthetics.PlayerShape as ps
-import colours as c
+import Aesthetics.colours as c
 
 class Worker:
 
