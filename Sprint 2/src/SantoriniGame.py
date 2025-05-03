@@ -186,7 +186,7 @@ class SantoriniGame():
                 self._players.pop(player_num)
                 #Only one player remains, celebrate them as a winner and exit the application.
                 if len(self._players) == 1:
-                    messagebox.showinfo(f"Player {self._players[0]+1} Wins!", f"Congratulations Player {self._players[0]+1}! You have won!")
+                    messagebox.showinfo(f"Player {self._players[0].get_player_num()+1} Wins!", f"Congratulations Player {self._players[0].get_player_num()+1}! You have won!")
                     self.window.destroy()
             #A player has won the game, create appropriate message box and exit the application.
             else:

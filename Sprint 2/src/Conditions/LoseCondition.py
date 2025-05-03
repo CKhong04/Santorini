@@ -21,7 +21,5 @@ class LoseCondition:
             #If the list of valid moves is not empty, the player has not lost.
             if len(worker.get_valid_moves()) > 0:
                 return None
-            elif len(worker.get_valid_builds()) > 0:
-                return None
         #If the early exit condition is not satisfied, the player has lost.
         return self.player_num
