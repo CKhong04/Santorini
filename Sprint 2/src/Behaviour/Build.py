@@ -64,7 +64,7 @@ class Build(Behaviour):
                     self.row, self.col = new_coordinate.get_coordinate()
                     # board = self._board.get_all_coordinates()
 
-                    if new_coordinate.get_tower_occupied() == True:
+                    if new_coordinate.get_tower_occupied():
                         tower_list = new_coordinate.get_tower.get_block_list()
                         if len(tower_list) == 3 :
                             tower_list.append(d.Dome(new_coordinate))
@@ -83,8 +83,9 @@ class Build(Behaviour):
                             visual_rep = "* " * len(tower_list) 
                             self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
 
-                    elif new_coordinate.get_tower_occupied() == False:
-                        tower = t.Tower(new_coordinate)
+                    else:
+                        tower = t.Tower()
+                        new_coordinate.set_tower(tower)
                         tower.get_block_list().append(b.Block(new_coordinate, 1)), True
                         new_coordinate.set_tower_occupied(tower, True)
                         tower_list = tower.get_block_list()
