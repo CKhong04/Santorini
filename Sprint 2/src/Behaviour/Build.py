@@ -106,10 +106,9 @@ class Build(Behaviour):
 
     def create_tower(self, new_coordinate):
         tower = t.Tower()
-        new_coordinate.set_tower(tower)
+        new_coordinate.set_tower_occupied(True, tower)
         tower.get_block_list().append(b.Block(new_coordinate, 1)), True
-        new_coordinate.set_tower_occupied(tower, True)
         tower_list = tower.get_block_list()
-
-        visual_rep = "* " * len(tower_list) 
+        #Set visual representation of the tower.
+        visual_rep = "* "
         self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
