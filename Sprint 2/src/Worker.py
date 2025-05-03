@@ -56,8 +56,6 @@ class Worker:
         self._coord = coordinate
         self.canvas = tk.Canvas(coordinate.get_button(), width = 40, height = 43, bg=c.EMPTY_SQUARE_COLOUR, highlightthickness=0)
         self._coord.set_canvas(self.canvas)
-        #self._coord.set_canvas(self.canvas)
-        #self._coord.set_worker_occupied(True)
         self._place_worker()
 
     """get_valid_moves() returns the list of valid moves for the worker."""

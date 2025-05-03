@@ -5,7 +5,8 @@ player to whom it is equipped to build twice in one turn.
 It provides functionality to use its power and get its power description.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 26/04/2025
+Updated by: De-arne Baker, 33106797
+Date last updated: 3/05/2025
 
 """
 
@@ -25,7 +26,7 @@ class Demeter(GodCard):
     to build a second time on their turn.
     """
     def use_power(self):
-        pass
+        return "Build"
 
     """Returns a string description of Demeter's power."""
     def get_power_description(self):

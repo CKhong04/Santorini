@@ -6,7 +6,8 @@ Functionality is added for use of Artemis' power and to get its power
 description.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 26/04/2025
+Updated by: De-arne Baker, 33106797
+Date last updated: 3/05/2025
 
 """
 from .GodCard import GodCard
