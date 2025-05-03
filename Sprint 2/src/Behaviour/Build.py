@@ -1,5 +1,5 @@
 """
-<<Class description>>
+Build implements the abstract Behaviour class that allows the Worker 
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: Carissa Khong, 33111065
@@ -90,18 +90,20 @@ class Build(Behaviour):
         return temp
     
     """
-    _create_dome() is a helper method for behaviour() to instantiate a Dome and outlines the visual logic pertaining to it.
+    _create_dome() is a private helper method for behaviour() to instantiate a Dome and outlines the visual logic pertaining to it.
     """
     def _create_dome(self, new_coordinate, tower_list):
         dome = d.Dome(new_coordinate)
         tower_list.append(dome)
         new_coordinate.get_tower().set_has_dome(True, dome)
-        visual_rep = "o"
+        visual_rep = ""
 
-        self._game_board.get_coordinate(self.row,self.col).get_button().config(text=visual_rep, fg=colours.DOME_COLOUR)
+        canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col).get_button(), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
+        canvas.place(relx=0.5, rely=0.5, anchor="center")
+        canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
 
     """
-    _create_block() is a helper method for behaviour() to instantiate a Block and outlines the visual logic pertaining to it.
+    _create_block() is a private helper method for behaviour() to instantiate a Block and outlines the visual logic pertaining to it.
     """
     def _create_block(self, new_coordinate, tower_list):
         tower_list.append(b.Block(new_coordinate, len(tower_list)+1))
@@ -110,7 +112,7 @@ class Build(Behaviour):
         self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
 
     """
-    _create_tower() is a helper method for behaviour() to instantiate a Tower and outlines the visual logic pertaining to it.
+    _create_tower() is a private helper method for behaviour() to instantiate a Tower and outlines the visual logic pertaining to it.
     """
     def _create_tower(self, new_coordinate):
         tower = t.Tower()

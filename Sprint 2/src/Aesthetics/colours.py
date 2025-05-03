@@ -7,7 +7,8 @@ DOME_COLOUR = "#0000CD"
 BLOCK_COLOURS = {
     1: "#D3D3D3",
     2: "#A9A9A9",
-    3: "#696969"
+    3: "#696969",
+    4: "#696969"   # dome background same as previous background
 }
 
 PLAYER_COLOUR_OPTIONS = {
