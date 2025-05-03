@@ -13,12 +13,8 @@ import Coordinate
 
 class Tower:
     
-    def __init__(self, window, coordinate: Coordinate, canvas: tk.Canvas, shape):
+    def __init__(self, coordinate: Coordinate):
         self._coord = coordinate
-        self._shape = shape
-        self.window = window
-        self._canvas = canvas
-
         self._block_list = []
         self._has_dome = bool
 
