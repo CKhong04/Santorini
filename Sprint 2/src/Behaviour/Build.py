@@ -93,8 +93,9 @@ class Build(Behaviour):
     _create_dome() is a helper method for behaviour() to instantiate a Dome and outlines the visual logic pertaining to it.
     """
     def _create_dome(self, new_coordinate, tower_list):
-        tower_list.append(d.Dome(new_coordinate))
-        new_coordinate.get_tower().set_has_dome(True)
+        dome = d.Dome(new_coordinate)
+        tower_list.append(dome)
+        new_coordinate.get_tower().set_has_dome(True, dome)
         visual_rep = ""
 
         self._game_board.get_coordinate(self.row,self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep)
