@@ -4,8 +4,8 @@ It includes methods to create the game board and the beginning logic of the
 game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
-Updated by: De-Arne Baker, 33106797
-Date last updated: 02/05/2025
+Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
+Date last updated: 03/05/2025
 
 """
 
