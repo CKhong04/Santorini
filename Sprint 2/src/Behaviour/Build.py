@@ -81,7 +81,7 @@ class Build(Behaviour):
             #If a worker is already on the coordinate, cannot move there
             if nb.get_worker_occupied():
                 continue
-            if nb.get_tower().get_has_dome() == True:
+            elif nb.get_tower().get_has_dome():
                 continue
             #Everything else can be appended
             else:
@@ -89,6 +89,7 @@ class Build(Behaviour):
         self._selected_worker.set_valid_builds(temp)
         return temp
     
+
     def create_dome(self, new_coordinate, tower_list):
         tower_list.append(d.Dome(new_coordinate))
         new_coordinate.get_tower.set_has_dome(True)
