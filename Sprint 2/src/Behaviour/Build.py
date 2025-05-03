@@ -45,7 +45,7 @@ class Build(Behaviour):
             #calling class to call new behaviour.
 
             #Where no valid build squares
-            if buildable_coordinates is None:
+            if len(buildable_coordinates) == 0:
                 messagebox.showinfo("No valid builds", "This worker has no valid builds")
                 return
             # Check invalid build
@@ -101,7 +101,6 @@ class Build(Behaviour):
         dome = d.Dome(new_coordinate)
         tower_list.append(dome)
         new_coordinate.get_tower().set_has_dome(True, dome)
-        visual_rep = ""
 
         canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col).get_button(), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
         canvas.place(relx=0.5, rely=0.5, anchor="center")
