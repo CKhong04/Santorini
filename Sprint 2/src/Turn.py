@@ -32,8 +32,15 @@ class Turn:
         self._waiting = wait_var
 
     def _check_power(self, player):
-        self.power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._players[player].get_god_card().god_name} power on this turn? ")
-        return self.power_status
+        self._power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._player.get_god_card().god_name} power on this turn? ")
+       #return self.power_status
+    
+    def _set_power_status(self, power_status):
+        self._power_status = power_status
+        if self._power_status == True:
+            messagebox.showinfo("Power Status", "God card power has been activated")
+        else:
+            messagebox.showinfo("Power Status", "God card power has not been activated")
 
     def select_worker(self):
         self._selected_worker = None
@@ -77,11 +84,29 @@ class Turn:
                 self.select_worker()
                 
                 move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                
                 #move will have returned None if the validation was not
                 #successful. Then, the player should be prompted to move again.
                 if move is not None:
                     break
             
+            # if god card move ability is activated
+            if self._player.get_god_card().use_power() == "Move":
+                self._check_power(self._player.get_player_num()) 
+
+                if self._power_status:
+                    while True:
+                        self._label.configure(text="God Ability Used: Please choose a worker to move")
+                        self._window.wait_variable(self._waiting)
+
+                        self._curr_coordinate = self._game_board.get_selected_coordinate()
+                        self.select_worker()
+                        
+                        move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                        
+                        if move is not None:
+                            break
+
             game_won = wc.WinCondition(self._player.get_player_num())
             # game won - player reached third level of tower
             if game_won == self._player.get_player_num():

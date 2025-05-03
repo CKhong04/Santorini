@@ -25,7 +25,7 @@ class Artemis(GodCard):
     an extra time on their own turn if chosen.
     """
     def use_power(self):
-        pass
+        return "Move"
 
     """Returns a string description of Artemis' power."""
     def get_power_description(self):
