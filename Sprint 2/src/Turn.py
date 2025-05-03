@@ -30,6 +30,8 @@ class Turn:
         self._game_board = game_board
         self._power_status = False
         self._waiting = wait_var
+        self._previous_coord = None
+        self._previous_build_coord = None
 
     """
     _check_power() is a private method that creates a message box for the Player to decide if they want to activate their God power for this Turn.
@@ -78,9 +80,10 @@ class Turn:
             self._window.wait_variable(self._waiting)
 
             self._curr_coordinate = self._game_board.get_selected_coordinate()
+            self._previous_coord = self._game_board.get_selected_coordinate()
             self.select_worker()
             
-            move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+            move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_coord).behaviour()
             
             #move will have returned None if the validation was not
             #successful. Then, the player should be prompted to move again.
@@ -98,9 +101,9 @@ class Turn:
 
                     self._curr_coordinate = self._game_board.get_selected_coordinate()
                     self.select_worker()
-                    
-                    move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
-                    
+                        
+                    move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_coord).behaviour()
+                        
                     if move is not None:
                         break
 

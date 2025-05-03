@@ -13,13 +13,14 @@ from tkinter import messagebox
 from .Behaviour import Behaviour
 
 class Move(Behaviour):
-    def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate):
+    def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate,previous_coord):
         self._window = window
         self._label = label
         self._game_board = game_board
         self._waiting = wait_var
         self._selected_worker = selected_worker
         self._curr_coordinate = curr_coordinate
+        self._previous_coord = previous_coord
 
     """
     behaviour() implements the abstract method and contains the functionality for the selected worker to move.
@@ -44,7 +45,10 @@ class Move(Behaviour):
                 return
             # check invalid move
             elif new_coordinate not in movable_coordinates:
-                messagebox.showinfo("Invalid move", "Please select a valid coordinate to move to")
+                messagebox.showinfo("Invalid move", "Please select a valid coordinate you haven't been on this turn to move to")
+                return
+            elif new_coordinate == self._previous_coord:
+                messagebox.showinfo("Invalid move", "Please select a different coordinate to move to")
                 return
             # valid moves
             else:
