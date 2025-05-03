@@ -1,5 +1,7 @@
 """
-Block is class the represents the blocks that are built by workers during turns
+Block is class the represents the blocks that are built by workers during turns. 
+Blocks can be built on top of one another so the block level is also passed in 
+so that it knows where in the tower it is, with a getter method to return it.
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: 
@@ -22,5 +24,8 @@ class Block:
 
         self._block_level = block_level
 
+    """
+    get_block_level() is a method that returns an integer which is the level in the tower that the block is.
+    """
     def get_block_level(self):
         return self._block_level

@@ -1,5 +1,6 @@
 """
-<<Class description>>
+A class that represents the Dome that is placed ontop of a tower which has a height of 3 blocks.
+Workers build Domes when the tower reaches this height.
 
 Created by: Chaitsee Mankad
 Date last updated: 30/04/2025
