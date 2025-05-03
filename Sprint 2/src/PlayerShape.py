@@ -106,7 +106,7 @@ class PlayerShape():
     window the shape uses.
     """
     def _triangle(self, col, canvas = None):
-        points = [5, 45, 18, 20, 31, 45]
+        points = [5, 35, 18, 10, 31, 35]
         if canvas is None:
             can = self._canvas
         else:
@@ -120,14 +120,14 @@ class PlayerShape():
             can = self._canvas
         else:
             can = canvas
-        can.create_oval(5, 30, 35, 48, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
+        can.create_oval(5, 10, 35, 28, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.place(relx=0.5, rely=0.65, anchor="center")
     
     """
     _cross() creates a cross, filled with the given colour, onto a canvas.
     """
     def _cross(self, col, canvas = None):
-        points = [5, 35, 15, 35, 15, 25, 25, 25, 25, 35, 35, 35, 35, 45, 25, 45, 25, 55, 15, 55, 15, 45, 5, 45]
+        points = [5, 20, 15, 20, 15, 10, 25, 10, 25, 20, 35, 20, 35, 30, 25, 30, 25, 40, 15, 40, 15, 30, 5, 30]
         if canvas is None:
             can = self._canvas
         else:
@@ -142,7 +142,7 @@ class PlayerShape():
             can = self._canvas
         else:
             can = canvas
-        can.create_arc(5, 34, 35, 64, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
+        can.create_arc(5, 10, 35, 44, extent = 180, outline = "black", fill = c.PLAYER_COLOUR_OPTIONS[col], width = 2)
         can.place(relx=0.5, rely=0.65, anchor="center")
 
     """

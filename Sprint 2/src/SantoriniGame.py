@@ -124,7 +124,7 @@ class SantoriniGame():
                 #Once found, append them so they can be checked against.
                 self._coordinates_used.append((i, j))
                 board = self._board.get_all_coordinates()
-                canvas = tk.Canvas(board[i][j].get_button(), width = 40, height = 55, bg=c.EMPTY_SQUARE_COLOUR, highlightthickness=0)
+                canvas = tk.Canvas(board[i][j].get_button(), width = 40, height = 43, bg=c.EMPTY_SQUARE_COLOUR, highlightthickness=0)
                 #Create a new worker, providing a canvas and coordinate.
                 #Add the worker to the players' worker list.
                 play_worker = w.Worker(self.window, self._board.get_coordinate(i, j), canvas, self._players[num].get_shape())
