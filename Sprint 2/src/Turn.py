@@ -73,15 +73,13 @@ class Turn:
             
             m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
 
-
-
-    
-    def build(self):
+    def build(self, label):
         # call build class
-        b.Build(self._selected_coordinate, self._player, self._game_board)
+
+        b.Build(self._game_board, self._player(), )
         # check if god card activated 
-        if self._power_status == False:
-            b.Build(self._selected_coordinate, self._player, self._game_board)
+        if self._power_status == True:
+            b.Build(self._game_board, self._player())
         # call win condition after moving
 
         # win_cond = wc.WinCondition(self._player.get_number()).check_win()
@@ -91,33 +89,24 @@ class Turn:
     
  
     def get_valid_build(self):
-        # coordinate occupied by worker
-        # coordinate more than one block away
-        valid_build_list = []
-        
-        row, col = self._curr_coordinate.get_coordinate()
-        
-        # # tower has three levels and dome
-        # if self._coord.get_tower_occupied() == True:
-        #     self._coord.get_tower().get_has_dome == True
-
-        # Loop through all the surrounding grid centered around the current position
-        for i in [-1,0, 1]: 
-            for j in [-1,0, 1]:
-                if i == 0 and j == 0:
-                    continue  # Skip current tile
-
-                check_row, check_col = row + i, col + j
-
-                # check the new coordinates are within bounds of the game board
-                # how to access game board coords?
-                if 0 <= check_row < self._game_board.board_size and 0 <= check_col < self._game_board.board_size:
-                    neighbor = self._game_board.get_coordinate(check_row, check_col)  # Get the neighboring coordinate
-
-                    # Check if the coordinate is unoccupied by a worker and not blocked by a domed tower
-                    if neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == False:
-                        valid_build_list.append((check_row, check_col))
-                    elif neighbor.get_worker_occupied() == False and neighbor.get_tower_occupied() == True:
-                        if len(neighbor.get_tower().get_block_list()) <= 3 and neighbor.get_tower().get_has_dome() == False:
-                            valid_build_list.append((check_row, check_col))       
-        return valid_build_list                 
+        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+        temp = []
+        for i in range(len(neighbours)):
+            nb = neighbours[i]
+            #If a worker is already on the coordinate, cannot move there
+            if nb.get_worker_occupied():
+                continue
+            #Both the neighbour and current coordinate have towers on them
+            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
+                #Check if the neighbouring tower is two or more levels above the current.
+                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list() + 1):
+                        continue
+            #Only the neighbouring coordinate has a tower
+            elif nb.get_tower_occupied():
+                if len(nb.get_tower().get_block_list()) >= 2:
+                    continue
+            #Everything else can be appended
+            else:
+                temp.append(nb)
+        self._selected_worker.set_valid_builds(temp)
+        return temp
