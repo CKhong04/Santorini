@@ -3,14 +3,16 @@ Move is an abstract class that implements the Behaviour class
 which allows checks valid moves and allows the player to move their worker.
 
 Created by: De-arne Baker, 33106797
+Updated by: Carissa Khong, 33111065
 Date last updated: 03/05/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
+import Behaviour
 
-class Move:
+class Move(Behaviour):
     def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate):
         self._window = window
         self._label = label
@@ -23,40 +25,40 @@ class Move:
 
     def behaviour(self):
     
-                if self._selected_worker is not None:
-                
-                    # select coordinate to move to
-                    self._label.configure(text="Please choose a coordinate to move to")
+        if self._selected_worker is not None:
+        
+            # select coordinate to move to
+            self._label.configure(text="Please choose a coordinate to move to")
+            
+            self._window.wait_variable(self._waiting)
+
+            movable_coordinates = self.validation()
+            new_coordinate = self._game_board.get_selected_coordinate()
+
+        
+            # no valid moves 
+            if movable_coordinates is None:
+                messagebox.showinfo("No valid moves", "This worker has no valid moves")
+                return
+            # chick invalid move
+            elif new_coordinate not in movable_coordinates:
+                messagebox.showinfo("Invalid move", "Please select a valid coordinate to move to")
+                return
+            # valid moves
+            else:
+                # for now ignoring god cards 
+
+                # select valid coordinate to move to
+                if new_coordinate in movable_coordinates:   # don't really need this check
                     
-                    self._window.wait_variable(self._waiting)
+                    # remove worker off current coordinate
+                    self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
 
-                    movable_coordinates = self.validation()
-                    new_coordinate = self._game_board.get_selected_coordinate()
+                    # set selected coordinate to the new coordinate
+                    self._selected_worker.set_coordinate(new_coordinate)
+                    #self._selected_worker._place_worker()
 
-                
-                    # no valid moves 
-                    if movable_coordinates is None:
-                        messagebox.showinfo("No valid moves", "This worker has no valid moves")
-                        return
-                    # chick invalid move
-                    elif new_coordinate not in movable_coordinates:
-                        messagebox.showinfo("Invalid move", "Please select a valid coordinate to move to")
-                        return
-                    # valid moves
-                    else:
-                        # for now ignoring god cards 
-
-                        # select valid coordinate to move to
-                        if new_coordinate in movable_coordinates:   # don't really need this check
-                            
-                            # remove worker off current coordinate
-                            self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
-
-                            # set selected coordinate to the new coordinate
-                            self._selected_worker.set_coordinate(new_coordinate)
-                            #self._selected_worker._place_worker()
-
-                            return self._game_board.get_selected_coordinate()
+                    return self._game_board.get_selected_coordinate()
 
 
     def validation(self):
