@@ -40,7 +40,7 @@ class Move(Behaviour):
             if movable_coordinates is None:
                 messagebox.showinfo("No valid moves", "This worker has no valid moves")
                 return
-            # chick invalid move
+            # check invalid move
             elif new_coordinate not in movable_coordinates:
                 messagebox.showinfo("Invalid move", "Please select a valid coordinate to move to")
                 return

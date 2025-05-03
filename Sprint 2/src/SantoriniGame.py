@@ -169,24 +169,11 @@ class SantoriniGame():
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 turn = t.Turn(self.window, player, self._board, self.waiting)
-                while True:
-                    turn.player_turn(self.lbl_turn_info)
-                    #If the player does not click a coordinate where a worker exists, repeat.
-                    
-                    # if god class have another turn
-
-
-                    #if turn1 is not None:
-                    break
+                turn.player_turn(self.lbl_turn_info)
                 
                 # god class (will change to implement using strategy pattern)
                 #if move is not None and len(move) == 2:
-                   # self._change_game_status(move)
-
-                #self.lbl_turn_info.configure(text="Please choose a coordinate to move to")
-
-
-                
+                   # self._change_game_status(move)       
                 #build = turn.build()
                 
     """

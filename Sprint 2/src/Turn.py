@@ -64,14 +64,22 @@ class Turn:
         
         # game continues
         else:
-            self._label.configure(text="Please choose a worker to move")
-                
-            self._window.wait_variable(self._waiting) # wait until worker is selected
+            #Functionality to move within the game.
+            while True:
+                self._label.configure(text="Please choose a worker to move")
+                #Only continue beyond the following line after the value of
+                # _waiting has changed, which occurs when a player clicks a
+                # button in the game board grid..
+                self._window.wait_variable(self._waiting)
 
-            self._curr_coordinate = self._game_board.get_selected_coordinate()
-            self.select_worker()
-            
-            m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                self._curr_coordinate = self._game_board.get_selected_coordinate()
+                self.select_worker()
+                
+                move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                #move will have returned None if the validation was not
+                #successful. Then, the player should be prompted to move again.
+                if move is not None:
+                    break
 
     def build(self, label):
         # call build class
