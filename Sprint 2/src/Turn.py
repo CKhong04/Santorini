@@ -16,7 +16,7 @@ from Behaviour import Build as b
 
 class Turn:
     
-    def __init__(self, window, player, game_board, power_status: bool, wait_var: tk.IntVar):
+    def __init__(self, window, player, game_board, wait_var: tk.IntVar):
         
         self._valid_coordinates = [] # ahhh is this for which it can be built or moved to???
         self._selected_coordinate = None # type Coordinate
@@ -25,8 +25,12 @@ class Turn:
         self._player = player
         self._window = window
         self._game_board = game_board
-        self._power_status = power_status
+        self._power_status = False
         self._waiting = wait_var
+
+    def _check_power(self, player):
+        self.power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._players[player].get_god_card().god_name} power on this turn? ")
+        return self.power_status
 
     def select_worker(self):
         self._selected_worker = None

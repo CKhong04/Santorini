@@ -35,7 +35,6 @@ class SantoriniGame():
         self._coordinates_used = []
         self._board = None
         self._first_turn = True
-        self._power_status = False
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -158,10 +157,6 @@ class SantoriniGame():
                 messagebox.showinfo(title=f"Player {player+1}'s god Card Info", message=f"Player {player+1} has been assigned {self._players[player].get_god_card().god_name}, whose power is:\n\n {self._players[player].get_god_card().get_power_description()}")
                 break
 
-    def _check_power(self, player):
-        self.power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._players[player].get_god_card().god_name} power on this turn? ")
-        return self.power_status
-
     """Includes logic to run the entire game."""
     def _run(self):
         if self._first_turn:
@@ -173,7 +168,7 @@ class SantoriniGame():
         while True:
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
-                turn = t.Turn(self.window, player, self._board, True, self.waiting)
+                turn = t.Turn(self.window, player, self._board, self.waiting)
                 while True:
                     move = turn.move(self.lbl_turn_info)
                     #If the player does not click a coordinate where a worker exists, repeat.
