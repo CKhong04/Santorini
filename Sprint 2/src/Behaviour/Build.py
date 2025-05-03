@@ -104,12 +104,8 @@ class Build(Behaviour):
             #Both the neighbour and current coordinate have towers on them
             elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
                 #Check if the neighbouring tower is two or more levels above the current.
-                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list() + 1):
+                    if nb.get_tower().get_has_dome() == True:
                         continue
-            #Only the neighbouring coordinate has a tower
-            elif nb.get_tower_occupied():
-                if len(nb.get_tower().get_block_list()) >= 2:
-                    continue
             #Everything else can be appended
             else:
                 temp.append(nb)
