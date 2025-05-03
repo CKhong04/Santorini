@@ -12,6 +12,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from Conditions import LoseCondition as lc
+from Conditions import WinCondition as wc
 
 from Behaviour import Build as b 
 from Behaviour import Move as m
@@ -80,7 +81,21 @@ class Turn:
                 #successful. Then, the player should be prompted to move again.
                 if move is not None:
                     break
-            self._curr_coordinate = self._game_board.get_selected_coordinate()
-            self.select_worker()
             
-            b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+            game_won = wc.WinCondition(self._player.get_player_num())
+            # game won - player reached third level of tower
+            if game_won == self._player.get_player_num():
+                messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Wins!", f"Player {self._player.get_player_num()+1} has won the game!")
+                return (self._player.get_player_num(), "Win!")
+            
+            # functionality to build in the game
+            while True:
+                
+                self._window.wait_variable(self._waiting)
+                self._curr_coordinate = self._game_board.get_selected_coordinate()
+                
+                build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                #Build will have returned None if the validation was not
+                #successful. Then, the player should be prompted to build again.
+                if build is not None:
+                    break
