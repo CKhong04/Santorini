@@ -84,3 +84,4 @@ class Turn:
             self.select_worker()
             
             m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+            b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
