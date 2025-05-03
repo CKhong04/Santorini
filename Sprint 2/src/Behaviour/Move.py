@@ -10,7 +10,7 @@ Date last updated: 03/05/2025
 
 import tkinter as tk
 from tkinter import messagebox
-import Behaviour
+from .Behaviour import Behaviour
 
 class Move(Behaviour):
     def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate):

@@ -9,7 +9,7 @@ Date last updated: 03/05/2025
 """
 
 import tkinter as tk
-import Aesthetics.colours as c
+from .colours import colours as c
 
 class PlayerShape():
     
