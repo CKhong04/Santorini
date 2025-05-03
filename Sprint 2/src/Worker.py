@@ -5,13 +5,14 @@ workers to use, such as checking its own valid moves and valid build squares
 and being able to set and get its coordinate position.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 03/05/2025
-Updated by: Chaitsee Mankad, 33110301
+Date last updated: 3/05/2025
+Updated by: Chaitsee Mankad, 33110301, De-arne Baker, 33106797
 """
 
 import tkinter as tk
 import Coordinate
 import Aesthetics.PlayerShape as ps
+import colours as c
 
 class Worker:
 
@@ -22,6 +23,8 @@ class Worker:
         self.window = window
         self._valid_moves = []
         self._valid_builds = []
+
+        self.canvas = canvas
 
         self._place_worker()
 
@@ -51,6 +54,10 @@ class Worker:
     """set_coordinate() sets the workers coordinate to the given value."""
     def set_coordinate(self, coordinate: Coordinate):
         self._coord = coordinate
+        self.canvas = tk.Canvas(coordinate.get_button(), width = 40, height = 43, bg=c.EMPTY_SQUARE_COLOUR, highlightthickness=0)
+        self._coord.set_canvas(self.canvas)
+        #self._coord.set_canvas(self.canvas)
+        #self._coord.set_worker_occupied(True)
         self._place_worker()
 
     """get_valid_moves() returns the list of valid moves for the worker."""
