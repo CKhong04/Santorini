@@ -4,13 +4,13 @@ It includes logic to create the board.
 
 Created by: Carissa Khong, 33111065
 Updated by: 
-Date last updated: 02/05/2025
+Date last updated: 03/05/2025
 
 """
 
 import tkinter as tk
 import Coordinate as c
-import colours
+import Aesthetics.colours as colours
 import random as r
 
 class GameBoard:

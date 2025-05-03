@@ -5,14 +5,13 @@ workers to use, such as checking its own valid moves and valid build squares
 and being able to set and get its coordinate position.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 30/04/2025
+Date last updated: 03/05/2025
 Updated by: Chaitsee Mankad, 33110301
 """
 
 import tkinter as tk
-from tkinter import messagebox
 import Coordinate
-import PlayerShape as ps
+import Aesthetics.PlayerShape as ps
 
 class Worker:
 

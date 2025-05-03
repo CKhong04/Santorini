@@ -10,7 +10,7 @@ Date last updated: 03/05/2025
 
 """
 
-import Tower as tow
+import Towers.Tower as tow
 import tkinter as tk
 
 

@@ -18,7 +18,7 @@ from GodCards import Artemis as a, Demeter as d
 import Player as p
 import random as r
 import Worker as w
-import colours as c
+import Aesthetics.colours as c
 import Turn as t
 
 class SantoriniGame():

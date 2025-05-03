@@ -11,9 +11,9 @@ import tkinter as tk
 from tkinter import messagebox
 
 import Coordinate
-import Dome as d
-import Block as b
-import Tower as t
+import Towers.Dome as d
+import Towers.Block as b
+import Towers.Tower as t
 import Player
 import GameBoard
 
