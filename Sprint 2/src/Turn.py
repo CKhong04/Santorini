@@ -61,81 +61,79 @@ class Turn:
     def player_turn(self, label):
          # check if the players workers can move (ie. lose condition)
         self._label = label
-        
-        game_lost = lc.LoseCondition(self._player.get_player_num()).check_lose(self._player.get_workers())
-        
-        # game lost - no valid moves
-        if game_lost == self._player.get_player_num():
-            messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
-            return (self._player.get_player_num(), "Lose")
-        
-        # game continues
-        else:
+
             #Functionality to move within the game.
-            while True:
-                self._label.configure(text="Please choose a worker to move")
-                #Only continue beyond the following line after the value of
-                # _waiting has changed, which occurs when a player clicks a
-                # button in the game board grid..
-                self._window.wait_variable(self._waiting)
-
-                self._curr_coordinate = self._game_board.get_selected_coordinate()
-                self.select_worker()
-                
-                move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
-                
-                #move will have returned None if the validation was not
-                #successful. Then, the player should be prompted to move again.
-                if move is not None:
-                    break
+        while True:
+            game_lost = lc.LoseCondition(self._player.get_player_num()).check_lose(self._player.get_workers())
+    
+            # game lost - no valid moves
+            if game_lost == self._player.get_player_num():
+                messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
+                return (self._player.get_player_num(), "Lose")
             
+            self._label.configure(text="Please choose a worker to move")
+            #Only continue beyond the following line after the value of
+            # _waiting has changed, which occurs when a player clicks a
+            # button in the game board grid..
+            self._window.wait_variable(self._waiting)
+
+            self._curr_coordinate = self._game_board.get_selected_coordinate()
+            self.select_worker()
+            
+            move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+            
+            #move will have returned None if the validation was not
+            #successful. Then, the player should be prompted to move again.
+            if move is not None:
+                break
+        
+        # if god card move ability is activated
+        if self._player.get_god_card().use_power() == "Move":
+            self._check_power(self._player.get_player_num()) 
+
+            if self._power_status:
+                while True:
+                    self._label.configure(text="God Ability Used: Please choose a worker to move")
+                    self._window.wait_variable(self._waiting)
+
+                    self._curr_coordinate = self._game_board.get_selected_coordinate()
+                    self.select_worker()
+                    
+                    move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                    
+                    if move is not None:
+                        break
+
+        game_won = wc.WinCondition(self._player.get_player_num()).check_win(self._selected_worker)
+        # game won - player reached third level of tower
+        if game_won == self._player.get_player_num():
+            messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Wins!", f"Player {self._player.get_player_num()+1} has won the game!")
+            return (self._player.get_player_num(), "Win!")
+        
+        # functionality to build in the game
+        while True:
+            self._label.configure(text="Please choose somewhere to build on.")
+            self._window.wait_variable(self._waiting)
+            self._curr_coordinate = self._game_board.get_selected_coordinate()
+            
+            build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+            #Build will have returned None if the validation was not
+            #successful. Then, the player should be prompted to build again.
+            if build is not None:
+                break
+
             # if god card move ability is activated
-            if self._player.get_god_card().use_power() == "Move":
-                self._check_power(self._player.get_player_num()) 
+        if self._player.get_god_card().use_power() == "Build":
+            self._check_power(self._player.get_player_num()) 
 
-                if self._power_status:
-                    while True:
-                        self._label.configure(text="God Ability Used: Please choose a worker to move")
-                        self._window.wait_variable(self._waiting)
-
-                        self._curr_coordinate = self._game_board.get_selected_coordinate()
-                        self.select_worker()
-                        
-                        move = m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
-                        
-                        if move is not None:
-                            break
-
-            game_won = wc.WinCondition(self._player.get_player_num()).check_win(self._selected_worker)
-            # game won - player reached third level of tower
-            if game_won == self._player.get_player_num():
-                messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Wins!", f"Player {self._player.get_player_num()+1} has won the game!")
-                return (self._player.get_player_num(), "Win!")
-            
-            # functionality to build in the game
-            while True:
-                self._label.configure(text="Please choose somewhere to build on.")
-                self._window.wait_variable(self._waiting)
-                self._curr_coordinate = self._game_board.get_selected_coordinate()
-                
-                build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
-                #Build will have returned None if the validation was not
-                #successful. Then, the player should be prompted to build again.
-                if build is not None:
-                    break
-
-                # if god card move ability is activated
-            if self._player.get_god_card().use_power() == "Build":
-                self._check_power(self._player.get_player_num()) 
-
-                if self._power_status:
-                    while True:
-                        self._label.configure(text="Please choose somewhere to build on.")
-                        self._window.wait_variable(self._waiting)
-                        self._curr_coordinate = self._game_board.get_selected_coordinate()
-                        
-                        build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
-                        #Build will have returned None if the validation was not
-                        #successful. Then, the player should be prompted to build again.
-                        if build is not None:
-                            break
+            if self._power_status:
+                while True:
+                    self._label.configure(text="Please choose somewhere to build on.")
+                    self._window.wait_variable(self._waiting)
+                    self._curr_coordinate = self._game_board.get_selected_coordinate()
+                    
+                    build = b.Build(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
+                    #Build will have returned None if the validation was not
+                    #successful. Then, the player should be prompted to build again.
+                    if build is not None:
+                        break

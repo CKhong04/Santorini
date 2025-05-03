@@ -38,7 +38,8 @@ class Move(Behaviour):
 
         
             # no valid moves 
-            if movable_coordinates is None:
+            if len(movable_coordinates) == 0:
+                self._selected_worker.set_valid_moves([])
                 messagebox.showinfo("No valid moves", "This worker has no valid moves")
                 return
             # check invalid move
@@ -55,13 +56,18 @@ class Move(Behaviour):
                 # set selected coordinate to the new coordinate
                 self._selected_worker.set_coordinate(new_coordinate)
                 self._selected_worker._place_worker()
+                #Set the valid moves for the worker according to its new position.
+                self._selected_worker.set_valid_moves(self.validation(new_coordinate))
                 return self._game_board.get_selected_coordinate()
 
     """
-    validation() implements the abstract method and returns the valid adjcacent coordinates to move to.
+    validation() implements the abstract method and returns the valid adjacent coordinates to move to.
     """
-    def validation(self):
-        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+    def validation(self, coord = None):
+        if coord is None:
+            neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+        else:
+            neighbours = coord.get_neighbours(self._game_board.get_all_coordinates())
         temp = []
         for i in range(len(neighbours)):
             nb = neighbours[i]
@@ -79,5 +85,4 @@ class Move(Behaviour):
                     continue
             #Everything else can be appended
             temp.append(nb)
-        self._selected_worker.set_valid_moves(temp)
         return temp
