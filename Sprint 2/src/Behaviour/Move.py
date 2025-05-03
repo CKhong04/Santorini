@@ -1,5 +1,6 @@
 """
-<<Class description>>
+Move is an abstract class that implements the Behaviour class 
+which allows checks valid moves and allows the player to move their worker.
 
 Created by: De-arne Baker, 33106797
 Date last updated: 03/05/2025

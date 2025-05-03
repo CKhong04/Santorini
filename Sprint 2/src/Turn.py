@@ -1,5 +1,6 @@
 """
-<<Class description>>
+Turn is a class which represents each player's turn within the Santorini game.
+It allows players the ability to move and build, as well as use their god ability.
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: De-arne Baker, 33106797 and Carissa Khong, 33111065
