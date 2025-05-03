@@ -62,14 +62,12 @@ class Turn:
          # check if the players workers can move (ie. lose condition)
         self._label = label
         
-        game_lost = lc.LoseCondition(self._player.get_player_num())
+        game_lost = lc.LoseCondition(self._player.get_player_num()).check_lose(self._player.get_workers())
         
         # game lost - no valid moves
         if game_lost == self._player.get_player_num():
             messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
             return (self._player.get_player_num(), "Lose")
-
-                        # select worker to move
         
         # game continues
         else:
@@ -108,7 +106,7 @@ class Turn:
                         if move is not None:
                             break
 
-            game_won = wc.WinCondition(self._player.get_player_num())
+            game_won = wc.WinCondition(self._player.get_player_num()).check_win(self._selected_worker)
             # game won - player reached third level of tower
             if game_won == self._player.get_player_num():
                 messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Wins!", f"Player {self._player.get_player_num()+1} has won the game!")

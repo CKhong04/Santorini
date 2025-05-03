@@ -23,5 +23,5 @@ class WinCondition:
             #Check if the tower has three blocks. This is the win condition.
             if len(tower.get_block_list()) == 3:
                 return self.player_num
-        #Win condition not satisfied, therefore return False
-        return False
+        #Win condition not satisfied, therefore return None
+        return None

@@ -179,19 +179,19 @@ class SantoriniGame():
     """
     def _change_game_status(self, action):
         if action is not None and len(action) == 2:
-            player_num = self.action[0]
-            condition = self.action[1]
+            player_num = action[0]
+            condition = action[1]
             #Where a player has lost the game, remove them from the list.
             if condition == "Lose":
                 self._players.pop(player_num)
                 #Only one player remains, celebrate them as a winner and exit the application.
                 if len(self._players) == 1:
                     messagebox.showinfo(f"Player {self._players[0]+1} Wins!", f"Congratulations Player {self._players[0]+1}! You have won!")
-                    exit
+                    self.window.destroy()
             #A player has won the game, create appropriate message box and exit the application.
             else:
                 messagebox.showinfo(f"Player {player_num+1} Wins!", f"Congratulations Player {player_num+1}! You have won!")
-                exit
+                self.window.destroy()
 
     def quit(self):
         messagebox.showinfo("Bye!", "Thank you for playing Santorini!")
