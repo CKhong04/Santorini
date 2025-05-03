@@ -61,36 +61,37 @@ class Turn:
             self._curr_coordinate = self._game_board.get_selected_coordinate()
             self.select_worker()
 
-            if self._selected_worker is None:
-                return
+            if self._selected_worker is not None:
             
-            # select coordinate to move to
-            label.configure(text="Please choose a coordinate to move to")
-            movable_coordinates = self.get_valid_moves()
+                # select coordinate to move to
+                label.configure(text="Please choose a coordinate to move to")
+                self._window.wait_variable(self._waiting)
 
-            # no valid moves 
-            if movable_coordinates is None:
-                messagebox.showinfo("No valid moves", "This worker has no valid moves")
-                return
-            # valid moves
-            else:
-                #Wait until a new button has been clicked
-                self._window.wait_variable(self.waiting)
-                # for now ignoring god cards 
+                movable_coordinates = self.get_valid_moves()
 
-
-                # select valid coordinate to move to
-                new_coordinate = self._game_board.get_selected_coordinate()
-                if new_coordinate in movable_coordinates:
+                # no valid moves 
+                if movable_coordinates is None:
+                    messagebox.showinfo("No valid moves", "This worker has no valid moves")
+                    return
+                # valid moves
+                else:
+                    #Wait until a new button has been clicked
                     
-                    # remove worker off current coordinate
-                    self.select_worker.remove_worker(self.worker.get_coordinate())
+                    # for now ignoring god cards 
 
-                    # set selected coordinate to the new coordinate
-                    self.worker.set_coordinate(new_coordinate)
-                    self.select_worker.place_worker(new_coordinate)
 
-                    return self._game_board.get_selected_coordinate()
+                    # select valid coordinate to move to
+                    new_coordinate = self._game_board.get_selected_coordinate()
+                    if new_coordinate in movable_coordinates:
+                        
+                        # remove worker off current coordinate
+                        self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
+
+                        # set selected coordinate to the new coordinate
+                        self._selected_worker.set_coordinate(new_coordinate)
+                        #self._selected_worker._place_worker()
+
+                        return self._game_board.get_selected_coordinate()
 
 
     

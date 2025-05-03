@@ -52,6 +52,7 @@ class Worker:
     """set_coordinate() sets the workers coordinate to the given value."""
     def set_coordinate(self, coordinate: Coordinate):
         self._coord = coordinate
+        self._place_worker()
 
     """get_valid_moves() returns the list of valid moves for the worker."""
     def get_valid_moves(self):

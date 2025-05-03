@@ -180,14 +180,15 @@ class SantoriniGame():
                     if move is not None:
                         break
                 
-                if move is not None and len(move) == 2:
-                    self._change_game_status(move)
+                # god class (will change to implement using strategy pattern)
+                #if move is not None and len(move) == 2:
+                   # self._change_game_status(move)
 
-                self.lbl_turn_info.configure(text="Please choose a coordinate to move to")
+                #self.lbl_turn_info.configure(text="Please choose a coordinate to move to")
 
 
                 
-                build = turn.build()
+                #build = turn.build()
                 
     """
     _change_game_status() is a private method, which only gets called when,
