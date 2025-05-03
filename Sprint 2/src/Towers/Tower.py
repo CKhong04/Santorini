@@ -27,11 +27,11 @@ class Tower:
     """
     get_has_dome() is a getter method that returns a boolean that represents if the tower has a dome or not   
     """
-    def get_has_dome(self, dome):
+    def get_has_dome(self):
         return self._has_dome
     
     """
     set_has_dome() is a setter method that allows for the private boolean attribute _has_dome to be modified   
     """
-    def set_has_dome(self, dome_bool: bool):
+    def set_has_dome(self, dome_bool: bool, dome):
         self._has_dome = dome_bool
