@@ -71,14 +71,13 @@ class Move(Behaviour):
             #Both the neighbour and current coordinate have towers on them
             elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
                 #Check if the neighbouring tower is two or more levels above the current.
-                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list + 1):
+                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list()) + 1:
                         continue
             #Only the neighbouring coordinate has a tower
             elif nb.get_tower_occupied():
                 if len(nb.get_tower().get_block_list()) >= 2:
                     continue
             #Everything else can be appended
-            else:
-                temp.append(nb)
+            temp.append(nb)
         self._selected_worker.set_valid_moves(temp)
         return temp

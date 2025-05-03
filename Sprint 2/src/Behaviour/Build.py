@@ -63,11 +63,11 @@ class Build(Behaviour):
                     if new_coordinate.get_tower_occupied():
                         tower_list = new_coordinate.get_tower().get_block_list()
                         if len(tower_list) == 3 :
-                            self.create_dome(new_coordinate, tower_list)
+                            self._create_dome(new_coordinate, tower_list)
                         else:
-                            self.create_block(new_coordinate, tower_list)
+                            self._create_block(new_coordinate, tower_list)
                     else:
-                        self.create_tower(new_coordinate)
+                        self._create_tower(new_coordinate)
             return True
 
     """
@@ -85,8 +85,7 @@ class Build(Behaviour):
                 if nb.get_tower().get_has_dome():
                     continue
             #Everything else can be appended
-            else:
-                temp.append(nb)
+            temp.append(nb)
         self._selected_worker.set_valid_builds(temp)
         return temp
     
@@ -95,10 +94,10 @@ class Build(Behaviour):
     """
     def _create_dome(self, new_coordinate, tower_list):
         tower_list.append(d.Dome(new_coordinate))
-        new_coordinate.get_tower.set_has_dome(True)
+        new_coordinate.get_tower().set_has_dome(True)
         visual_rep = ""
 
-        self._game_board.get_coordinate(self.row,self.col).config(bg=self._levels[len(tower_list)], text=visual_rep)
+        self._game_board.get_coordinate(self.row,self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep)
         # 
         canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
         canvas.place(relx=0.5, rely=0.5, anchor="center")
