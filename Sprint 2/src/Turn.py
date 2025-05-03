@@ -13,6 +13,7 @@ from tkinter import messagebox
 from Conditions import LoseCondition as lc
 
 from Behaviour import Build as b 
+from Behaviour import Move as m
 
 class Turn:
     
@@ -47,8 +48,10 @@ class Turn:
             messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
     
-    def move(self,label):
-        # check if the players workers can move (ie. lose condition)
+    def player_turn(self, label):
+         # check if the players workers can move (ie. lose condition)
+        self._label = label
+        
         game_lost = lc.LoseCondition(self._player.get_player_num())
         
         # game lost - no valid moves
@@ -56,50 +59,19 @@ class Turn:
             messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
             return (self._player.get_player_num(), "Lose")
 
+                        # select worker to move
+        
         # game continues
         else:
-            # select worker to move
-            label.configure(text="Please choose a worker to move")
-            
+            self._label.configure(text="Please choose a worker to move")
+                
             self._window.wait_variable(self._waiting) # wait until worker is selected
 
             self._curr_coordinate = self._game_board.get_selected_coordinate()
             self.select_worker()
-
-            if self._selected_worker is not None:
             
-                # select coordinate to move to
-                label.configure(text="Please choose a coordinate to move to")
-                
-                self._window.wait_variable(self._waiting)
+            m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
 
-                movable_coordinates = self.get_valid_moves()
-                new_coordinate = self._game_board.get_selected_coordinate()
-
-            
-                # no valid moves 
-                if movable_coordinates is None:
-                    messagebox.showinfo("No valid moves", "This worker has no valid moves")
-                    return
-                # chick invalid move
-                elif new_coordinate not in movable_coordinates:
-                    messagebox.showinfo("Invalid move", "Please select a valid coordinate to move to")
-                    return
-                # valid moves
-                else:
-                    # for now ignoring god cards 
-
-                    # select valid coordinate to move to
-                    if new_coordinate in movable_coordinates:   # don't really need this check
-                        
-                        # remove worker off current coordinate
-                        self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
-
-                        # set selected coordinate to the new coordinate
-                        self._selected_worker.set_coordinate(new_coordinate)
-                        #self._selected_worker._place_worker()
-
-                        return self._game_board.get_selected_coordinate()
 
 
     
@@ -115,29 +87,6 @@ class Turn:
         # lose_cond = lc.LoseCondition(self._player.get_number()).check_lose()
         # if win_cond != False and lose_cond != False:
         #     messagebox.showinfo(title=f"Player {win_cond} Wins!", message=f"Player {win_cond} Wins!")
-
-    def get_valid_moves(self):
-        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
-        temp = []
-        for i in range(len(neighbours)):
-            nb = neighbours[i]
-            #If a worker is already on the coordinate, cannot move there
-            if nb.get_worker_occupied():
-                continue
-            #Both the neighbour and current coordinate have towers on them
-            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
-                #Check if the neighbouring tower is two or more levels above the current.
-                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list + 1):
-                        continue
-            #Only the neighbouring coordinate has a tower
-            elif nb.get_tower_occupied():
-                if len(nb.get_tower().get_block_list()) >= 2:
-                    continue
-            #Everything else can be appended
-            else:
-                temp.append(nb)
-        self._selected_worker.set_valid_moves(temp)
-        return temp
     
  
     def get_valid_build(self):
