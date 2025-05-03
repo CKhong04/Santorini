@@ -116,7 +116,7 @@ class Build(Behaviour):
     """
     _create_tower() is a helper method for behaviour() to instantiate a Tower and outlines the visual logic pertaining to it.
     """
-    def create_tower(self, new_coordinate):
+    def _create_tower(self, new_coordinate):
         tower = t.Tower()
         new_coordinate.set_tower_occupied(True, tower)
         tower.get_block_list().append(b.Block(new_coordinate, 1)), True
