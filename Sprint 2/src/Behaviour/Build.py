@@ -59,13 +59,14 @@ class Build(Behaviour):
                     # board = self._board.get_all_coordinates()
 
                     if new_coordinate.get_tower_occupied():
-                        tower_list = new_coordinate.get_tower.get_block_list()
+                        tower_list = new_coordinate.get_tower().get_block_list()
                         if len(tower_list) == 3 :
                             self.create_block(new_coordinate, tower_list)
                         else:
                             self.create_block(new_coordinate, tower_list)
                     else:
                         self.create_tower(new_coordinate)
+            return True
 
     def validation(self):
         neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
@@ -75,8 +76,9 @@ class Build(Behaviour):
             #If a worker is already on the coordinate, cannot move there
             if nb.get_worker_occupied():
                 continue
-            elif nb.get_tower().get_has_dome():
-                continue
+            elif nb.get_tower_occupied() == True:
+                if nb.get_tower().get_has_dome():
+                    continue
             #Everything else can be appended
             else:
                 temp.append(nb)
