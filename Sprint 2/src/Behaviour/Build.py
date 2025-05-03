@@ -67,32 +67,11 @@ class Build(Behaviour):
                     if new_coordinate.get_tower_occupied():
                         tower_list = new_coordinate.get_tower.get_block_list()
                         if len(tower_list) == 3 :
-                            tower_list.append(d.Dome(new_coordinate))
-                            new_coordinate.get_tower.set_has_dome(True)
-                            visual_rep = ""
-
-                            self._game_board.get_coordinate(self.row,self.col).config(bg=self._levels[len(tower_list)], text=visual_rep)
-                            # 
-                            canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
-                            canvas.place(relx=0.5, rely=0.5, anchor="center")
-                            canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
-
+                            self.create_block(new_coordinate, tower_list)
                         else:
-                            tower_list.append(b.Block(new_coordinate, len(tower_list)+1))
-                            # smaller and justified north west
-                            visual_rep = "* " * len(tower_list) 
-                            self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
-
+                            self.create_block(new_coordinate, tower_list)
                     else:
-                        tower = t.Tower()
-                        new_coordinate.set_tower(tower)
-                        tower.get_block_list().append(b.Block(new_coordinate, 1)), True
-                        new_coordinate.set_tower_occupied(tower, True)
-                        tower_list = tower.get_block_list()
-
-                        visual_rep = "* " * len(tower_list) 
-                        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
-
+                        self.create_tower(new_coordinate)
 
     def validation(self):
         neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
@@ -102,13 +81,38 @@ class Build(Behaviour):
             #If a worker is already on the coordinate, cannot move there
             if nb.get_worker_occupied():
                 continue
-            #Both the neighbour and current coordinate have towers on them
-            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
-                #Check if the neighbouring tower is two or more levels above the current.
-                    if nb.get_tower().get_has_dome() == True:
-                        continue
+            if nb.get_tower().get_has_dome() == True:
+                continue
             #Everything else can be appended
             else:
                 temp.append(nb)
         self._selected_worker.set_valid_builds(temp)
         return temp
+    
+    def create_dome(self, new_coordinate, tower_list):
+        tower_list.append(d.Dome(new_coordinate))
+        new_coordinate.get_tower.set_has_dome(True)
+        visual_rep = ""
+
+        self._game_board.get_coordinate(self.row,self.col).config(bg=self._levels[len(tower_list)], text=visual_rep)
+        # 
+        canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
+        canvas.place(relx=0.5, rely=0.5, anchor="center")
+        canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
+
+    def create_block(self, new_coordinate, tower_list):
+        tower_list.append(b.Block(new_coordinate, len(tower_list)+1))
+        # smaller and justified north west
+        visual_rep = "* " * len(tower_list) 
+        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
+
+
+    def create_tower(self, new_coordinate):
+        tower = t.Tower()
+        new_coordinate.set_tower(tower)
+        tower.get_block_list().append(b.Block(new_coordinate, 1)), True
+        new_coordinate.set_tower_occupied(tower, True)
+        tower_list = tower.get_block_list()
+
+        visual_rep = "* " * len(tower_list) 
+        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
