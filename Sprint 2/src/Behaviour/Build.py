@@ -61,7 +61,7 @@ class Build(Behaviour):
                     if new_coordinate.get_tower_occupied():
                         tower_list = new_coordinate.get_tower().get_block_list()
                         if len(tower_list) == 3 :
-                            self.create_block(new_coordinate, tower_list)
+                            self.create_dome(new_coordinate, tower_list)
                         else:
                             self.create_block(new_coordinate, tower_list)
                     else:
