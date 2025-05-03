@@ -3,7 +3,7 @@ Player is a class which represents each player in Santorini. It keeps track of
 its own workers, its god card (if it has one), its player number and shape.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 30/04/2025
+Date last updated: 03/05/2025
 
 """
 

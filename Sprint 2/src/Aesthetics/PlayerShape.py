@@ -4,12 +4,12 @@ players' workers. There are four different shapes and six different colours
 available for players to choose from.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 26/04/2025
+Date last updated: 03/05/2025
 
 """
 
 import tkinter as tk
-import colours as c
+import Aesthetics.colours as c
 
 class PlayerShape():
     
