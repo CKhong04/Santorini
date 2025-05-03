@@ -169,12 +169,9 @@ class SantoriniGame():
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 turn = t.Turn(self.window, player, self._board, self.waiting)
-                turn.player_turn(self.lbl_turn_info)
-                
-                # god class (will change to implement using strategy pattern)
-                #if move is not None and len(move) == 2:
-                   # self._change_game_status(move)       
-                #build = turn.build()
+                result = turn.player_turn(self.lbl_turn_info)
+                if result is not None and len(result) == 2:
+                    self._change_game_status(result)
                 
     """
     _change_game_status() is a private method, which only gets called when,

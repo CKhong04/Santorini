@@ -15,7 +15,7 @@ class Tower:
     
     def __init__(self):
         self._block_list = []
-        self._has_dome = bool
+        self._has_dome = False
 
     def get_block_list(self):
         return self._block_list
