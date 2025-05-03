@@ -2,26 +2,25 @@
 <<Class description>>
 
 Created by: Chaitsee Mankad, 33110301
+Updated by: Carissa Khong, 33111065
 
-Date last updated: 30/04/2025
+Date last updated: 03/05/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
 
-import Coordinate
 import Towers.Dome as d
 import Towers.Block as b
-import Towers.Tower as t
-import Worker
-import GameBoard
+import Towers.Tower as b
 
 from Aesthetics import colours
 
-class Build:
+from .Behaviour import Behaviour
+
+class Build(Behaviour):
     def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate):
-        # self.selected_coord = selected_coord #coordinate being built on
         self._window = window
         self._label = label
         self._game_board = game_board
@@ -29,7 +28,7 @@ class Build:
         self._selected_worker = selected_worker
         self._curr_coordinate = curr_coordinate
 
-        self.levels = colours.BLOCK_COLOURS
+        self._levels = colours.BLOCK_COLOURS
 
 
     def behaviour(self):
@@ -39,25 +38,28 @@ class Build:
             # select coordinate to build on
             self._label.configure(text="Please choose a coordinate to build on")
             
+            #Wait until player clicks a button, changing the value of _waiting.
             self._window.wait_variable(self._waiting)
 
-            movable_coordinates = self.get_valid_build()
+            buildable_coordinates = self.get_valid_build()
             new_coordinate = self._game_board.get_selected_coordinate()
 
-        
-            # no valid moves 
-            if movable_coordinates is None:
+            #Perform validation, if it does not pass, return None, allowing the
+            #calling class to call new behaviour.
+
+            #Where no valid build squares
+            if buildable_coordinates is None:
                 messagebox.showinfo("No valid builds", "This worker has no valid builds")
                 return
-            # chick invalid build
-            elif new_coordinate not in movable_coordinates:
+            # Check invalid build
+            elif new_coordinate not in buildable_coordinates:
                 messagebox.showinfo("Invalid build", "Please select a valid coordinate to build on")
                 return
-            # valid moves
+            # Valid builds
             else:
 
-                # select valid coordinate to build to
-                if new_coordinate in movable_coordinates:
+                # select valid coordinate to build on
+                if new_coordinate in buildable_coordinates:
                     
                     self.row, self.col = new_coordinate.get_coordinate()
                     # board = self._board.get_all_coordinates()
@@ -69,9 +71,9 @@ class Build:
                             new_coordinate.get_tower.set_has_dome(True)
                             visual_rep = ""
 
-                            self._game_board.get_coordinate(self.row,self.col).config(bg=self.levels[len(tower_list)], text=visual_rep)
+                            self._game_board.get_coordinate(self.row,self.col).config(bg=self._levels[len(tower_list)], text=visual_rep)
                             # 
-                            canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col), width=60, height=60, bg=self.levels[len(tower_list)], highlightthickness=0)
+                            canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
                             canvas.place(relx=0.5, rely=0.5, anchor="center")
                             canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
 
@@ -79,7 +81,7 @@ class Build:
                             tower_list.append(b.Block(new_coordinate, len(tower_list)+1))
                             # smaller and justified north west
                             visual_rep = "* " * len(tower_list) 
-                            self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self.levels[len(tower_list)], text=visual_rep) 
+                            self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
 
                     elif new_coordinate.get_tower_occupied() == False:
                         tower = t.Tower(new_coordinate)
@@ -88,7 +90,7 @@ class Build:
                         tower_list = tower.get_block_list()
 
                         visual_rep = "* " * len(tower_list) 
-                        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self.levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
+                        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
 
 
     def validation(self):
