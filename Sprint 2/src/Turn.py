@@ -32,7 +32,8 @@ class Turn:
         self._waiting = wait_var
 
     """
-    _check_power() checks if the player wants to use their god card power.
+    _check_power() is a private method that creates a message box for the Player to decide if they want to activate their God power for this Turn.
+    It stores annd returns this value as a boolean
     """
     def _check_power(self, player):
         self._power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._player.get_god_card().god_name} power on this turn? ")
