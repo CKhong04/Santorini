@@ -45,10 +45,10 @@ class Move(Behaviour):
                 return
             # check invalid move
             elif new_coordinate not in movable_coordinates:
-                messagebox.showinfo("Invalid move", "Please select a valid coordinate you haven't been on this turn to move to")
+                messagebox.showinfo("Invalid move", "Please select a different coordinate to move to")
                 return
             elif new_coordinate == self._previous_coord:
-                messagebox.showinfo("Invalid move", "Please select a different coordinate to move to")
+                messagebox.showinfo("Invalid move", "Please select a valid coordinate you haven't been on this turn to move to")
                 return
             # valid moves
             else:
