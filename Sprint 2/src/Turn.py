@@ -31,17 +31,15 @@ class Turn:
         self._power_status = False
         self._waiting = wait_var
 
+    """
+    _check_power() checks if the player wants to use their god card power.
+    """
     def _check_power(self, player):
         self._power_status = messagebox.askyesno(title=f"Use Player {player+1}'s God Card: \n", message=f"Would you like to use your god card {self._player.get_god_card().god_name} power on this turn? ")
-       #return self.power_status
-    
-    def _set_power_status(self, power_status):
-        self._power_status = power_status
-        if self._power_status == True:
-            messagebox.showinfo("Power Status", "God card power has been activated")
-        else:
-            messagebox.showinfo("Power Status", "God card power has not been activated")
-
+       
+    """
+    select_worker() checks if the player has selected a worker to move.
+    """
     def select_worker(self):
         self._selected_worker = None
         
@@ -56,7 +54,9 @@ class Turn:
         if self._selected_worker is None:
             messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
-    
+    """
+    player_turn() is the main method that implements the player's turn.
+    """
     def player_turn(self, label):
          # check if the players workers can move (ie. lose condition)
         self._label = label

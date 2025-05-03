@@ -21,8 +21,9 @@ class Move(Behaviour):
         self._selected_worker = selected_worker
         self._curr_coordinate = curr_coordinate
 
-        #self.behaviour()
-
+    """
+    behaviour() implements the abstract method and contains the functionality for the selected worker to move.
+    """
     def behaviour(self):
     
         if self._selected_worker is not None:
@@ -56,7 +57,9 @@ class Move(Behaviour):
                 self._selected_worker._place_worker()
                 return self._game_board.get_selected_coordinate()
 
-
+    """
+    validation() implements the abstract method and returns the valid adjcacent coordinates to move to.
+    """
     def validation(self):
         neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
         temp = []

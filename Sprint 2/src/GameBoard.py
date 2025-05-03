@@ -3,7 +3,7 @@ GameBoard is a class which governs the setup and maintenance of the game board.
 It includes logic to create the board.
 
 Created by: Carissa Khong, 33111065
-Updated by: 
+Updated by: De-Arne Baker, 33106797
 Date last updated: 03/05/2025
 
 """
@@ -60,12 +60,23 @@ class GameBoard:
     def get_all_coordinates(self):
         return self._coordinate
     
+    """
+    get_selected_coordinate() returns the selected coordinate.
+    """
     def get_selected_coordinate(self):
         return self.selected_coordinate
     
+    """
+    set_selected_coordinate() sets the selected coordinate to the given
+    coordinate.
+    """
     def set_selected_coordinate(self, coordinate):
         self.selected_coordinate = coordinate
 
+    """
+    _choose_btn_logic() is a private method which is called when a button
+    is pressed. 
+    """
     def _choose_btn_logic(self, id):
         while True:
             num = r.randint(0, 5)
