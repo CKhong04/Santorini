@@ -29,12 +29,8 @@ class Build:
         # self.row, self.col = selected_coord.get_coordinate()
         # self._board.get_coordinate[self.row, self.col]
 
-        self.levels = {
-            1: "#D3D3D3",  # Light Gray
-            2: "#A9A9A9",  # Dark Gray
-            3: "#696969",  # Dim Gray
-            4: "white"   # Reset color to light gray after 4 clicks
-        }
+        self.levels = {colours.BLOCK_COLOURS}
+
 
     def build(self, label):
         # check if existing tower
