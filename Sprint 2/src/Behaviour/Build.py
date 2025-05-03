@@ -30,7 +30,9 @@ class Build(Behaviour):
 
         self._levels = colours.BLOCK_COLOURS
 
-
+    """
+    behaviour() outlines the logic for what should happen when a worker builds on a square.
+    """
     def behaviour(self):
     
         if self._selected_worker is not None:
@@ -68,6 +70,9 @@ class Build(Behaviour):
                         self.create_tower(new_coordinate)
             return True
 
+    """
+    validation() outlines the logic for which squares the worker can build on and appends them to a list.
+    """
     def validation(self):
         neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
         temp = []
@@ -85,8 +90,10 @@ class Build(Behaviour):
         self._selected_worker.set_valid_builds(temp)
         return temp
     
-
-    def create_dome(self, new_coordinate, tower_list):
+    """
+    _create_dome() is a helper method for behaviour() to instantiate a Dome and outlines the visual logic pertaining to it.
+    """
+    def _create_dome(self, new_coordinate, tower_list):
         tower_list.append(d.Dome(new_coordinate))
         new_coordinate.get_tower.set_has_dome(True)
         visual_rep = ""
@@ -97,13 +104,18 @@ class Build(Behaviour):
         canvas.place(relx=0.5, rely=0.5, anchor="center")
         canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
 
-    def create_block(self, new_coordinate, tower_list):
+    """
+    _create_block() is a helper method for behaviour() to instantiate a Block and outlines the visual logic pertaining to it.
+    """
+    def _create_block(self, new_coordinate, tower_list):
         tower_list.append(b.Block(new_coordinate, len(tower_list)+1))
         # smaller and justified north west
         visual_rep = "* " * len(tower_list) 
         self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
 
-
+    """
+    _create_tower() is a helper method for behaviour() to instantiate a Tower and outlines the visual logic pertaining to it.
+    """
     def create_tower(self, new_coordinate):
         tower = t.Tower()
         new_coordinate.set_tower_occupied(True, tower)
