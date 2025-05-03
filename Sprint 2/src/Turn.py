@@ -90,7 +90,7 @@ class Turn:
             
             # functionality to build in the game
             while True:
-                
+                self._label.configure(text="Please choose somewhere to build on.")
                 self._window.wait_variable(self._waiting)
                 self._curr_coordinate = self._game_board.get_selected_coordinate()
                 

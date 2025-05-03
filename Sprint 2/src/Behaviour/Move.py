@@ -56,8 +56,7 @@ class Move(Behaviour):
 
                     # set selected coordinate to the new coordinate
                     self._selected_worker.set_coordinate(new_coordinate)
-                    #self._selected_worker._place_worker()
-
+                    self._selected_worker._place_worker()
                     return self._game_board.get_selected_coordinate()
 
 

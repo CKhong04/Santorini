@@ -34,12 +34,6 @@ class Build(Behaviour):
     def behaviour(self):
     
         if self._selected_worker is not None:
-        
-            # select coordinate to build on
-            self._label.configure(text="Please choose a coordinate to build on")
-            
-            #Wait until player clicks a button, changing the value of _waiting.
-            self._window.wait_variable(self._waiting)
 
             buildable_coordinates = self.validation()
             new_coordinate = self._game_board.get_selected_coordinate()
