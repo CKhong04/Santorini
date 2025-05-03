@@ -80,41 +80,7 @@ class Turn:
                 #successful. Then, the player should be prompted to move again.
                 if move is not None:
                     break
-
-    def build(self, label):
-        # call build class
-
-        b.Build(self._game_board, self._player(), )
-        # check if god card activated 
-        if self._power_status == True:
-            b.Build(self._game_board, self._player())
-        # call win condition after moving
-
-        # win_cond = wc.WinCondition(self._player.get_number()).check_win()
-        # lose_cond = lc.LoseCondition(self._player.get_number()).check_lose()
-        # if win_cond != False and lose_cond != False:
-        #     messagebox.showinfo(title=f"Player {win_cond} Wins!", message=f"Player {win_cond} Wins!")
-    
- 
-    def get_valid_build(self):
-        neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
-        temp = []
-        for i in range(len(neighbours)):
-            nb = neighbours[i]
-            #If a worker is already on the coordinate, cannot move there
-            if nb.get_worker_occupied():
-                continue
-            #Both the neighbour and current coordinate have towers on them
-            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
-                #Check if the neighbouring tower is two or more levels above the current.
-                    if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list() + 1):
-                        continue
-            #Only the neighbouring coordinate has a tower
-            elif nb.get_tower_occupied():
-                if len(nb.get_tower().get_block_list()) >= 2:
-                    continue
-            #Everything else can be appended
-            else:
-                temp.append(nb)
-        self._selected_worker.set_valid_builds(temp)
-        return temp
+            self._curr_coordinate = self._game_board.get_selected_coordinate()
+            self.select_worker()
+            
+            m.Move(self._window, label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate).behaviour()
