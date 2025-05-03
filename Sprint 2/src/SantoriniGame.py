@@ -193,6 +193,10 @@ class SantoriniGame():
                 messagebox.showinfo(f"Player {player_num+1} Wins!", f"Congratulations Player {player_num+1}! You have won!")
                 self.window.destroy()
 
+    """
+    A method that is called to exit the game and close the game window.
+    Also displays a message box before exiting
+    """
     def quit(self):
         messagebox.showinfo("Bye!", "Thank you for playing Santorini!")
         self.window.destroy()
