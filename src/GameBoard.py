@@ -9,6 +9,8 @@ Date last updated: 03/05/2025
 """
 
 import tkinter as tk
+from tkmacosx import Button as B
+
 import Coordinate as c
 import Aesthetics.colours as colours
 import random as r
@@ -38,17 +40,20 @@ class GameBoard:
     def _create_coordinates(self):
         for i in range(self.board_size):
             for j in range(self.board_size):
-                self._coordinate[i].append(c.Coordinate(i, j,tk.Button(self.window,
+                self._coordinate[i].append(c.Coordinate(i, j,B(self.window,
                                                             text=' ',
                                                             font=('Arial', 24),
-                                                            width=4,
-                                                            height = 2,
+                                                            width = 80,
+                                                            height = 80,
                                                             bg = colours.EMPTY_SQUARE_COLOUR,
                                                             command=lambda button = i*self.board_size+j: self._choose_btn_logic(button))
                                                             ))
         for row in range(self.board_size):
             for col in range(self.board_size):
-                self._coordinate[row][col].get_button().grid(row=row + 2, column=col)
+                if col == 0:
+                    self._coordinate[row][col].get_button().grid(row=row+2, column=col, padx=(20, 3), pady=(3,3))
+                else:
+                    self._coordinate[row][col].get_button().grid(row=row + 2, column=col, padx=(3,3), pady=(3,3))
     
     """get_coordinate() is a getter which returns the specified coordinate."""
     def get_coordinate(self, i, j):

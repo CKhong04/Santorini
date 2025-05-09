@@ -104,7 +104,7 @@ class Build(Behaviour):
 
         canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col).get_button(), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
         canvas.place(relx=0.5, rely=0.5, anchor="center")
-        canvas.create_oval(10, 10, 50, 50, fill="lightblue", outline="lightblue")
+        canvas.create_oval(10, 10, 50, 50, fill=colours.DOME_COLOUR, outline="lightblue")
 
     """
     _create_block() is a private helper method for behaviour() to instantiate a Block and outlines the visual logic pertaining to it.
