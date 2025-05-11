@@ -4,13 +4,10 @@ Blocks can be built on top of one another so the block level is also passed in
 so that it knows where in the tower it is, with a getter method to return it.
 
 Created by: Chaitsee Mankad, 33110301
-Updated by: 
-Date last updated: 30/04/2025
+Updated by: Carissa Khong, 33111065
+Date last updated: 11/05/2025
 
 """
-
-import tkinter as tk
-from tkinter import messagebox
 
 import Coordinate
 
@@ -18,10 +15,6 @@ class Block:
 
     def __init__(self, coordinate: Coordinate, block_level: int):
         self._coord = coordinate
-        # self._shape = shape
-        # self.window = window
-        # self._canvas = canvas
-
         self._block_level = block_level
 
     """

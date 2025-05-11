@@ -3,12 +3,10 @@ A class that represents the Dome that is placed ontop of a tower which has a hei
 Workers build Domes when the tower reaches this height.
 
 Created by: Chaitsee Mankad
+Updated by: Carissa Khong, 33111065
 Date last updated: 30/04/2025
 
 """
-
-import tkinter as tk
-from tkinter import messagebox
 
 import Coordinate
 

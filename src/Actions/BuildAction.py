@@ -1,10 +1,10 @@
 """
-Build implements the abstract Behaviour class that allows the Worker 
+Build implements the abstract Action class that allows the Worker 
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: Carissa Khong, 33111065
 
-Date last updated: 03/05/2025
+Date last updated: 11/05/2025
 
 """
 
@@ -17,24 +17,22 @@ import Towers.Tower as t
 
 from Aesthetics import colours
 
-from .Behaviour import Behaviour
+from .Action import Action
 
-class Build(Behaviour):
-    def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate,previous_coord):
-        self._window = window
+class BuildAction(Action):
+    def __init__(self, label, game_board, selected_worker, previous_coord):
         self._label = label
         self._game_board = game_board
-        self._waiting = wait_var
         self._selected_worker = selected_worker
-        self._curr_coordinate = curr_coordinate
         self._previous_coord = previous_coord
+        self._new_coord = None
 
         self._levels = colours.BLOCK_COLOURS
 
     """
-    behaviour() outlines the logic for what should happen when a worker builds on a square.
+    action() outlines the logic for what should happen when a worker builds on a square.
     """
-    def behaviour(self):
+    def action(self):
     
         if self._selected_worker is not None:
 
@@ -42,7 +40,7 @@ class Build(Behaviour):
             new_coordinate = self._game_board.get_selected_coordinate()
 
             #Perform validation, if it does not pass, return None, allowing the
-            #calling class to call new behaviour.
+            #calling class to call new action.
 
             #Where no valid build squares
             if len(buildable_coordinates) == 0:
@@ -62,17 +60,17 @@ class Build(Behaviour):
                 # select valid coordinate to build on
                 if new_coordinate in buildable_coordinates:
                     
-                    self.row, self.col = new_coordinate.get_coordinate()
-                    # board = self._board.get_all_coordinates()
+                    self._row, self._col = new_coordinate.get_coordinate()
+                    self._new_coord = new_coordinate
 
-                    if new_coordinate.get_tower_occupied():
-                        tower_list = new_coordinate.get_tower().get_block_list()
+                    if self._new_coord.get_tower_occupied():
+                        tower_list = self._new_coord.get_tower().get_block_list()
                         if len(tower_list) == 3 :
-                            self._create_dome(new_coordinate, tower_list)
+                            self._create_dome()
                         else:
-                            self._create_block(new_coordinate, tower_list)
+                            self._create_block()
                     else:
-                        self._create_tower(new_coordinate)
+                        self._create_tower()
             return True
 
     """
@@ -95,34 +93,35 @@ class Build(Behaviour):
         return temp
     
     """
-    _create_dome() is a private helper method for behaviour() to instantiate a Dome and outlines the visual logic pertaining to it.
+    _create_dome() is a private helper method for action() to instantiate a Dome and outlines the visual logic pertaining to it.
     """
-    def _create_dome(self, new_coordinate, tower_list):
-        dome = d.Dome(new_coordinate)
+    def _create_dome(self):
+        dome = d.Dome(self._new_coord)
+        self._new_coord.get_tower().set_has_dome(True)
+        tower_list = self._new_coord.get_tower().get_block_list()
         tower_list.append(dome)
-        new_coordinate.get_tower().set_has_dome(True, dome)
 
-        canvas = tk.Canvas(self._game_board.get_coordinate(self.row, self.col).get_button(), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
+        canvas = tk.Canvas(self._game_board.get_coordinate(self._row, self._col).get_button(), width=60, height=60, bg=self._levels[len(tower_list)], highlightthickness=0)
         canvas.place(relx=0.5, rely=0.5, anchor="center")
-        canvas.create_oval(10, 10, 50, 50, fill=colours.DOME_COLOUR, outline="lightblue")
+        canvas.create_oval(10, 10, 50, 50, fill=colours.DOME_COLOUR, outline=colours.DOME_COLOUR)
 
     """
-    _create_block() is a private helper method for behaviour() to instantiate a Block and outlines the visual logic pertaining to it.
+    _create_block() is a private helper method for action() to instantiate a Block and outlines the visual logic pertaining to it.
     """
-    def _create_block(self, new_coordinate, tower_list):
-        tower_list.append(b.Block(new_coordinate, len(tower_list)+1))
-        # smaller and justified north west
+    def _create_block(self):
+        tower_list = self._new_coord.get_tower().get_block_list()
+        tower_list.append(b.Block(self._new_coord, len(tower_list)+1))
         visual_rep = "* " * len(tower_list) 
-        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
+        self._game_board.get_coordinate(self._row, self._col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep) 
 
     """
-    _create_tower() is a private helper method for behaviour() to instantiate a Tower and outlines the visual logic pertaining to it.
+    _create_tower() is a private helper method for action() to instantiate a Tower and outlines the visual logic pertaining to it.
     """
-    def _create_tower(self, new_coordinate):
+    def _create_tower(self):
         tower = t.Tower()
-        new_coordinate.set_tower_occupied(True, tower)
-        tower.get_block_list().append(b.Block(new_coordinate, 1)), True
+        self._new_coord.set_tower_occupied(True, tower)
+        tower.get_block_list().append(b.Block(self._new_coord, 1)), True
         tower_list = tower.get_block_list()
         #Set visual representation of the tower.
         visual_rep = "* "
-        self._game_board.get_coordinate(self.row, self.col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep, anchor = 'ne') 
+        self._game_board.get_coordinate(self._row, self._col).get_button().config(bg=self._levels[len(tower_list)], text=visual_rep, anchor = 'ne') 

@@ -4,7 +4,7 @@ It allows players the ability to move and build, as well as use their god abilit
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: De-arne Baker, 33106797 and Carissa Khong, 33111065
-Date last updated: 09/05/2025
+Date last updated: 11/05/2025
 
 """
 
@@ -14,15 +14,13 @@ from tkinter import messagebox
 from Conditions import LoseCondition as lc
 from Conditions import WinCondition as wc
 
-from Behaviour import Build as b 
-from Behaviour import Move as m
+from Actions import BuildAction as b 
+from Actions import MoveAction as m
 
 class Turn:
     
     def __init__(self, window, player, game_board, wait_var: tk.IntVar):
-        
-        self._valid_coordinates = [] # ahhh is this for which it can be built or moved to???
-        self._selected_coordinate = None # type Coordinate
+    
         self._selected_worker = None
         self._curr_coordinate = None
         self._player = player
@@ -107,7 +105,7 @@ class Turn:
             self._window.wait_variable(self._waiting)
             self._curr_coordinate = self._game_board.get_selected_coordinate()
             
-            build = b.Build(self._window, self._label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_build_coord).behaviour()
+            build = b.BuildAction(self._label, self._game_board, self._selected_worker, self._previous_build_coord).action()
             #Build will have returned None if the validation was not
             #successful. Then, the player should be prompted to build again.
             if build is not None:
@@ -124,4 +122,4 @@ class Turn:
         self._previous_coord = self._game_board.get_selected_coordinate()
         self.select_worker()
         
-        return m.Move(self._window, self._label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_coord).behaviour()
+        return m.MoveAction(self._window, self._label, self._game_board, self._waiting, self._selected_worker,self._curr_coordinate,self._previous_coord).action()

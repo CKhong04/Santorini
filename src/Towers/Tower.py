@@ -3,15 +3,10 @@ A class that represents the Tower that a Worker builds during their Turn.
 It manages a list of Blocks that the tower is made up of and Dome.
 
 Created by: Chaitsee Mankad, 3110301
-Date last updated: 03/05/2025
+Updated by: Carissa Khong, 33111065
+Date last updated: 11/05/2025
 
 """
-
-import tkinter as tk
-from tkinter import messagebox
-
-import Coordinate
-
 class Tower:
     
     def __init__(self):
@@ -33,5 +28,5 @@ class Tower:
     """
     set_has_dome() is a setter method that allows for the private boolean attribute _has_dome to be modified   
     """
-    def set_has_dome(self, dome_bool: bool, dome):
+    def set_has_dome(self, dome_bool: bool):
         self._has_dome = dome_bool

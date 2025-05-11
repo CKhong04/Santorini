@@ -4,15 +4,15 @@ which allows checks valid moves and allows the player to move their worker.
 
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
-Date last updated: 03/05/2025
+Date last updated: 11/05/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
-from .Behaviour import Behaviour
+from .Action import Action
 
-class Move(Behaviour):
+class MoveAction(Action):
     def __init__(self, window, label, game_board, wait_var: tk.IntVar, selected_worker, curr_coordinate,previous_coord):
         self._window = window
         self._label = label
@@ -23,9 +23,9 @@ class Move(Behaviour):
         self._previous_coord = previous_coord
 
     """
-    behaviour() implements the abstract method and contains the functionality for the selected worker to move.
+    action() implements the abstract method and contains the functionality for the selected worker to move.
     """
-    def behaviour(self):
+    def action(self):
     
         if self._selected_worker is not None:
         
