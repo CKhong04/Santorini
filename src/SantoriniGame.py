@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 03/05/2025
+Date last updated: 13/05/2025
 
 """
 
@@ -168,10 +168,10 @@ class SantoriniGame():
         while True:
             for player in self._players:
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
-                turn = t.Turn(self.window, player, self._board, self.waiting)
-                result = turn.player_turn(self.lbl_turn_info)
-                if result is not None and len(result) == 2:
-                    self._change_game_status(result)
+                #Call player turn method, which creates necessary actions.
+                status = player.turn(self.window, self.lbl_turn_info, self._board, self.waiting)
+                #Check if the game has finished after the turn.
+                self._change_game_status(status)
                 
     """
     _change_game_status() is a private method, which only gets called when,

@@ -3,12 +3,14 @@ Player is a class which represents each player in Santorini. It keeps track of
 its own workers, its god card (if it has one), its player number and shape.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 03/05/2025
+Date last updated: 13/05/2025
 
 """
 
 import tkinter as tk
+from tkinter import messagebox
 from Aesthetics import PlayerShape as ps
+from Actions import MoveAction as m, BuildAction as b, TritonMoveAction as tm
 
 class Player:
     
@@ -17,6 +19,8 @@ class Player:
         self._shape = []
         self.workers = []
         self.god_card = None
+
+        self._selected_worker = None
 
     """get_shape() returns the shape the player has chosen."""
     def get_shape(self):
@@ -61,3 +65,25 @@ class Player:
     """
     def get_player_num(self):
         return self.play_num
+    
+    def turn(self, window, label, game_board, wait_var: tk.IntVar):
+        while True:
+            move = m.MoveAction(window, label, game_board, wait_var, self).action()
+            if move is not None:
+                break
+        #Check if the game has finished. If so, return immediately
+        if len(move) == 2:
+            return move
+        while True:
+            build = b.BuildAction(window, label, game_board, self._selected_worker, wait_var).action()
+            if build is not None:
+                break
+        #Can call other actions as necessary for the god cards    
+
+    """
+    _check_use_power() is a private method that creates a message box for the
+    Player to decide if they want to activate their God power for this Turn.
+    It stores annd returns this value as a boolean.
+    """
+    def _check_use_power(self):
+        return messagebox.askyesno(title=f"Use Player {self.get_player_num()+1}'s God Card: \n", message=f"Would you like to use your god card, {self.get_god_card().god_name}'s power on this turn?")
