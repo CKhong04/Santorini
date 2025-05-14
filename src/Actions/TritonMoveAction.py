@@ -25,8 +25,6 @@ class TritonMoveAction(MoveAction):
         if self._extra_move:
             #Reset the extra move for the next turn
             self._extra_move = False
-            #Make the player pick their worker again.
-            self._choose_worker()
             #Repeat the move action.
             self.action()
         return action
@@ -42,7 +40,7 @@ class TritonMoveAction(MoveAction):
                     #Check if the player wants to use their power.
                     if messagebox.askyesno(title=f"Use God Card", message=f"Would you like to use your god card, Triton's power on this turn?"):
                         self._extra_move = True
-                    self._first_ask = False
+                    self._can_ask = False
         temp = []
         for i in range(len(neighbours)):
             nb = neighbours[i]
@@ -61,6 +59,3 @@ class TritonMoveAction(MoveAction):
             #Everything else can be appended
             temp.append(nb)
         return temp
-    
-    def _choose_worker(self):
-        return super()._choose_worker()
