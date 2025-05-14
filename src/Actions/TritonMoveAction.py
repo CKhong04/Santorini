@@ -1,5 +1,9 @@
 """
-Class documentation
+TritonMoveAction is a specialised instance of the MoveAction class. It is only
+used for players equipped with the Triton god card. It makes minimal changes to
+the validation method from the MoveAction class. It also calls its own action
+method whenever the worker has moved into a perimeter space and the player
+indicates that they would like to use their god power.
 
 Created by: Carissa Khong, 33111065
 Last updated: 14/05/2025
@@ -14,10 +18,17 @@ class TritonMoveAction(MoveAction):
         self._extra_move = False
         self._can_ask = False
 
-    def action(self):
-        action = super().action()
-        if type(action) is tuple:
-            return action
+    """
+    The action() method from the MoveAction class, with an extra call to
+    validate the coordinate the player is moving to. Therefore, if the
+    coordinate is on the perimeter of the board, the player can move again.
+    """
+    def action(self, selected_worker = None):
+        if selected_worker is not None:
+            self._selected_worker = selected_worker
+        move = super().action()
+        if type(move) is tuple:
+            return move
         #Now check the neighbours of the selected coordinate.
         self._can_ask = True
         self.validation(self._game_board.get_selected_coordinate())
@@ -26,9 +37,15 @@ class TritonMoveAction(MoveAction):
             #Reset the extra move for the next turn
             self._extra_move = False
             #Repeat the move action.
-            self.action()
-        return action
+            self._curr_coordinate = self._selected_worker.get_coordinate()
+            self.action(move)
+        return move
     
+    """
+    validation() checks the original neighbours list generated for its length.
+    If the length is less than or equal to 5, it is a perimeter space and the
+    player should be asked if they want to use Triton's power. 
+    """
     def validation(self, coord=None):
         if coord is None:
             neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
@@ -41,21 +58,4 @@ class TritonMoveAction(MoveAction):
                     if messagebox.askyesno(title=f"Use God Card", message=f"Would you like to use your god card, Triton's power on this turn?"):
                         self._extra_move = True
                     self._can_ask = False
-        temp = []
-        for i in range(len(neighbours)):
-            nb = neighbours[i]
-            #If a worker is already on the coordinate, cannot move there
-            if nb.get_worker_occupied():
-                continue
-            #Both the neighbour and current coordinate have towers on them
-            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
-                #Check if the neighbouring tower is two or more levels above the current.
-                if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list()) + 1:
-                    continue
-            #Only the neighbouring coordinate has a tower
-            elif nb.get_tower_occupied():
-                if len(nb.get_tower().get_block_list()) >= 2:
-                    continue
-            #Everything else can be appended
-            temp.append(nb)
-        return temp
+        return self._check_neighbours(neighbours)
