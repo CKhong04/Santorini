@@ -2,6 +2,9 @@
 Player is a class which represents each player in Santorini. It keeps track of
 its own workers, its god card (if it has one), its player number and shape.
 
+It also includes methods for the player to undertake its relevant actions, like
+moving and building.
+
 Created by: Carissa Khong, 33111065
 Date last updated: 14/05/2025
 
@@ -64,6 +67,10 @@ class Player:
     def get_player_num(self):
         return self.play_num
     
+    """
+    The turn() method creates all relevant actions for that player, always
+    including at least one move and build action.
+    """
     def turn(self, window, label, game_board, wait_var: tk.IntVar):
         move = self._move(window, label, game_board, wait_var)
         #Check if the game has finished. If so, return immediately
@@ -89,6 +96,11 @@ class Player:
     def _check_use_power(self):
         return messagebox.askyesno(title=f"Use Player {self.get_player_num()+1}'s God Card: \n", message=f"Would you like to use your god card, {self.get_god_card().god_name}'s power on this turn?")
     
+    """
+    The _move() helper method creates the relevant Move action for the player.
+    It uses a while loop to ensure the player does not move on until they have
+    made a valid move.
+    """
     def _move(self, window, label, game_board, wait_var: tk.IntVar):
         while True:
             if self.get_god_card().god_name == "Triton":
@@ -98,6 +110,10 @@ class Player:
             if move is not None:
                 return move
     
+    """
+    _build() is a private helper method which creates a build action, not
+    returning from the function until a valid move has been made.
+    """
     def _build(self, window, label, game_board, selected_worker, wait_var):
         while True:
             build = b.BuildAction(window, label, game_board, selected_worker, wait_var).action()
