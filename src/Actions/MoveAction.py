@@ -23,10 +23,7 @@ class MoveAction(Action):
         self._selected_worker = None
         self._player = player
 
-        self._label.configure(text="Please choose a worker to move.")
-        self._window.wait_variable(self._waiting)
-        self._curr_coordinate = self._game_board.get_selected_coordinate()
-        self._select_worker()
+        self._choose_worker()
 
     """
     action() implements the abstract method and contains the functionality for the selected worker to move.
@@ -129,3 +126,9 @@ class MoveAction(Action):
         game_won = wc.WinCondition(self._player.get_player_num()).check_win(self._selected_worker)
         if game_won == self._player.get_player_num():
             return (self._player.get_player_num(), "Win!")
+        
+    def _choose_worker(self):
+        self._label.configure(text="Please choose a worker to move.")
+        self._window.wait_variable(self._waiting)
+        self._curr_coordinate = self._game_board.get_selected_coordinate()
+        self._select_worker()

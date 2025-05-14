@@ -14,7 +14,7 @@ from tkinter import messagebox
 import random as r
 
 import GameBoard as gb
-from GodCards import Artemis as a, Demeter as d
+from GodCards import Artemis as a, Demeter as d, Triton as t
 import Player as p
 import random as r
 import Worker as w
@@ -26,7 +26,7 @@ class SantoriniGame():
         # be defined through user input.
         self._num_players = 2
         self._board_size = 5
-        self._list_gods = [a.Artemis(), d.Demeter()]
+        self._list_gods = [ a.Artemis(), d.Demeter(), t.Triton()]
         self._used_gods = []
         self._players = []
         self._counter = 0

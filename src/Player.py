@@ -66,7 +66,10 @@ class Player:
     
     def turn(self, window, label, game_board, wait_var: tk.IntVar):
         while True:
-            move = m.MoveAction(window, label, game_board, wait_var, self).action()
+            if self.get_god_card().use_power() == "Triton":
+                move = tm.TritonMoveAction(window, label, game_board, wait_var, self).action()
+            else:
+                move = m.MoveAction(window, label, game_board, wait_var, self).action()
             if move is not None:
                 break
         #Check if the game has finished. If so, return immediately
