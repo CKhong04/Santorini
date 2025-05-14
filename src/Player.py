@@ -3,7 +3,7 @@ Player is a class which represents each player in Santorini. It keeps track of
 its own workers, its god card (if it has one), its player number and shape.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 13/05/2025
+Date last updated: 14/05/2025
 
 """
 
@@ -19,8 +19,6 @@ class Player:
         self._shape = []
         self.workers = []
         self.god_card = None
-
-        self._selected_worker = None
 
     """get_shape() returns the shape the player has chosen."""
     def get_shape(self):
@@ -72,10 +70,10 @@ class Player:
             if move is not None:
                 break
         #Check if the game has finished. If so, return immediately
-        if len(move) == 2:
+        if type(move) is tuple:
             return move
         while True:
-            build = b.BuildAction(window, label, game_board, self._selected_worker, wait_var).action()
+            build = b.BuildAction(window, label, game_board, move, wait_var).action()
             if build is not None:
                 break
         #Can call other actions as necessary for the god cards    

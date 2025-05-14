@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 13/05/2025
+Date last updated: 14/05/2025
 
 """
 
@@ -19,7 +19,6 @@ import Player as p
 import random as r
 import Worker as w
 import Aesthetics.colours as c
-import Turn as t
 
 class SantoriniGame():
     def __init__(self):

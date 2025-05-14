@@ -4,7 +4,7 @@ which allows checks valid moves and allows the self._player to move their worker
 
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
-Date last updated: 13/05/2025
+Date last updated: 14/05/2025
 
 """
 
@@ -23,7 +23,7 @@ class MoveAction(Action):
         self._selected_worker = None
         self._player = player
 
-        self._label.configure(text="Please choose a coordinate to move to.")
+        self._label.configure(text="Please choose a worker to move.")
         self._window.wait_variable(self._waiting)
         self._curr_coordinate = self._game_board.get_selected_coordinate()
         self._select_worker()
@@ -75,7 +75,7 @@ class MoveAction(Action):
 
                 #Set the valid moves for the worker according to its new position.
                 self._selected_worker.set_valid_moves(self.validation(new_coordinate))
-                return []
+                return self._selected_worker
 
     """
     validation() implements the abstract method and returns the valid adjacent coordinates to move to.

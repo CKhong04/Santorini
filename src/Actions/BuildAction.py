@@ -4,7 +4,7 @@ Build implements the abstract Action class that allows the Worker
 Created by: Chaitsee Mankad, 33110301
 Updated by: Carissa Khong, 33111065
 
-Date last updated: 11/05/2025
+Date last updated: 14/05/2025
 
 """
 
@@ -20,14 +20,20 @@ from Aesthetics import colours
 from .Action import Action
 
 class BuildAction(Action):
-    def __init__(self, label, game_board, selected_worker, previous_coord):
+    def __init__(self, window, label, game_board, selected_worker, wait_var: tk.IntVar):
+        self._window = window
         self._label = label
         self._game_board = game_board
         self._selected_worker = selected_worker
-        self._previous_coord = previous_coord
+        self._previous_coord = game_board.get_selected_coordinate()
         self._new_coord = None
+        self._waiting = wait_var
 
         self._levels = colours.BLOCK_COLOURS
+
+        self._label.configure(text="Please choose somewhere to build")
+        self._window.wait_variable(self._waiting)
+        self._new_coord = self._game_board.get_selected_coordinate()
 
     """
     action() outlines the logic for what should happen when a worker builds on a square.
@@ -64,8 +70,7 @@ class BuildAction(Action):
                     self._new_coord = new_coordinate
 
                     if self._new_coord.get_tower_occupied():
-                        tower_list = self._new_coord.get_tower().get_block_list()
-                        if len(tower_list) == 3 :
+                        if len(self._new_coord.get_tower().get_block_list()) == 3 :
                             self._create_dome()
                         else:
                             self._create_block()
