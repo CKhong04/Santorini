@@ -65,26 +65,41 @@ class Player:
         return self.play_num
     
     def turn(self, window, label, game_board, wait_var: tk.IntVar):
-        while True:
-            if self.get_god_card().use_power() == "Triton":
-                move = tm.TritonMoveAction(window, label, game_board, wait_var, self).action()
-            else:
-                move = m.MoveAction(window, label, game_board, wait_var, self).action()
-            if move is not None:
-                break
+        move = self._move(window, label, game_board, wait_var)
         #Check if the game has finished. If so, return immediately
         if type(move) is tuple:
             return move
-        while True:
-            build = b.BuildAction(window, label, game_board, move, wait_var).action()
-            if build is not None:
-                break
-        #Can call other actions as necessary for the god cards    
+        #If the player has Artemis as their god card, give them the option to move again.
+        if self.get_god_card().god_name == "Artemis" and self._check_use_power():
+            move = self._move(window, label, game_board, wait_var)
+            if type(move) is tuple:
+                return move
+        
+        #Go to build part of the turn
+        self._build(window, label, game_board, move, wait_var)
+        #If the player has Demeter as their god card, give them the option to build again.
+        if self.get_god_card().god_name == "Demeter" and self._check_use_power():
+            self._build(window, label, game_board, move, wait_var)
 
     """
     _check_use_power() is a private method that creates a message box for the
     Player to decide if they want to activate their God power for this Turn.
-    It stores annd returns this value as a boolean.
+    It stores and returns this value as a boolean.
     """
     def _check_use_power(self):
         return messagebox.askyesno(title=f"Use Player {self.get_player_num()+1}'s God Card: \n", message=f"Would you like to use your god card, {self.get_god_card().god_name}'s power on this turn?")
+    
+    def _move(self, window, label, game_board, wait_var: tk.IntVar):
+        while True:
+            if self.get_god_card().god_name == "Triton":
+                move = tm.TritonMoveAction(window, label, game_board, wait_var, self).action()
+            else:
+                move = m.MoveAction(window, label, game_board, wait_var, self).action()
+            if move is not None:
+                return move
+    
+    def _build(self, window, label, game_board, selected_worker, wait_var):
+        while True:
+            build = b.BuildAction(window, label, game_board, selected_worker, wait_var).action()
+            if build is not None:
+                break
