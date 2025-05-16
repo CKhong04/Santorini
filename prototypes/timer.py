@@ -8,7 +8,7 @@ class Timer():
         self.window.title("2 Player Timers")
         self.window.geometry('400x200')
         self.current_player = 1
-        self.length_time = 10 #Set default length of timer to 2 minutes
+        self.length_time = 120 #Set default length of timer to 2 minutes
         self.p1_time_left = self.length_time
         self.p2_time_left = self.length_time
         
