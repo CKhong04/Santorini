@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 14/05/2025
+Date last updated: 17/05/2025
 
 """
 
@@ -142,12 +142,18 @@ class SantoriniGame():
     button to start the game.
     """   
     def _choose_timer(self):
+        #Create an IntVar to be used
+        var = tk.IntVar(self.window, 0)
         #Create labels to display the time left for each player
         self._timer_labels = []
-        for _ in range(self._num_players):
-            self._timer_labels.append(tk.Label(self.window))
-        self._timer = Timer.Timer(self.window, self._timer_labels, self._board_size)
+        for i in range(self._num_players):
+            lbl = tk.Label(self.window, font=("Arial, 14"))
+            self._timer_labels.append(lbl)
+            lbl.grid(row=self._board_size + 5 + i, column=0, columnspan=self._board_size)
+        self._timer = Timer.Timer(self.window, self._timer_labels, var, self)
 
+        #Do not proceed until var has changed.
+        self.window.wait_variable(var)
         #Create a "start game" button.
         self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
         self.btn_start_game.grid(row = self._board_size + 3, column = 0, columnspan=self._board_size)
@@ -176,9 +182,9 @@ class SantoriniGame():
             self.btn_start_game.destroy()
             self._first_turn = False
             #Start the timer for the first player
-            time_state = self._timer.start_timer()
+            self._timer.start_timer()
             #Create 'quit' button
-            self.btn_quit = tk.Button(self.window, text="Click to quit", command=self.quit)
+            self.btn_quit = tk.Button(self.window, text="Click to quit", command=self._quit)
             self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
         while True:
             for player in self._players:
@@ -187,16 +193,13 @@ class SantoriniGame():
                 #Call player turn method, which creates necessary actions.
                 status = player.turn(self.window, self.lbl_turn_info, self._board, self.waiting)
                 #Check if the game has finished after the turn.
-                self._change_game_status(status)
-                #Check if time has run out.
-                if time_state is not None:
-                    self._change_game_status(time_state)
+                self.change_game_status(status)
                 
     """
-    _change_game_status() is a private method, which only gets called when,
-    on a turn, a player loses or wins. Then, the game is updated as appropriate.
+    change_game_status() is a method, which only gets called when, on a turn, a
+    player loses or wins. Then, the game is updated as appropriate.
     """
-    def _change_game_status(self, action):
+    def change_game_status(self, action):
         if action is not None and len(action) == 2:
             player_num = action[0]
             condition = action[1]
@@ -206,19 +209,19 @@ class SantoriniGame():
                 #Only one player remains, celebrate them as a winner and exit the application.
                 if len(self._players) == 1:
                     messagebox.showinfo(f"Player {self._players[0].get_player_num()+1} Wins!", f"Congratulations Player {self._players[0].get_player_num()+1}! You have won!")
-                    self.window.destroy()
+                    tk.Tk.destroy(self.window)
             #A player has won the game, create appropriate message box and exit the application.
             else:
                 messagebox.showinfo(f"Player {player_num+1} Wins!", f"Congratulations Player {player_num+1}! You have won!")
-                self.window.destroy()
+                tk.Tk.destroy(self.window)
 
     """
     A method that is called to exit the game and close the game window.
     Also displays a message box before exiting
     """
-    def quit(self):
+    def _quit(self):
         messagebox.showinfo("Bye!", "Thank you for playing Santorini!")
-        self.window.destroy()
+        tk.Tk.destroy(self.window)
 
 if __name__ == "__main__":
     SantoriniGame()
