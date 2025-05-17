@@ -134,7 +134,8 @@ class SantoriniGame():
         
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
-        self._choose_timer()
+        self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
+        self.btn_timer.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
 
     """
     _choose_timer() is a private method, which creates an instance of the Timer
@@ -154,9 +155,12 @@ class SantoriniGame():
 
         #Do not proceed until var has changed.
         self.window.wait_variable(var)
+        #Destroy timer button
+        self.btn_timer.destroy()
         #Create a "start game" button.
         self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
         self.btn_start_game.grid(row = self._board_size + 3, column = 0, columnspan=self._board_size)
+        return True
 
     """
     _assign_god_card() is a private method, used to randomly assign each
@@ -209,11 +213,11 @@ class SantoriniGame():
                 #Only one player remains, celebrate them as a winner and exit the application.
                 if len(self._players) == 1:
                     messagebox.showinfo(f"Player {self._players[0].get_player_num()+1} Wins!", f"Congratulations Player {self._players[0].get_player_num()+1}! You have won!")
-                    tk.Tk.destroy(self.window)
+                    self._quit()
             #A player has won the game, create appropriate message box and exit the application.
             else:
                 messagebox.showinfo(f"Player {player_num+1} Wins!", f"Congratulations Player {player_num+1}! You have won!")
-                tk.Tk.destroy(self.window)
+                self._quit()
 
     """
     A method that is called to exit the game and close the game window.
@@ -221,7 +225,8 @@ class SantoriniGame():
     """
     def _quit(self):
         messagebox.showinfo("Bye!", "Thank you for playing Santorini!")
-        tk.Tk.destroy(self.window)
+        self.window.withdraw()
+        self.window.quit()
 
 if __name__ == "__main__":
     SantoriniGame()
