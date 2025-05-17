@@ -78,9 +78,7 @@ class Player:
             return move
         
         #Go to build part of the turn
-        build = self._build(window, label, game_board, move, wait_var)
-        if type(move) is tuple:
-            return build
+        self._build(window, label, game_board, move, wait_var)
     
     """
     The _move() helper method creates the relevant Move action for the player.
