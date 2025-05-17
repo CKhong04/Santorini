@@ -19,6 +19,7 @@ import Player as p
 import random as r
 import Worker as w
 import Aesthetics.colours as c
+import Timer
 
 class SantoriniGame():
     def __init__(self):
@@ -133,7 +134,20 @@ class SantoriniGame():
         
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
-        
+        self._choose_timer()
+
+    """
+    _choose_timer() is a private method, which creates an instance of the Timer
+    class, to let play have a timer for each player. Then, it creates a new
+    button to start the game.
+    """   
+    def _choose_timer(self):
+        #Create labels to display the time left for each player
+        self._timer_labels = []
+        for _ in range(self._num_players):
+            self._timer_labels.append(tk.Label(self.window))
+        self._timer = Timer.Timer(self.window, self._timer_labels, self._board_size)
+
         #Create a "start game" button.
         self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
         self.btn_start_game.grid(row = self._board_size + 3, column = 0, columnspan=self._board_size)
@@ -161,16 +175,22 @@ class SantoriniGame():
         if self._first_turn:
             self.btn_start_game.destroy()
             self._first_turn = False
+            #Start the timer for the first player
+            time_state = self._timer.start_timer()
             #Create 'quit' button
             self.btn_quit = tk.Button(self.window, text="Click to quit", command=self.quit)
             self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
         while True:
             for player in self._players:
+                self._timer.change_player()
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 #Call player turn method, which creates necessary actions.
                 status = player.turn(self.window, self.lbl_turn_info, self._board, self.waiting)
                 #Check if the game has finished after the turn.
                 self._change_game_status(status)
+                #Check if time has run out.
+                if time_state is not None:
+                    self._change_game_status(time_state)
                 
     """
     _change_game_status() is a private method, which only gets called when,
