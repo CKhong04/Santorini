@@ -4,7 +4,7 @@ checks valid moves and allows the player to move their worker.
 
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
-Date last updated: 14/05/2025
+Date last updated: 17/05/2025
 
 """
 
@@ -61,22 +61,29 @@ class MoveAction(Action):
                 return
             # valid moves
             else:
-                # remove worker off current coordinate
-                self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
+                return self._action_is_valid(new_coordinate)
 
-                # set selected coordinate to the new coordinate
-                self._selected_worker.set_coordinate(new_coordinate)
-                self._selected_worker._place_worker()
+    """
+    _action_is_valid() is a private helper method for action() which handles
+    the logic for a valid move.
+    """
+    def _action_is_valid(self, new_coordinate):
+        # remove worker off current coordinate
+        self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
 
-                #Check if the self._player is now in a winning position
-                win = self._check_win()
-                if win is not None:
-                    return win
+        # set selected coordinate to the new coordinate
+        self._selected_worker.set_coordinate(new_coordinate)
+        self._selected_worker._place_worker()
 
-                #Set the valid moves for the worker according to its new position.
-                self._selected_worker.set_valid_moves(self.validation(new_coordinate))
-                return self._selected_worker
+        #Check if the self._player is now in a winning position
+        win = self._check_win()
+        if win is not None:
+            return win
 
+        #Set the valid moves for the worker according to its new position.
+        self._selected_worker.set_valid_moves(self.validation(new_coordinate))
+        return self._selected_worker
+    
     """
     validation() implements the abstract method, obtaining all neighbours of
     the coordinate. Then, all are checked to see if they are valid places the

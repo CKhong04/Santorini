@@ -6,14 +6,14 @@ It also includes methods for the player to undertake its relevant actions, like
 moving and building.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 14/05/2025
+Date last updated: 17/05/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
 from Aesthetics import PlayerShape as ps
-from Actions import MoveAction as m, BuildAction as b, TritonMoveAction as tm
+from Actions import MoveAction as m, BuildAction as b, TritonMoveAction as tm, ArtemisMoveAction as am
 
 class Player:
     
@@ -76,11 +76,6 @@ class Player:
         #Check if the game has finished. If so, return immediately
         if type(move) is tuple:
             return move
-        #If the player has Artemis as their god card, give them the option to move again.
-        if self.get_god_card().god_name == "Artemis" and self._check_use_power():
-            move = self._move(window, label, game_board, wait_var)
-            if type(move) is tuple:
-                return move
         
         #Go to build part of the turn
         self._build(window, label, game_board, move, wait_var)
@@ -105,6 +100,8 @@ class Player:
         while True:
             if self.get_god_card().god_name == "Triton":
                 move = tm.TritonMoveAction(window, label, game_board, wait_var, self).action()
+            elif self.get_god_card().god_name == "Artemis":
+                move = am.ArtemisMoveAction(window, label, game_board, wait_var, self).action()
             else:
                 move = m.MoveAction(window, label, game_board, wait_var, self).action()
             if move is not None:

@@ -6,7 +6,7 @@ method whenever the worker has moved into a perimeter space and the player
 indicates that they would like to use their god power.
 
 Created by: Carissa Khong, 33111065
-Last updated: 14/05/2025
+Last updated: 17/05/2025
 """
 
 from tkinter import messagebox
@@ -27,6 +27,9 @@ class TritonMoveAction(MoveAction):
         if selected_worker is not None:
             self._selected_worker = selected_worker
         move = super().action()
+        #Check if movement worked, otherwise, return immediately.
+        if move is None:
+            return
         if type(move) is tuple:
             return move
         #Now check the neighbours of the selected coordinate.
