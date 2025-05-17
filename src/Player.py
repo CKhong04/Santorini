@@ -13,7 +13,7 @@ Date last updated: 17/05/2025
 import tkinter as tk
 from tkinter import messagebox
 from Aesthetics import PlayerShape as ps
-from Actions import MoveAction as m, BuildAction as b, TritonMoveAction as tm, ArtemisMoveAction as am
+from Actions import MoveAction as m, BuildAction as b, TritonMoveAction as tm, ArtemisMoveAction as am, DemeterBuildAction as db
 
 class Player:
     
@@ -78,18 +78,9 @@ class Player:
             return move
         
         #Go to build part of the turn
-        self._build(window, label, game_board, move, wait_var)
-        #If the player has Demeter as their god card, give them the option to build again.
-        if self.get_god_card().god_name == "Demeter" and self._check_use_power():
-            self._build(window, label, game_board, move, wait_var)
-
-    """
-    _check_use_power() is a private method that creates a message box for the
-    Player to decide if they want to activate their God power for this Turn.
-    It stores and returns this value as a boolean.
-    """
-    def _check_use_power(self):
-        return messagebox.askyesno(title=f"Use Player {self.get_player_num()+1}'s God Card: \n", message=f"Would you like to use your god card, {self.get_god_card().god_name}'s power on this turn?")
+        build = self._build(window, label, game_board, move, wait_var)
+        if type(move) is tuple:
+            return build
     
     """
     The _move() helper method creates the relevant Move action for the player.
@@ -113,6 +104,9 @@ class Player:
     """
     def _build(self, window, label, game_board, selected_worker, wait_var):
         while True:
-            build = b.BuildAction(window, label, game_board, selected_worker, wait_var).action()
+            if self.get_god_card().god_name == "Demeter":
+                build = db.DemeterBuildAction(window, label, game_board, selected_worker, wait_var).action()
+            else:
+                build = b.BuildAction(window, label, game_board, selected_worker, wait_var).action()
             if build is not None:
                 break

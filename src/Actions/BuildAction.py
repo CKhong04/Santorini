@@ -4,7 +4,7 @@ Build implements the abstract Action class that allows the Worker
 Created by: Chaitsee Mankad, 33110301
 Updated by: Carissa Khong, 33111065
 
-Date last updated: 14/05/2025
+Date last updated: 17/05/2025
 
 """
 
@@ -25,7 +25,6 @@ class BuildAction(Action):
         self._label = label
         self._game_board = game_board
         self._selected_worker = selected_worker
-        self._previous_coord = game_board.get_selected_coordinate()
         self._new_coord = None
         self._waiting = wait_var
 
@@ -55,10 +54,6 @@ class BuildAction(Action):
             # Check invalid build
             elif new_coordinate not in buildable_coordinates:
                 messagebox.showinfo("Invalid build", "Please select a valid coordinate to build on")
-                return
-            # Check if previously built on same coordinate
-            elif new_coordinate == self._previous_coord:
-                messagebox.showinfo("Invalid build", "Please select a different coordinate to build on")
                 return
             # Valid builds
             else:
