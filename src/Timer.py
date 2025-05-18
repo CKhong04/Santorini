@@ -3,7 +3,7 @@ The Timer class is a class which holds the logic to keep the timers for both
 players going.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 17/05/2025
+Date last updated: 19/05/2025
 """
 
 import tkinter as tk
@@ -77,7 +77,7 @@ class Timer():
     def _update_timer(self):
         time_left = self._time_left_array[self._curr_player]
         #Check that the current player still has time left on their timer.
-        if self._time_left_array[self._curr_player] > 0:
+        if self._time_left_array[self._curr_player] >= 0:
             self._time_left_array[self._curr_player] -= 1
             self._lbl_array[self._curr_player].configure(text=f"Player {self._curr_player+1} has {time_left//60} minutes, {time_left%60} seconds left!")
 
