@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 17/05/2025
+Date last updated: 19/05/2025
 
 """
 
@@ -34,7 +34,6 @@ class SantoriniGame():
         self._num_workers = 2
         self._coordinates_used = []
         self._board = None
-        self._first_turn = True
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -182,14 +181,12 @@ class SantoriniGame():
 
     """Includes logic to run the entire game."""
     def _run(self):
-        if self._first_turn:
-            self.btn_start_game.destroy()
-            self._first_turn = False
-            #Start the timer for the first player
-            self._timer.start_timer()
-            #Create 'quit' button
-            self.btn_quit = tk.Button(self.window, text="Click to quit", command=self._quit)
-            self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
+        self.btn_start_game.destroy()
+        #Start the timer for the first player
+        self._timer.start_timer()
+        #Create 'quit' button
+        self.btn_quit = tk.Button(self.window, text="Click to quit", command=self._quit)
+        self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
         while True:
             for player in self._players:
                 self._timer.change_player()
