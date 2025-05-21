@@ -6,7 +6,7 @@ method whenever the worker has moved into a perimeter space and the player
 indicates that they would like to use their god power.
 
 Created by: Carissa Khong, 33111065
-Last updated: 17/05/2025
+Last updated: 21/05/2025
 """
 
 from tkinter import messagebox
@@ -19,20 +19,22 @@ class TritonMoveAction(MoveAction):
         self._can_ask = False
 
     """
-    The action() method from the MoveAction class, with an extra call to
-    validate the coordinate the player is moving to. Therefore, if the
-    coordinate is on the perimeter of the board, the player can move again.
+    _worker_check() checks whether the second parameter is passed in, amending
+    logic.
     """
-    def action(self, selected_worker = None):
+    def _worker_check(self, selected_worker = None):
         if selected_worker is not None:
             self._selected_worker = selected_worker
-        move = super().action()
-        #Check if movement worked, otherwise, return immediately.
-        if move is None:
-            return
-        if type(move) is tuple:
-            return move
-        #Now check the neighbours of the selected coordinate.
+        else:
+            self._select_worker()
+    
+    """
+    _check_extra_moves() allows for potentially infinite moves for the player.
+    It checks if the coordinate is on the perimeter of the board, as the player
+    can then move again if they wish.
+    """
+    def _check_extra_moves(self, selected_worker):
+        #Check the neighbours of the selected coordinate.
         self._can_ask = True
         self.validation(self._game_board.get_selected_coordinate())
         #Check if the flag is True, if it is, call another action.
@@ -41,9 +43,8 @@ class TritonMoveAction(MoveAction):
             self._extra_move = False
             #Repeat the move action.
             self._curr_coordinate = self._selected_worker.get_coordinate()
-            self.action(move)
-        return move
-    
+            self.action(selected_worker)
+
     """
     validation() checks the original neighbours list generated for its length.
     If the length is less than or equal to 5, it is a perimeter space and the
