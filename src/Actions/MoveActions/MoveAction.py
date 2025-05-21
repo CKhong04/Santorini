@@ -133,7 +133,7 @@ class MoveAction(Action, ABC):
             temp.append(nb)
         return temp
 
-    
+    """_choose_coord() is used for players to pick a coordinate to move to."""
     def _choose_coord(self):
         # select coordinate to move to
         self._label.configure(text="Please choose a coordinate to move to")
@@ -143,14 +143,17 @@ class MoveAction(Action, ABC):
         new_coordinate = self._game_board.get_selected_coordinate()
         return (movable_coordinates, new_coordinate)
 
-
     """_check_lose() is a private method which checks if a player has lost."""
     def _check_lose(self):
         game_lost = lc.LoseCondition(self._player.get_player_num()).check_lose(self._player.get_workers())
         if game_lost == self._player.get_player_num():
             messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
             return (self._player.get_player_num(), "Lose")
-        
+    
+    """
+    _check_invalid() checks if the movement has been invalid, returning True if
+    it is invalid. If it is valid, it returns False.
+    """
     def _check_invalid(self, movable_coordinates, new_coordinate):
         # no valid moves 
         if len(movable_coordinates) == 0:
