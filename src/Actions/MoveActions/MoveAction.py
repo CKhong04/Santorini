@@ -6,15 +6,13 @@ any inheriting classes to implement themselves.
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
 Date last updated: 21/05/2025
-
 """
 
 from abc import ABC, abstractmethod
 import tkinter as tk
 from tkinter import messagebox
 from ..Action import Action
-from Conditions import LoseCondition as lc
-from Conditions import WinCondition as wc
+from Conditions import LoseCondition as lc, WinCondition as wc
 
 class MoveAction(Action, ABC):
     def __init__(self, window, label, game_board, wait_var: tk.IntVar, player):
@@ -95,43 +93,6 @@ class MoveAction(Action, ABC):
         self._selected_worker.set_valid_moves(self.validation(new_coordinate))
         return self._selected_worker
     
-    """
-    validation() implements the abstract method, obtaining all neighbours of
-    the coordinate. Then, all are checked to see if they are valid places the
-    worker could move to, through a call to the helper method.
-    """
-    def validation(self, coord = None):
-        if coord is None:
-            neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
-        else:
-            neighbours = coord.get_neighbours(self._game_board.get_all_coordinates())
-        return self._check_neighbours(neighbours)
-    
-    """
-    _check_neighbours() is a private helper method for the validation method.
-    It checks whether certain criteria are met, before returning all valid
-    neighbour coordinates.
-    """
-    def _check_neighbours(self, neighbours):
-        temp = []
-        for i in range(len(neighbours)):
-            nb = neighbours[i]
-            #If a worker is already on the coordinate, cannot move there
-            if nb.get_worker_occupied():
-                continue
-            #Both the neighbour and current coordinate have towers on them
-            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
-                #Check if the neighbouring tower is two or more levels above the current.
-                if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list()) + 1:
-                    continue
-            #Only the neighbouring coordinate has a tower
-            elif nb.get_tower_occupied():
-                if len(nb.get_tower().get_block_list()) >= 2:
-                    continue
-            #Everything else can be appended
-            temp.append(nb)
-        return temp
-
     """_choose_coord() is used for players to pick a coordinate to move to."""
     def _choose_coord(self):
         # select coordinate to move to
@@ -174,3 +135,47 @@ class MoveAction(Action, ABC):
     @abstractmethod
     def _check_extra_moves(self, selected_worker):
         pass
+    
+    """
+    validation() is a skeleton method, calling several other methods, obtaining
+    all neighbours of the coordinate. Then, all are checked to see if they are
+    valid places the worker could move to, through a call to the helper method.
+    """
+    def validation(self, coord = None):
+        if coord is None:
+            neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
+        else:
+            neighbours = coord.get_neighbours(self._game_board.get_all_coordinates())
+            extra_res = self._extra_check_neighbours(neighbours)
+            if extra_res is not None:
+                neighbours = extra_res
+        return self._check_neighbours(neighbours)
+    
+    @abstractmethod
+    def _extra_check_neighbours(self, neighbours):
+        pass
+
+    """
+    _check_neighbours() is a private helper method for the validation method.
+    It checks whether certain criteria are met, before returning all valid
+    neighbour coordinates.
+    """
+    def _check_neighbours(self, neighbours):
+        temp = []
+        for i in range(len(neighbours)):
+            nb = neighbours[i]
+            #If a worker is already on the coordinate, cannot move there
+            if nb.get_worker_occupied():
+                continue
+            #Both the neighbour and current coordinate have towers on them
+            elif nb.get_tower_occupied() and self._curr_coordinate.get_tower_occupied():
+                #Check if the neighbouring tower is two or more levels above the current.
+                if len(nb.get_tower().get_block_list()) > len(self._curr_coordinate.get_tower().get_block_list()) + 1:
+                    continue
+            #Only the neighbouring coordinate has a tower
+            elif nb.get_tower_occupied():
+                if len(nb.get_tower().get_block_list()) >= 2:
+                    continue
+            #Everything else can be appended
+            temp.append(nb)
+        return temp

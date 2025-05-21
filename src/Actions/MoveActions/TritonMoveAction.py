@@ -44,22 +44,17 @@ class TritonMoveAction(MoveAction):
             #Repeat the move action.
             self._curr_coordinate = self._selected_worker.get_coordinate()
             self.action(selected_worker)
-
+    
     """
-    validation() checks the original neighbours list generated for its length.
-    If the length is less than or equal to 5, it is a perimeter space and the
-    player should be asked if they want to use Triton's power. 
+    _extra_check_neighbours() is implemented in TritonMoveAction, checking if
+    the player has moved into a perimeter space. If this is True, the player is
+    prompted about taking an extra move turn. Appropriate values are modified.
     """
-    def validation(self, coord=None):
-        if coord is None:
-            neighbours = self._curr_coordinate.get_neighbours(self._game_board.get_all_coordinates())
-        else:
-            neighbours = coord.get_neighbours(self._game_board.get_all_coordinates())
-            #Check if the coordinate is in a perimeter space by checking the number of neighbours.
-            if len(neighbours) <=5:
-                if self._can_ask:
-                    #Check if the player wants to use their power.
-                    if messagebox.askyesno(title=f"Use God Card", message=f"Would you like to use your god card, Triton's power on this turn?"):
-                        self._extra_move = True
-                    self._can_ask = False
-        return self._check_neighbours(neighbours)
+    def _extra_check_neighbours(self, neighbours):
+        #Check if the coordinate is in a perimeter space by checking the number of neighbours.
+        if len(neighbours) <=5:
+            if self._can_ask:
+                #Check if the player wants to use their power.
+                if messagebox.askyesno(title=f"Use God Card", message=f"Would you like to use your god card, Triton's power on this turn?"):
+                    self._extra_move = True
+                self._can_ask = False

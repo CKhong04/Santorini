@@ -48,12 +48,10 @@ class ArtemisMoveAction(MoveAction):
                         break
 
     """
-    validation() takes the super method. If this is the second move action for
-    the turn, the original coordinate is removed as a move option so the player
-    cannot move back there. The list is then returned.
+    _extra_check_neighbours() implements the abstract method, removing the
+    first coordinate the player was on, if this is the second move.
     """
-    def validation(self, coord = None):
-        neighbours = super().validation(coord)
+    def _extra_check_neighbours(self, neighbours):
         if self._move_count == 2:
             #If on the second turn, try to remove the initial coordinate.
             try:
@@ -62,4 +60,3 @@ class ArtemisMoveAction(MoveAction):
             except ValueError:
                 pass
         return neighbours
-    

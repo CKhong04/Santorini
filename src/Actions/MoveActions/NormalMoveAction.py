@@ -27,3 +27,7 @@ class NormalMoveAction(MoveAction):
     """
     def _check_extra_moves(self, list_coord):
         pass
+
+    """NormalMoveAction has no need for extra checks on neighbours."""
+    def _extra_check_neighbours(self, neighbours):
+        pass
