@@ -1,20 +1,22 @@
 """
-Move is a concrete class that implements the abstract Action class which checks
-checks valid moves and allows the player to move their worker.
+MoveAction is an abstract class that inherits from the abstract Action class.
+MoveAction implements parts of the methods, leaving other parts abstract for
+any inheriting classes to implement themselves.
 
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
-Date last updated: 17/05/2025
+Date last updated: 21/05/2025
 
 """
 
+from abc import ABC, abstractmethod
 import tkinter as tk
 from tkinter import messagebox
 from ..Action import Action
 from Conditions import LoseCondition as lc
 from Conditions import WinCondition as wc
 
-class MoveAction(Action):
+class MoveAction(Action, ABC):
     def __init__(self, window, label, game_board, wait_var: tk.IntVar, player):
         self._window = window
         self._label = label
@@ -23,55 +25,65 @@ class MoveAction(Action):
         self._selected_worker = None
         self._player = player
 
+    """
+    _select_worker() checks if the button the player has chosen contains a
+    worker. If it does, it checks which worker has been chosen. Where the
+    worker chosen is from the correct player, the variable is set to this
+    worker. Otherwise, the player is prompted to choose again.
+    """
+    def _select_worker(self):
         self._label.configure(text="Please choose a worker to move.")
         self._window.wait_variable(self._waiting)
         self._curr_coordinate = self._game_board.get_selected_coordinate()
-        self._select_worker()
+        self._selected_worker = None
+        
+        # check if the coordinate has a worker on it
+        if not self._curr_coordinate.get_worker_occupied():
+            messagebox.showinfo("No worker selected", "Please select a worker to move")
+            return
+       
+        for worker in self._player.get_workers():
+            if worker.get_coordinate() == self._curr_coordinate:
+                self._selected_worker = worker
+        if self._selected_worker is None:
+            messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
+    @abstractmethod
+    def _worker_check(self):
+        pass
+    
     """
-    action() implements the abstract method and contains the functionality for the selected worker to move.
+    action() defines the skeleton of the algorithm for movement. The individual
+    methods called within action may be changed within the concrete subclasses.
     """
     def action(self):
-    
-        if self._selected_worker is not None:
-        
-            # select coordinate to move to
-            self._label.configure(text="Please choose a coordinate to move to")
-            
-            self._window.wait_variable(self._waiting)
+        self._select_worker()
 
-            movable_coordinates = self.validation()
-            new_coordinate = self._game_board.get_selected_coordinate()
+        if self._selected_worker is not None:
+            self._worker_check()
+            (list_coord, new_coord) = self._choose_coord()
             #Check if the player has lost the game
             lose = self._check_lose()
             if lose is not None:
                 return lose
-        
-            # no valid moves 
-            if len(movable_coordinates) == 0:
-                self._selected_worker.set_valid_moves([])
-                messagebox.showinfo("No valid moves", "This worker has no valid moves")
+            invalid = self._check_invalid(list_coord, new_coord)
+            if invalid:
                 return
-            # check invalid move
-            elif new_coordinate not in movable_coordinates:
-                messagebox.showinfo("Invalid move", "Please select a different coordinate to move to")
-                return
-            elif new_coordinate == self._curr_coordinate:
-                messagebox.showinfo("Invalid move", "Please select a valid coordinate you haven't been on this turn to move to")
-                return
-            # valid moves
             else:
-                return self._action_is_valid(new_coordinate)
-
+                selec_worker = self._action_is_valid(new_coord)
+                #TODO: Check if Override selected worker if necessary
+                self._check_extra_moves(selec_worker)
+                return selec_worker   
+    
     """
     _action_is_valid() is a private helper method for action() which handles
     the logic for a valid move.
     """
     def _action_is_valid(self, new_coordinate):
-        # remove worker off current coordinate
+        #Remove worker off current coordinate
         self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
 
-        # set selected coordinate to the new coordinate
+        #Set selected coordinate to the new coordinate
         self._selected_worker.set_coordinate(new_coordinate)
         self._selected_worker._place_worker()
 
@@ -121,25 +133,16 @@ class MoveAction(Action):
             temp.append(nb)
         return temp
 
-    """
-    _select_worker() checks if the button the player has chosen contains a
-    worker. If it does, it checks which worker has been chosen. Where the
-    worker chosen is from the correct player, the variable is set to this
-    worker. Otherwise, the player is prompted to choose again.
-    """
-    def _select_worker(self):
-        self._selected_worker = None
-        
-        # check if the coordinate has a worker on it
-        if not self._curr_coordinate.get_worker_occupied():
-            messagebox.showinfo("No worker selected", "Please select a worker to move")
-            return
-       
-        for worker in self._player.get_workers():
-            if worker.get_coordinate() == self._curr_coordinate:
-                self._selected_worker = worker
-        if self._selected_worker is None:
-            messagebox.showinfo("Select own worker", "Please select your own worker to move.")
+    
+    def _choose_coord(self):
+        # select coordinate to move to
+        self._label.configure(text="Please choose a coordinate to move to")
+        self._window.wait_variable(self._waiting)
+
+        movable_coordinates = self.validation()
+        new_coordinate = self._game_board.get_selected_coordinate()
+        return (movable_coordinates, new_coordinate)
+
 
     """_check_lose() is a private method which checks if a player has lost."""
     def _check_lose(self):
@@ -147,9 +150,25 @@ class MoveAction(Action):
         if game_lost == self._player.get_player_num():
             messagebox.showinfo(f"Player {self._player.get_player_num() + 1} Loses!", f"Player {self._player.get_player_num()+1} has lost the game!")
             return (self._player.get_player_num(), "Lose")
+        
+    def _check_invalid(self, movable_coordinates, new_coordinate):
+        # no valid moves 
+        if len(movable_coordinates) == 0:
+            self._selected_worker.set_valid_moves([])
+            messagebox.showinfo("No valid moves", "This worker has no valid moves")
+            return True
+        # check invalid move
+        elif new_coordinate not in movable_coordinates:
+            messagebox.showinfo("Invalid move", "Please select a different coordinate to move to")
+            return True
+        return False
     
     """_check_win() is a private method for checking if a player has won."""
     def _check_win(self):
         game_won = wc.WinCondition(self._player.get_player_num()).check_win(self._selected_worker)
         if game_won == self._player.get_player_num():
             return (self._player.get_player_num(), "Win!")
+    
+    @abstractmethod
+    def _check_extra_moves(self, selected_worker):
+        pass
