@@ -5,7 +5,7 @@ as necessary. Logic for when the player chooses to use their ability and not
 are both included.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 17/05/2025
+Date last updated: 22/05/2025
 """
 
 from tkinter import messagebox
@@ -19,21 +19,12 @@ class DemeterBuildAction(BuildAction):
         self._old_coord = None
     
     """
-    action() checks if it is the second build in the turn. If it is, it waits
-    until the player has chosen a new coordinate. It calls BuildAction's action
-    method, then performs some extra validation. The player is given an option
-    to use a second turn if they would like one, saving the old coordinate so
-    it is not built on again. 
+    _check_god_card() implements the abstract method from BuildAction. The
+    player is given an option to use a second turn if they would like one,
+    saving the old coordinate so it is not built on again. 
     """
-    def action(self):
-        if self._build_count == 2:
-            self._window.wait_variable(self._wait_var)
-            self._new_coord = self._game_board.get_selected_coordinate()
-        build = super().action()
-        if build is None:
-            #Building has failed, return immediately
-            return
-        elif self._build_count == 1:
+    def _check_god_card(self):
+        if self._build_count == 1:
             #Check if player wants to use their power.
             use_power = messagebox.askyesno(title=f"Use God Card: \n", message=f"Would you like to use your god card, Demeter's power on this turn?")
             #Create an extra build if the player wants to use it.
@@ -44,17 +35,14 @@ class DemeterBuildAction(BuildAction):
                 while True:
                     new_build = self.action()
                     if new_build is not None:
-                        build = new_build
-                        break
-        return build
-
+                        return new_build
+                        
     """
-    validation() extends from the super method, including logic to remove the
-    coordinate which was initially built on, where this is the second build
-    move. Then, it returns the (updated) list.
+    _check_extra_build() implements the abstract method in BuildAction,
+    including logic to remove the coordinate which was initially built on,
+    where this is the second build move. Then, it returns the (updated) list.
     """
-    def validation(self):
-        neighbours = super().validation()
+    def _check_extra_build(self, neighbours):
         if self._build_count == 2:
             try:
                 neighbours.remove(self._old_coord)
