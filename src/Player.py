@@ -6,13 +6,13 @@ It also includes methods for the player to undertake its relevant actions, like
 moving and building.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 21/05/2025
+Date last updated: 22/05/2025
 
 """
 
 import tkinter as tk
-from Actions.BuildActions import BuildAction as b, DemeterBuildAction as db
-from Actions.MoveActions import ArtemisMoveAction as am, MoveAction as m
+from Actions.BuildActions import DemeterBuildAction as db, NormalBuildAction as nb
+from Actions.MoveActions import ArtemisMoveAction as am, NormalMoveAction as nm
 from Aesthetics import PlayerShape as ps
 from Actions.MoveActions import TritonMoveAction as tm
 
@@ -93,7 +93,7 @@ class Player:
             elif self.get_god_card().god_name == "Artemis":
                 move = am.ArtemisMoveAction(window, label, game_board, wait_var, self).action()
             else:
-                move = m.MoveAction(window, label, game_board, wait_var, self).action()
+                move = nm.NormalMoveAction(window, label, game_board, wait_var, self).action()
             if move is not None:
                 return move
     
@@ -106,6 +106,6 @@ class Player:
             if self.get_god_card().god_name == "Demeter":
                 build = db.DemeterBuildAction(window, label, game_board, selected_worker, wait_var).action()
             else:
-                build = b.BuildAction(window, label, game_board, selected_worker, wait_var).action()
+                build = nb.NormalBuildAction(window, label, game_board, selected_worker, wait_var).action()
             if build is not None:
                 break
