@@ -49,18 +49,17 @@ class MoveAction(Action, ABC):
             messagebox.showinfo("Select own worker", "Please select your own worker to move.")
 
     @abstractmethod
-    def _worker_check(self):
+    def _worker_check(self, selected_worker):
         pass
     
     """
     action() defines the skeleton of the algorithm for movement. The individual
     methods called within action may be changed within the concrete subclasses.
     """
-    def action(self):
-        self._select_worker()
+    def action(self, selected_worker = None):
+        self._worker_check(selected_worker)
 
         if self._selected_worker is not None:
-            self._worker_check()
             (list_coord, new_coord) = self._choose_coord()
             #Check if the player has lost the game
             lose = self._check_lose()
@@ -70,16 +69,16 @@ class MoveAction(Action, ABC):
             if invalid:
                 return
             else:
-                selec_worker = self._action_is_valid(new_coord)
+                selec_worker = self._move_is_valid(new_coord)
                 #TODO: Check if Override selected worker if necessary
                 self._check_extra_moves(selec_worker)
                 return selec_worker   
     
     """
-    _action_is_valid() is a private helper method for action() which handles
+    _move_is_valid() is a private helper method for action() which handles
     the logic for a valid move.
     """
-    def _action_is_valid(self, new_coordinate):
+    def _move_is_valid(self, new_coordinate):
         #Remove worker off current coordinate
         self._selected_worker.remove_worker(self._selected_worker.get_coordinate())
 
