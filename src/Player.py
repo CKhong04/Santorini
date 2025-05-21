@@ -6,14 +6,15 @@ It also includes methods for the player to undertake its relevant actions, like
 moving and building.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 17/05/2025
+Date last updated: 21/05/2025
 
 """
 
 import tkinter as tk
-from tkinter import messagebox
+from Actions.BuildActions import BuildAction as b, DemeterBuildAction as db
+from Actions.MoveActions import ArtemisMoveAction as am, MoveAction as m
 from Aesthetics import PlayerShape as ps
-from Actions import MoveAction as m, BuildAction as b, TritonMoveAction as tm, ArtemisMoveAction as am, DemeterBuildAction as db
+from Actions.MoveActions import TritonMoveAction as tm
 
 class Player:
     

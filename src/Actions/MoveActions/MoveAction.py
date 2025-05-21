@@ -10,7 +10,7 @@ Date last updated: 17/05/2025
 
 import tkinter as tk
 from tkinter import messagebox
-from .Action import Action
+from ..Action import Action
 from Conditions import LoseCondition as lc
 from Conditions import WinCondition as wc
 

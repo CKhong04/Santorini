@@ -17,7 +17,7 @@ import Towers.Tower as t
 
 from Aesthetics import colours
 
-from .Action import Action
+from ..Action import Action
 
 class BuildAction(Action):
     def __init__(self, window, label, game_board, selected_worker, wait_var: tk.IntVar):
