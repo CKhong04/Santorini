@@ -1,13 +1,15 @@
 """
-Build implements the abstract Action class that allows the Worker 
+BuildAction is an abstract class, which uses the Template Method as a design
+pattern for its action and validation methods. This allows the inheriting
+subclasses to amend logic as necessary for their different requirements.
 
 Created by: Chaitsee Mankad, 33110301
 Updated by: Carissa Khong, 33111065
 
-Date last updated: 17/05/2025
-
+Date last updated: 22/05/2025
 """
 
+from abc import ABC, abstractmethod
 import tkinter as tk
 from tkinter import messagebox
 
@@ -19,79 +21,102 @@ from Aesthetics import colours
 
 from ..Action import Action
 
-class BuildAction(Action):
+class BuildAction(Action, ABC):
     def __init__(self, window, label, game_board, selected_worker, wait_var: tk.IntVar):
         self._window = window
-        self._label = label
         self._game_board = game_board
         self._selected_worker = selected_worker
         self._new_coord = None
         self._waiting = wait_var
 
         self._levels = colours.BLOCK_COLOURS
+        label.configure(text="Please choose somewhere to build")
 
-        self._label.configure(text="Please choose somewhere to build")
+    """
+    action() outlines the logic for what should happen when a worker builds on
+    a square. It provides a skeleton of the algorithm that should execute each
+    time a player builds.
+    """
+    def action(self):
         self._window.wait_variable(self._waiting)
         self._new_coord = self._game_board.get_selected_coordinate()
 
-    """
-    action() outlines the logic for what should happen when a worker builds on a square.
-    """
-    def action(self):
-    
         if self._selected_worker is not None:
-
-            buildable_coordinates = self.validation()
-            new_coordinate = self._game_board.get_selected_coordinate()
-
-            #Perform validation, if it does not pass, return None, allowing the
-            #calling class to call new action.
-
-            #Where no valid build squares
-            if len(buildable_coordinates) == 0:
-                messagebox.showinfo("No valid builds", "This worker has no valid builds")
-                return
-            # Check invalid build
-            elif new_coordinate not in buildable_coordinates:
-                messagebox.showinfo("Invalid build", "Please select a valid coordinate to build on")
-                return
-            # Valid builds
+            build_coords = self.validation()
+            coord = self._game_board.get_selected_coordinate()
+            if self._check_selected(build_coords, coord) and coord in build_coords:
+                self._build_coord(coord)
             else:
-
-                # select valid coordinate to build on
-                if new_coordinate in buildable_coordinates:
-                    
-                    self._row, self._col = new_coordinate.get_coordinate()
-                    self._new_coord = new_coordinate
-
-                    if self._new_coord.get_tower_occupied():
-                        if len(self._new_coord.get_tower().get_block_list()) == 3 :
-                            self._create_dome()
-                        else:
-                            self._create_block()
-                    else:
-                        self._create_tower()
+                return
+            self._check_god_card()
             return True
 
     """
-    validation() outlines the logic for which squares the worker can build on and appends them to a list.
+    _check_selected() takes a list of coordinates and a coordinate, performing
+    validation on the list and the coordinate. If this passes, the method
+    returns True, otherwise returning False.
+    """
+    def _check_selected(self, list, coord):
+        #Where no valid build squares
+        if len(list) == 0:
+            messagebox.showinfo("No valid builds", "This worker has no valid builds")
+            return False
+        # Check invalid build
+        elif coord not in list:
+            messagebox.showinfo("Invalid build", "Please select a valid coordinate to build on")
+            return False
+        return True
+
+    """
+    _build_coord() builds upon the passed-in coordinate, calling relevant
+    helper methods to build the appropriate block/dome/tower.
+    """
+    def _build_coord(self, coord):
+        self._row, self._col = coord.get_coordinate()
+        self._new_coord = coord
+
+        if self._new_coord.get_tower_occupied():
+            if len(self._new_coord.get_tower().get_block_list()) == 3 :
+                self._create_dome()
+            else:
+                self._create_block()
+        else:
+            self._create_tower()
+
+    @abstractmethod
+    def _check_god_card(self):
+        pass
+
+    """
+    validation() acts as a skeleton method for validating build movement for
+    each player. It makes relevant calls to helper methods.
     """
     def validation(self):
         neighbours = self._selected_worker.get_coordinate().get_neighbours(self._game_board.get_all_coordinates())
         temp = []
         for i in range(len(neighbours)):
-            nb = neighbours[i]
-            #If a worker is already on the coordinate, cannot move there
-            if nb.get_worker_occupied():
-                continue
-            elif nb.get_tower_occupied() == True:
-                if nb.get_tower().get_has_dome():
-                    continue
-            #Everything else can be appended
-            temp.append(nb)
+            if self._check_neighbour(neighbours[i]):
+                temp.append(neighbours[i])
         self._selected_worker.set_valid_builds(temp)
-        return temp
+        return self._check_extra_build(temp)
     
+    """
+    _check_neighbour() validates the passed-in neighbour, returning True if it
+    passes. If the validation fails, return False.
+    """
+    def _check_neighbour(self, neighbour):
+        #If a worker is already on the coordinate, cannot move there
+        if neighbour.get_worker_occupied():
+            return False
+        elif neighbour.get_tower_occupied() == True:
+            if neighbour.get_tower().get_has_dome():
+                return False
+        return True
+
+    @abstractmethod
+    def _check_extra_build(self, neighbours):
+        pass
+
     """
     _create_dome() is a private helper method for action() to instantiate a Dome and outlines the visual logic pertaining to it.
     """
