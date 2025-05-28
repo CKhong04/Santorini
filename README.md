@@ -1,5 +1,8 @@
 # FIT3077 Repository
 
+## Description
+This FIT3077 Repository contains the source code to create a working implementation of the Santorini board game. It also includes the artefacts used to help the design process (including reflection) for this project.
+
 ### Sprint 1 Google Docs Link:
 https://docs.google.com/document/d/16rMZln8OkoXjhovJJ52FDqiuZdiBGnILFR8g2vyBM_k/edit?usp=sharing
 
@@ -14,6 +17,15 @@ As before, the above link only provides access to team members but this can be r
 https://monashuni-my.sharepoint.com/:w:/r/personal/ckho0027_student_monash_edu/Documents/Y4,%20S1/3077/Sprint%203.docx?d=w22f4aac14fed4e2a9d9ee7989bf2bd1c&csf=1&web=1&e=fVnOXo
 
 Currently, no access is provided for this word document outside of myself. For access, please request.
+
+## Installation
+Please note, to run the source code as it appears within this repository, a Python environment must be installed. There are additional requirements, all of which can be installed using 
+
+    pip install <<package_to_install>>
+
+### Requirements
+- __tkinter__ (default library, which should be included in the Python environment. However, it may need to be installed separately)
+- __tkmacosx__ for certain widgets used in the game
 
 ## Organisation of the Repository
 
@@ -43,3 +55,8 @@ A 'src' subdirectory is also included, which contains all of the source code req
 - Outside of these subdirectories, other classes are inlcuded, to represent other various elements and extensions of the game.
 
 Within the repository, a README.md file (this file) is also included, to help with navigation.
+
+### Authors
+- Carissa Khong, ckho0027@student.monash.edu
+- Chaitsee Mankad, cman0030@student.monash.edu
+- De-Arne Baker, dbak0009@student.monash.edu
