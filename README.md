@@ -10,22 +10,36 @@ https://docs.google.com/document/d/1-dGMBC-lF166xJY0JPIvn7BT5XWMJyDZtOiLYUlJ8TU/
 
 As before, the above link only provides access to team members but this can be remedied if necessary.
 
+### Sprint 3 Word Link:
+https://monashuni-my.sharepoint.com/:w:/r/personal/ckho0027_student_monash_edu/Documents/Y4,%20S1/3077/Sprint%203.docx?d=w22f4aac14fed4e2a9d9ee7989bf2bd1c&csf=1&web=1&e=fVnOXo
+
+Currently, no access is provided for this word document outside of myself. For access, please request.
+
 ## Organisation of the Repository
 
-Within this repository, the first folder 'prototypes' contains the code for the prototypes for some basic functionality, implemented using python and tkinter, generated during Sprint 1.
+Within this repository, the first folder 'prototypes' contains the code for the prototypes for some basic functionality, implemented using python and tkinter, generated during Sprint 1. It also includes a prototype of what would become the 'Timer' class in Sprint 3.
 
 In the 'Sprint 1' subdirectory, there are two further subdirectories, each aptly named, with version history for the domain model and version history for the shared Google Doc included.
 
 Then, the 'Sprint 2' subdirectory contains the work completed during Sprint 2. This includes:
 - The subdirectory 'Google_Docs_Versions', which contains different versions of the shared Google Doc for Sprint 2.
 - The subdirectory 'Sequence_Diagrams', which contains the different sequence diagrams created for the five key functionality outlined for Sprint 2.
-- A 'src' subdirectory, which contains all of the source code required to generate the current minimum viable product. Within this, there are further subdirectories, based on relationships between the different classes, including:
-    - 'Aesthetics', containing PlayerShape and a colours file, which are used to generate the player shapes and contain colours used throughout the game respectively.
-    - 'Behaviour', which has the Build and Move classes.
-    - 'Conditions', containing the code for checking losing and winning conditions.
-    - 'GodCards', which contains the abstract and concrete implementations of the god cards. 
-    - 'Towers', containing the Block, Dome and Tower classes, used for building towers within the game.
-    - Outside of these subdirectories, other classes are inlcuded, to represent other various elements of the game.
 - A 'UML' subdirectory, containing version history of the created UML diagram.
+
+The 'Sprint 3' subdirectory includes version history for the artefacts created to support Sprint 3, including:
+- The Class Responsibility Cards in the 'CRC' subdirectory.
+- 'Docs_Versions', which includes the reflections and design rationales.
+- 'UML', which includes the version history of the UML.
+
+A 'src' subdirectory is also included, which contains all of the source code required to generate the completed Santorini game. Within this, there are further subdirectories, based on relationships between the different classes, including:
+- 'Actions', which has two further subdirectories:
+    - 'BuildActions', with the abstract class BuildAction and the concrete DemeterBuildAction and NormalBuildAction classes.
+    - 'MoveActions', with the abstract MoveAction class, the concrete classes 'ArtemisMoveAction', 'NormalMoveAction' and 'TritonMoveAction'.
+    The abstract 'Action' class, the basis for MoveAction and BuildAction is also included.
+- 'Aesthetics', containing PlayerShape and a colours file, which are used to generate the player shapes and contain colours used throughout the game respectively.
+- 'Conditions', containing the code for checking losing and winning conditions.
+- 'GodCards', which contains the abstract and concrete implementations of the god cards. 
+- 'Towers', containing the Block, Dome and Tower classes, used for building towers within the game.
+- Outside of these subdirectories, other classes are inlcuded, to represent other various elements and extensions of the game.
 
 Within the repository, a README.md file (this file) is also included, to help with navigation.
