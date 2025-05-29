@@ -11,7 +11,7 @@ Date last updated: 29/05/2025
 """
 
 import tkinter as tk
-from Actions.BuildActions import DemeterBuildAction as db, NormalBuildAction as nb
+from Actions.BuildActions import DemeterBuildAction as db, NormalBuildAction as nb, TutorialBuildAction as tub
 from Actions.MoveActions import ArtemisMoveAction as am, NormalMoveAction as nm, TritonMoveAction as tm, TutorialMoveAction as tum
 from Aesthetics import PlayerShape as ps
 
@@ -105,7 +105,9 @@ class Player:
     """
     def _build(self, window, label, game_board, selected_worker, wait_var):
         while True:
-            if self.get_god_card().god_name == "Demeter":
+            if self._tute == 1:
+                build = tub.TutorialBuildAction(window, label, game_board, selected_worker, wait_var).action()
+            elif self.get_god_card().god_name == "Demeter":
                 build = db.DemeterBuildAction(window, label, game_board, selected_worker, wait_var).action()
             else:
                 build = nb.NormalBuildAction(window, label, game_board, selected_worker, wait_var).action()
