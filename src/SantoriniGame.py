@@ -12,8 +12,7 @@ Date last updated: 29/05/2025
 import tkinter as tk
 from tkinter import messagebox
 import random as r
-import sys
-import os
+from tkmacosx import Radiobutton
 
 import GameBoard as gb
 from GodCards import Artemis as a, Demeter as d, Triton as t
@@ -39,6 +38,7 @@ class SantoriniGame():
         self._board = None
         self._timer = None
         self._tute = None
+        self.btn_start_game = None
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -135,18 +135,22 @@ class SantoriniGame():
 
             #Call the method to assign a god card to each player.
             self._assign_god_card(num)
-        
-        #Destroy the 'place worker' button.
-        self.btn_workers_place.destroy()
         self._select_mode()
 
+    """
+    _select_mode() is used to generate some UI components allowing the players
+    to pick which mode they want to play in: Normal or Tutorial modes.
+    """
     def _select_mode(self):
-        #Create checkbutton for going into tutorial mode
+        #Destroy the 'place worker' button.
+        self.btn_workers_place.destroy()
+        #Create radiobuttons for choosing game mode
         self._var_tute = tk.IntVar()
-        self.check_tutorial = tk.Checkbutton(self.window, text="Play in Tutorial Mode", variable=self._var_tute, onvalue=1, offvalue=0, command = self._check_tute)
-        self.check_tutorial.grid(row = self._board_size + 3, column = 0, columnspan = self._board_size)
-        #Wait for a response
-        self.window.wait_variable(self._var_tute)        
+        _rad_btn_tute = Radiobutton(self.window, text="Tutorial Mode", value = 1, variable = self._var_tute, command = self._check_tute)
+        _rad_btn_norm = Radiobutton(self.window, text = "Normal Mode", value = 0, variable = self._var_tute, command = self._check_tute)
+        #Place the buttons on the UI
+        _rad_btn_tute.grid(row = self._board_size + 3, column = 0, columnspan = self._board_size//2)
+        _rad_btn_norm.grid(row = self._board_size + 3, column = self._board_size//2, columnspan = self._board_size//2)      
 
     """
     _check_tute() is called to toggle between the Tutorial and non-Tutorial
@@ -158,9 +162,9 @@ class SantoriniGame():
             if self.btn_start_game is None:
                 self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
                 self.btn_start_game.grid(row = self._board_size + 4, column = 0, columnspan=self._board_size)
-            else:
-                self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
-                self.btn_timer.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
+        elif self.btn_start_game is None:
+            self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
+            self.btn_timer.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
         elif self.tute is not None:
             self.tute = None
 
