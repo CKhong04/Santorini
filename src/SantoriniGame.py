@@ -145,7 +145,7 @@ class SantoriniGame():
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
         #Create radiobuttons for choosing game mode
-        self._var_tute = tk.IntVar()
+        self._var_tute = tk.IntVar(self.window, name = "var_tute")
         _rad_btn_tute = Radiobutton(self.window, text="Tutorial Mode", value = 1, variable = self._var_tute, command = self._check_tute)
         _rad_btn_norm = Radiobutton(self.window, text = "Normal Mode", value = 0, variable = self._var_tute, command = self._check_tute)
         #Place the buttons on the UI

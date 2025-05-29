@@ -1,6 +1,7 @@
 GRID_COLOUR = "#000000"
 EMPTY_SQUARE_COLOUR = "#ffffff"
 DOME_COLOUR = "#0000CD"
+SELECTABLE_COLOUR = "#D997F3"
 
 #Can add fonts here
 

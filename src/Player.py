@@ -6,15 +6,14 @@ It also includes methods for the player to undertake its relevant actions, like
 moving and building.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 22/05/2025
+Date last updated: 29/05/2025
 
 """
 
 import tkinter as tk
 from Actions.BuildActions import DemeterBuildAction as db, NormalBuildAction as nb
-from Actions.MoveActions import ArtemisMoveAction as am, NormalMoveAction as nm
+from Actions.MoveActions import ArtemisMoveAction as am, NormalMoveAction as nm, TritonMoveAction as tm, TutorialMoveAction as tum
 from Aesthetics import PlayerShape as ps
-from Actions.MoveActions import TritonMoveAction as tm
 
 class Player:
     
@@ -73,6 +72,7 @@ class Player:
     including at least one move and build action.
     """
     def turn(self, window, label, game_board, wait_var: tk.IntVar):
+        self._tute = window.getvar(name="var_tute")
         move = self._move(window, label, game_board, wait_var)
         #Check if the game has finished. If so, return immediately
         if type(move) is tuple:
@@ -88,7 +88,9 @@ class Player:
     """
     def _move(self, window, label, game_board, wait_var: tk.IntVar):
         while True:
-            if self.get_god_card().god_name == "Triton":
+            if self._tute == 1:
+                move = tum.TutorialMoveAction(window, label, game_board, wait_var, self).action()
+            elif self.get_god_card().god_name == "Triton":
                 move = tm.TritonMoveAction(window, label, game_board, wait_var, self).action()
             elif self.get_god_card().god_name == "Artemis":
                 move = am.ArtemisMoveAction(window, label, game_board, wait_var, self).action()
