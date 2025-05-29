@@ -5,13 +5,15 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 19/05/2025
+Date last updated: 29/05/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
 import random as r
+import sys
+import os
 
 import GameBoard as gb
 from GodCards import Artemis as a, Demeter as d, Triton as t
@@ -20,6 +22,7 @@ import random as r
 import Worker as w
 import Aesthetics.colours as c
 import Timer
+import Tutorial
 
 class SantoriniGame():
     def __init__(self):
@@ -34,6 +37,8 @@ class SantoriniGame():
         self._num_workers = 2
         self._coordinates_used = []
         self._board = None
+        self._timer = None
+        self._tute = None
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -133,8 +138,31 @@ class SantoriniGame():
         
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
-        self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
-        self.btn_timer.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
+        self._select_mode()
+
+    def _select_mode(self):
+        #Create checkbutton for going into tutorial mode
+        self._var_tute = tk.IntVar()
+        self.check_tutorial = tk.Checkbutton(self.window, text="Play in Tutorial Mode", variable=self._var_tute, onvalue=1, offvalue=0, command = self._check_tute)
+        self.check_tutorial.grid(row = self._board_size + 3, column = 0, columnspan = self._board_size)
+        #Wait for a response
+        self.window.wait_variable(self._var_tute)        
+
+    """
+    _check_tute() is called to toggle between the Tutorial and non-Tutorial
+    modes of the game.
+    """
+    def _check_tute(self):
+        if self._var_tute.get() == 1:
+            self.tute = Tutorial.Tutorial(self.window)
+            if self.btn_start_game is None:
+                self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
+                self.btn_start_game.grid(row = self._board_size + 4, column = 0, columnspan=self._board_size)
+            else:
+                self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
+                self.btn_timer.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
+        elif self.tute is not None:
+            self.tute = None
 
     """
     _choose_timer() is a private method, which creates an instance of the Timer
@@ -182,20 +210,21 @@ class SantoriniGame():
     """Includes logic to run the entire game."""
     def _run(self):
         self.btn_start_game.destroy()
-        #Start the timer for the first player
-        self._timer.start_timer()
+        if self._timer is not None:
+            #Start the timer for the first player
+            self._timer.start_timer()
         #Create 'quit' button
         self.btn_quit = tk.Button(self.window, text="Click to quit", command=self._quit)
         self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
         while True:
             for player in self._players:
-                self._timer.change_player()
+                if self._timer is not None:
+                    self._timer.change_player()
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 #Call player turn method, which creates necessary actions.
                 status = player.turn(self.window, self.lbl_turn_info, self._board, self.waiting)
                 #Check if the game has finished after the turn.
                 self.change_game_status(status)
-                
     """
     change_game_status() is a method, which only gets called when, on a turn, a
     player loses or wins. Then, the game is updated as appropriate.
