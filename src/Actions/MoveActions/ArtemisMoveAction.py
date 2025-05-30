@@ -4,7 +4,7 @@ equipped with Artemis moves, including logic for when they take the additional
 move and when they do not.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 21/05/2025
+Date last updated: 30/05/2025
 """
 
 from tkinter import messagebox
@@ -41,6 +41,7 @@ class ArtemisMoveAction(MoveAction):
             if use_power:
                 self._move_count += 1
                 while True:
+                    self._curr_coordinate = selected_worker.get_coordinate()
                     new_move = self.action(selected_worker)
                     #Where movement failed, reset move count.
                     if new_move is not None:
