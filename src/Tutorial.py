@@ -173,18 +173,20 @@ class Tutorial():
         if self._ending_var == 0:
             self._btn_ending_info.configure(bg = c.BTN_CLICK_COLOUR)
             #Amend the frame height
-            self._frame_ending.configure(height = 200)
+            self._frame_ending.configure(height = 120)
             self._frame_ending.grid_propagate(0)
             #A message to describe how the game can be won/lost
-            self._msg_ending = tk.Message(self._help_window, width = 450, padx = 20,
-                text = "")
+            self._msg_ending = tk.Message(self._frame_ending, width = 450, padx = 20,
+                text = "You win the game if one of your workers ascends to a level-3 tower during their move!\n\nIf you are stuck and cannot move in your turn, you lose the game.\n\nIf you are playing in Normal Mode, you can also lose if your timer runs out.")
+            self._msg_ending.pack()
             self._ending_var = 1
         else:
             self._btn_ending_info.configure(bg = c.BTN_NORMAL_COLOUR)
             #Revise the frame height
             self._frame_ending.configure(height = 30)
             self._frame_ending.grid_propagate(0)
-            #Close 
+            #Remove the message
+            self._msg_ending.destroy()
             self._ending_var = 0
 
     """
@@ -196,12 +198,16 @@ class Tutorial():
             #Amend frame height
             self._frame_god_card.configure(height = 200)
             self._frame_god_card.grid_propagate(0)
-            #logic
+            #Message to describe the god cards
+            self._msg_god_card = tk.Message(self._frame_god_card, width = 450, padx = 20,
+                text = "god cards provide a way to bend some of the game's rules. They are only used in Normal Mode. On every turn, if you meet the conditions, you can choose to use your god card power.\n\nThere are three possible god cards which can be randomly assigned in this game:\n\n\t\u2022Artemis - Is activated during the Move phase. A Worker can move one additional time, however, it cannot move back to its initial space!\n\t\u2022Demeter - Is activated during the Build phase, A Worker can build an additional time but not on the same space!\n\t\u2022Triton - Is activated during the Move phase. Whenever a Worker moves to a perimeter space, you can immediately move again.")
+            self._msg_god_card.pack()
             self._god_card_var = 1
         else:
             self._btn_god_info.configure(bg = c.BTN_NORMAL_COLOUR)
             #Reduce the frame height back
             self._frame_god_card.configure(height = 30)
             self._frame_god_card.propagate(0)
-            #Close 
+            #Remove the god card information.
+            self._msg_god_card.destroy()
             self._god_card_var = 0
