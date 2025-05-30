@@ -37,7 +37,7 @@ class SantoriniGame():
         self._board = None
         self._timer = None
         self._tute = None
-        self.btn_start_game = None
+        self._chosen = False
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
@@ -57,12 +57,8 @@ class SantoriniGame():
         self.lbl_turn_info = tk.Label(self.window, text = "", font = ("Arial", 14))
         self.lbl_turn_info.grid(row = 1, column = 0, columnspan=self._board_size.get())
 
-        #Create buttons for creating player shapes
-        self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
-        self.btn_player_shape.grid(row = self._board_size.get() + 2 , column = 0, columnspan = self._board_size.get())
-
-        #Create the players
-        self._create_players()
+        #Pick which mode to play in.
+        self._select_mode()
 
         self.window.mainloop()
 
@@ -83,7 +79,7 @@ class SantoriniGame():
         if self._counter  == self._num_players and len(self._players[self._counter - 1].get_shape()) != 0:
             self.btn_player_shape.destroy()
             self.btn_workers_place = tk.Button(self.window, text = "Click to place workers.", command = self._place_workers)
-            self.btn_workers_place.grid(row=self._board_size.get() + 3, column = 0, columnspan = self._board_size.get())
+            self.btn_workers_place.grid(row=self._board_size.get() + 2, column = 0, columnspan = self._board_size.get())
             return
 
         #Check if the player before (if there is one) has successfully chosen a
@@ -135,15 +131,21 @@ class SantoriniGame():
 
             #Call the method to assign a god card to each player.
             self._assign_god_card(num)
-        self._select_mode()
+        #Destroy the 'place worker' button.
+        self.btn_workers_place.destroy()
+        #Only create a timer if in 'Normal' Mode.
+        if self._tute is None:
+            self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
+            self.btn_timer.grid(row=self._board_size.get() + 4, column = 0, columnspan = self._board_size.get())
+        else:
+            self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
+            self.btn_start_game.grid(row = self._board_size.get() + 4, column = 0, columnspan=self._board_size.get())
 
     """
     _select_mode() is used to generate some UI components allowing the players
     to pick which mode they want to play in: Normal or Tutorial modes.
     """
     def _select_mode(self):
-        #Destroy the 'place worker' button.
-        self.btn_workers_place.destroy()
         #Create radiobuttons for choosing game mode
         self._var_tute = tk.IntVar(self.window, name = "var_tute")
         _rad_btn_tute = Radiobutton(self.window, text="Tutorial Mode", value = 1, variable = self._var_tute, command = self._check_tute)
@@ -151,22 +153,26 @@ class SantoriniGame():
         #Place the buttons on the UI
         _rad_btn_tute.grid(row = self._board_size.get() + 3, column = 0, columnspan = self._board_size.get()//2)
         _rad_btn_norm.grid(row = self._board_size.get() + 3, column = self._board_size.get()//2, columnspan = self._board_size.get()//2)      
-
+        messagebox.showinfo("Selecting Mode", "Santorini can be played in Tutorial Mode (no timers or god abilities, hints) and Normal Mode.\nNote: Swapping into Normal Mode during the game will not activate a timer but god abilities will be added.")
     """
     _check_tute() is called to toggle between the Tutorial and non-Tutorial
     modes of the game.
     """
     def _check_tute(self):
         if self._var_tute.get() == 1:
-            self.tute = Tutorial.Tutorial(self.window)
-            if self.btn_start_game is None:
-                self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
-                self.btn_start_game.grid(row = self._board_size.get() + 4, column = 0, columnspan=self._board_size.get())
-        elif self.btn_start_game is None:
-            self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
-            self.btn_timer.grid(row=self._board_size.get() + 4, column = 0, columnspan = self._board_size.get())
-        elif self.tute is not None:
-            self.tute = None
+            self._tute = Tutorial.Tutorial(self.window)  
+        elif self._tute is not None:
+            self._tute = None
+        #Execute if the initial selection of game mode has not occurred.
+        if not self._chosen:
+            #Create buttons for creating player shapes
+            self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
+            self.btn_player_shape.grid(row = self._board_size.get() + 2 , column = 0, columnspan = self._board_size.get())
+            
+            #Create the players
+            self._create_players()
+            self._chosen = True
+
 
     """
     _choose_timer() is a private method, which creates an instance of the Timer

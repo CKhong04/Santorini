@@ -27,6 +27,7 @@ class TutorialMoveAction(MoveAction):
     """
     def _choose_coord(self):
         self._coords = self.validation()
+        #Colour all possible moving coordinates in a different colour.
         for coord in self._coords:
             coord.get_button().config(bg=colours.SELECTABLE_COLOUR)
         return super()._choose_coord()

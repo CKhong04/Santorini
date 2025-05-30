@@ -15,6 +15,7 @@ class TutorialBuildAction(BuildAction):
 
     def __init__(self, window, label, game_board, wait_var, player):
         super().__init__(window, label, game_board, wait_var, player)
+        #Colour all possible build coordinates a different colour.
         self._coords = self.validation()
         for coord in self._coords:
             coord.get_button().config(bg=colours.SELECTABLE_COLOUR)
