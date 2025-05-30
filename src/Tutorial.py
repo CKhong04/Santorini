@@ -26,12 +26,32 @@ class Tutorial():
         self._help_window.title("More Information")
         self._help_window.geometry("500x400")
 
+        self._frame = SFrame(self._help_window)
         #Add labels to welcome the player.
-        lbl_welcome = tk.Label(self._help_window, text = "Welcome to the Help screen!", font = c.HEADING_FONT)
-        lbl_nav_info = tk.Label(self._help_window, text = "Click on the relevant button to learn more.", font = c.BODY_FONT)
+        lbl_welcome = tk.Label(self._frame, text = "Welcome to the Help screen!", font = c.HEADING_FONT)
+        lbl_nav_info = tk.Label(self._frame, text = "Click on the relevant button to learn more.", font = c.BODY_FONT)
         #Place the initial two labels in the widget.
-        lbl_welcome.grid(row = 0, column = 0, pady = 10)
-        lbl_nav_info.grid(row = 1, column = 0, pady = (0, 20))
+        lbl_welcome.pack(pady=20)
+        lbl_nav_info.pack()
+        self._create_frames()
+
+    def _create_frames(self):
+        #Create frames for each set
+        self._frame_setup = SFrame(self._frame, scrollbarwidth = 5, width = 480, height = 30)
+        self._frame_turn = SFrame(self._frame, scrollbarwidth = 5, width = 480, height = 30)
+        self._frame_ending = SFrame(self._frame, scrollbarwidth = 5, width = 480, height = 30)
+        self._frame_god_card = SFrame(self._frame, scrollbarwidth = 5, width = 480, height = 30)
+
+        self._frame_setup.pack(pady = 10)
+        self._frame_turn.pack(pady = 10)
+        self._frame_ending.pack(pady = 10)
+        self._frame_god_card.pack(pady = 10)
+
+        self._frame_setup.grid_propagate(0)
+        self._frame_turn.grid_propagate(0)
+        self._frame_ending.grid_propagate(0)
+        self._frame_god_card.grid_propagate(0)
+
         self._create_buttons()
 
     """
@@ -46,56 +66,70 @@ class Tutorial():
         self._god_card_var = 0
 
         #Create Buttons
-        self._btn_setup_info = B(self._help_window, text="Setup", command = self._setup_info)
-        self._btn_turn_info = B(self._help_window, text="Your turn", command = self._turn_info)
-        self._btn_ending_info = B(self._help_window, text="Winning/Losing the game", command = self._ending_info)
-        self._btn_god_info = B(self._help_window, text="Using god cards", command = self._god_card_info)
+        self._btn_setup_info = B(self._frame_setup, text="Setup", command = self._setup_info)
+        self._btn_turn_info = B(self._frame_turn, text="Your turn", command = self._turn_info)
+        self._btn_ending_info = B(self._frame_ending, text="Winning/Losing the game", command = self._ending_info)
+        self._btn_god_info = B(self._frame_god_card, text="Using god cards", command = self._god_card_info)
 
-        #Place in grid
-        self._btn_setup_info.grid(row = 2, column = 0, sticky= "w")
-        self._btn_turn_info.grid(row = 4, column = 0, sticky = "w")
-        self._btn_ending_info.grid(row = 11, column = 0, sticky = "w")
-        self._btn_god_info.grid(row = 14, column = 0, sticky = "w")
+        #Place into their frames
+        self._btn_setup_info.pack()
+        self._btn_turn_info.pack()
+        self._btn_ending_info.pack()
+        self._btn_god_info.pack()
+
+        self._frame.pack(expand=1, fill='both')
     
     def _setup_info(self):
         if self._setup_var == 0:
             self._btn_setup_info.configure(bg = c.BTN_CLICK_COLOUR)
+            self._frame_setup.configure(height = 170)
+            self._frame_setup.grid_propagate(0)
             #Create message describing how setup works
-            self._msg_setup = tk.Message(self._help_window, width = 450, padx = 20,
+            self._msg_setup = tk.Message(self._frame_setup, width = 450, padx = 20,
                 text="First, each player picks a shape and a colour, which they will use throughout the game.\n\nA god card is randomly assigned to each player, with the description of their powers. The game then randomly places each player's workers on the board. Each player gets two workers.\n\nIf playing in Normal Mode, the length of the timer is chosen!")
-            self._msg_setup.grid(row=3, column = 0)
+            self._msg_setup.pack()
             self._setup_var = 1
         else:
-            self._btn_setup_info.configure(bg = c.BTN_NORMAL_COLOUR)
+            self._frame_setup.configure(height = 30)
+            self._frame_setup.grid_propagate(0)
             self._msg_setup.destroy()
+            self._btn_setup_info.configure(bg = c.BTN_NORMAL_COLOUR)
             self._setup_var = 0
 
     def _turn_info(self):
         if self._turn_var == 0:
+            self._frame_turn.configure(height = 300)
+            self._frame_turn.grid_propagate(0)
+            self._list_turn_widgets = []
             self._btn_turn_info.configure(bg = c.BTN_CLICK_COLOUR)
             #Message describing the turn logic
-            self._msg_turn = tk.Message(self._help_window, width = 450, padx = 20,
+            self._msg_turn = tk.Message(self._frame_turn, width = 450, padx = 20,
                 text = "If playing in Tutorial mode, you can disregard the following paragraph.\n\nAt the start of each turn, your timer will start/continue. The timer swaps to your opponent automatically once you have finished your turn.\n\nThere are two phases to your turn, these are the Move and Build phases.")
+            self._list_turn_widgets.append(self._msg_turn)
             #Describe the Movement phase
-            self._lbl_move = tk.Label(self._help_window, text = "Moving", font = c.SUBHEADING_FONT)
-            self._msg_move = tk.Message(self._help_window, width = 450, padx = 20,
+            self._lbl_move = tk.Label(self._frame_turn, text = "Moving", font = c.SUBHEADING_FONT)
+            self._list_turn_widgets.append(self._lbl_move)
+            self._msg_move = tk.Message(self._frame_turn, width = 450, padx = 20,
                 text = "Click on one of your workers. In tutorial mode, the game will show you which coordinates are eligible to be moved to.\n\nYou can move to an adjacent space:\n\t\u2022On the same level your worker is currently on\n\t\u2022Down any number of levels, or\n\t\u2022 Up one level from what you are on (ie. Level 1 to 2)\n\nThe game shows the number of levels by the number of '*' displayed on the coordinate.\n\nIf the tower has a dome on it (the blue circle), you cannot move onto it.\n\nIf you make an invalid move, the game will prompt you to start the move phase again.")
+            self._list_turn_widgets.append(self._msg_move)
             #Describe the Building phase
-            self._lbl_build = tk.Label(self._help_window, text = "Building", font = c.SUBHEADING_FONT)
-            self._msg_build = tk.Message(self._help_window, width = 450, padx = 20,
+            self._lbl_build = tk.Label(self._frame_turn, text = "Building", font = c.SUBHEADING_FONT)
+            self._list_turn_widgets.append(self._lbl_build)
+            self._msg_build = tk.Message(self._frame_turn, width = 450, padx = 20,
                 text = "Using the same worker you selected in the move phase, you can now build in an adjacent coordinate (shown through highlighting in Tutorial mode).\n\nYou can build on:\n\t\u2022An unoccupied space\n\t\u2022An existing tower which does not have a dome on it.\nYou cannot build on a space that is occupied by another worker.\n\nLike moving, the game will start the build phase again if you try to make an invalid build.")
-            
+            self._list_turn_widgets.append(self._msg_build)
+
             #Add the widgets onto the information screen
-            self._msg_turn.grid(row = 5, column = 0)
-            self._lbl_move.grid(row = 6, column = 0)
-            self._msg_move.grid(row = 7, column = 0)
-            self._lbl_build.grid(row = 8, column = 0)
-            self._msg_build.grid(row = 9, column = 0)
+            for widget in self._list_turn_widgets:
+                widget.pack()
 
             self._turn_var = 1
         else:
             self._btn_turn_info.configure(bg = c.BTN_NORMAL_COLOUR)
-            self._msg_turn.destroy()
+            self._frame_turn.configure(height = 30)
+            self._frame_turn.grid_propagate(0)
+            for widget in self._list_turn_widgets:
+                widget.destroy()
             self._turn_var = 0
         
     def _ending_info(self):
