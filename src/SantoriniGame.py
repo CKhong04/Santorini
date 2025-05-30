@@ -42,7 +42,7 @@ class SantoriniGame():
         #Create the window for the game to be played in.
         self.window = tk.Tk()
         self.window.title("Santorini")
-        self.window.geometry('600x600')
+        self.window.geometry('600x700')
         
         self.waiting = tk.IntVar(self.window)
         self._board_size = tk.IntVar(self.window, name = "board_size", value = 5)
@@ -138,6 +138,7 @@ class SantoriniGame():
             self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
             self.btn_timer.grid(row=self._board_size.get() + 4, column = 0, columnspan = self._board_size.get())
         else:
+            self.lbl_turn_info.configure(text=" ")
             self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
             self.btn_start_game.grid(row = self._board_size.get() + 4, column = 0, columnspan=self._board_size.get())
 
@@ -154,6 +155,7 @@ class SantoriniGame():
         _rad_btn_tute.grid(row = self._board_size.get() + 3, column = 0, columnspan = self._board_size.get()//2)
         _rad_btn_norm.grid(row = self._board_size.get() + 3, column = self._board_size.get()//2, columnspan = self._board_size.get()//2)      
         messagebox.showinfo("Selecting Mode", "Santorini can be played in Tutorial Mode (no timers or god abilities, hints) and Normal Mode.\nNote: Swapping into Normal Mode during the game will not activate a timer but god abilities will be added.")
+    
     """
     _check_tute() is called to toggle between the Tutorial and non-Tutorial
     modes of the game.
@@ -165,10 +167,13 @@ class SantoriniGame():
             self._tute = None
         #Execute if the initial selection of game mode has not occurred.
         if not self._chosen:
+            #If in tutorial mode, have extra prompting.
+            if self._var_tute.get() == 1:
+                self.lbl_turn_info.configure(text="Each player picks their own shape and colour!\nRemember what you pick!")
             #Create buttons for creating player shapes
             self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
             self.btn_player_shape.grid(row = self._board_size.get() + 2 , column = 0, columnspan = self._board_size.get())
-            
+
             #Create the players
             self._create_players()
             self._chosen = True

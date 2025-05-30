@@ -3,8 +3,10 @@ TutorialMoveAction contains the logic used when players are in Tutorial Mode.
 It can highlight the possible movement squares and provide prompts to the user.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 29/05/2025
+Date last updated: 30/05/2025
 """
+
+import tkinter as tk
 
 from .MoveAction import MoveAction
 from Aesthetics import colours
@@ -46,6 +48,16 @@ class TutorialMoveAction(MoveAction):
             else:
                 coord.get_button().config(bg=colours.EMPTY_SQUARE_COLOUR)
     
-    """For this class, there is no need for extra checks on neighbours."""
+    """
+    _extra_check_neighbours() traverses the list, checking if there is any
+    coordinate which has a fully built tower. If so, provide a hint to the
+    players that they can win by scaling this tower.
+    """
     def _extra_check_neighbours(self, neighbours):
-        pass
+        for nb in neighbours:
+            if nb.get_tower():
+                if len(nb.get_tower().get_block_list()) == 3:
+                    label = tk.Label(self._window, text = "Hint: Scale a tower three stories high to win!")
+                    size = self._window.getvar("board_size")
+                    label.grid(row = size + 6, column = 0, columnspan = size)
+                    break 
