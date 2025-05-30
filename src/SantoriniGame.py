@@ -50,11 +50,11 @@ class SantoriniGame():
         self._create_board(self.window, self.waiting)
 
         #Create label to tell players what to do
-        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 2, font=("Arial", 18, "bold"))
+        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 2, font=c.HEADING_FONT)
         self.lbl_game_information.grid(row = 0, column = 0, columnspan = self._board_size.get())
 
         #Create label to give additional information to players
-        self.lbl_turn_info = tk.Label(self.window, text = "", font = ("Arial", 14))
+        self.lbl_turn_info = tk.Label(self.window, text = "", font = c.BODY_FONT)
         self.lbl_turn_info.grid(row = 1, column = 0, columnspan=self._board_size.get())
 
         #Pick which mode to play in.
@@ -169,7 +169,7 @@ class SantoriniGame():
         if not self._chosen:
             #If in tutorial mode, have extra prompting.
             if self._var_tute.get() == 1:
-                self.lbl_turn_info.configure(text="Each player picks their own shape and colour!\nRemember what you pick!")
+                self.lbl_turn_info.configure(text="Each player picks their own shape and colour!\nRemember what you pick!", font = c.HINT_FONT)
             #Create buttons for creating player shapes
             self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
             self.btn_player_shape.grid(row = self._board_size.get() + 2 , column = 0, columnspan = self._board_size.get())
@@ -190,7 +190,7 @@ class SantoriniGame():
         #Create labels to display the time left for each player
         self._timer_labels = []
         for i in range(self._num_players):
-            lbl = tk.Label(self.window, font=("Arial, 14"))
+            lbl = tk.Label(self.window, font=c.BODY_FONT)
             self._timer_labels.append(lbl)
             lbl.grid(row=self._board_size.get() + 5 + i, column=0, columnspan=self._board_size.get())
         self._timer = Timer.Timer(self.window, self._timer_labels, var, self)

@@ -2,8 +2,12 @@ GRID_COLOUR = "#000000"
 EMPTY_SQUARE_COLOUR = "#ffffff"
 DOME_COLOUR = "#0000CD"
 SELECTABLE_COLOUR = "#D997F3"
+BTN_CLICK_COLOUR = "#97A0F3"
 
-#Can add fonts here
+HEADING_FONT = ("Arial", "18", "bold")
+BODY_FONT = ("Arial", "14")
+HINT_FONT = ("Arial", "12", "italic")
+SUBHEADING_FONT = ("Arial", "16", "bold")
 
 BLOCK_COLOURS = {
     1: "#D3D3D3",
