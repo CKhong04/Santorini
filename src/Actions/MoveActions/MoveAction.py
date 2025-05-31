@@ -5,7 +5,7 @@ any inheriting classes to implement themselves.
 
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
-Date last updated: 29/05/2025
+Date last updated: 31/05/2025
 """
 
 from abc import ABC, abstractmethod
@@ -68,7 +68,10 @@ class MoveAction(Action, ABC):
                 return
             else:
                 selec_worker = self._move_is_valid(new_coord)
-                self._check_extra_moves(selec_worker)
+                new_win = self._check_extra_moves(selec_worker)
+                #Player has won when executing the above method
+                if new_win is not None:
+                    return new_win
                 return selec_worker   
     
     """

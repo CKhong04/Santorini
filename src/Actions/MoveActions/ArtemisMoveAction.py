@@ -4,7 +4,7 @@ equipped with Artemis moves, including logic for when they take the additional
 move and when they do not.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 30/05/2025
+Date last updated: 31/05/2025
 """
 
 from tkinter import messagebox
@@ -47,6 +47,10 @@ class ArtemisMoveAction(MoveAction):
                     if new_move is not None:
                         selected_worker = new_move
                         break
+                #Check if a player has now won the game after their second turn.
+                win = self._check_win()
+                if win is not None:
+                    return win
 
     """
     _extra_check_neighbours() implements the abstract method, removing the

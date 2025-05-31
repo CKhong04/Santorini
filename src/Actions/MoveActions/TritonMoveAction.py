@@ -6,7 +6,7 @@ method whenever the worker has moved into a perimeter space and the player
 indicates that they would like to use their god power.
 
 Created by: Carissa Khong, 33111065
-Last updated: 21/05/2025
+Last updated: 31/05/2025
 """
 
 from tkinter import messagebox
@@ -44,6 +44,10 @@ class TritonMoveAction(MoveAction):
             #Repeat the move action.
             self._curr_coordinate = self._selected_worker.get_coordinate()
             self.action(selected_worker)
+            #Check if the player has now won the game.
+            win = self._check_win()
+            if win is not None:
+                return win
     
     """
     _extra_check_neighbours() is implemented in TritonMoveAction, checking if
