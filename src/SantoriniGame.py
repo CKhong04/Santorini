@@ -20,8 +20,8 @@ import Player as p
 import random as r
 import Worker as w
 import Aesthetics.colours as c
-import Timer
-import Tutorial
+import Extensions.Timer as Timer
+import Extensions.Tutorial as Tutorial
 
 class SantoriniGame():
     def __init__(self):
