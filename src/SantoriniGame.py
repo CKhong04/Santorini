@@ -5,13 +5,14 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 19/05/2025
+Date last updated: 30/05/2025
 
 """
 
 import tkinter as tk
 from tkinter import messagebox
 import random as r
+from tkmacosx import Radiobutton
 
 import GameBoard as gb
 from GodCards import Artemis as a, Demeter as d, Triton as t
@@ -20,13 +21,13 @@ import random as r
 import Worker as w
 import Aesthetics.colours as c
 import Timer
+import Tutorial
 
 class SantoriniGame():
     def __init__(self):
         #Default values for variables are given below. For extension, these may
         # be defined through user input.
         self._num_players = 2
-        self._board_size = 5
         self._list_gods = [ a.Artemis(), d.Demeter(), t.Triton()]
         self._used_gods = []
         self._players = []
@@ -34,30 +35,30 @@ class SantoriniGame():
         self._num_workers = 2
         self._coordinates_used = []
         self._board = None
+        self._timer = None
+        self._tute = None
+        self._chosen = False
 
         #Create the window for the game to be played in.
         self.window = tk.Tk()
         self.window.title("Santorini")
-        self.window.geometry('600x600')
+        self.window.geometry('600x700')
         
         self.waiting = tk.IntVar(self.window)
+        self._board_size = tk.IntVar(self.window, name = "board_size", value = 5)
         #Create the game board
         self._create_board(self.window, self.waiting)
 
         #Create label to tell players what to do
-        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 2, font=("Arial", 18, "bold"))
-        self.lbl_game_information.grid(row = 0, column = 0, columnspan = self._board_size)
+        self.lbl_game_information = tk.Label(self.window, text = "Welcome to Santorini", height= 2, font=c.HEADING_FONT)
+        self.lbl_game_information.grid(row = 0, column = 0, columnspan = self._board_size.get())
 
         #Create label to give additional information to players
-        self.lbl_turn_info = tk.Label(self.window, text = "", font = ("Arial", 14))
-        self.lbl_turn_info.grid(row = 1, column = 0, columnspan=self._board_size)
+        self.lbl_turn_info = tk.Label(self.window, text = "", font = c.BODY_FONT)
+        self.lbl_turn_info.grid(row = 1, column = 0, columnspan=self._board_size.get())
 
-        #Create buttons for creating player shapes
-        self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
-        self.btn_player_shape.grid(row = self._board_size + 2 , column = 0, columnspan = self._board_size)
-
-        #Create the players
-        self._create_players()
+        #Pick which mode to play in.
+        self._select_mode()
 
         self.window.mainloop()
 
@@ -78,7 +79,7 @@ class SantoriniGame():
         if self._counter  == self._num_players and len(self._players[self._counter - 1].get_shape()) != 0:
             self.btn_player_shape.destroy()
             self.btn_workers_place = tk.Button(self.window, text = "Click to place workers.", command = self._place_workers)
-            self.btn_workers_place.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
+            self.btn_workers_place.grid(row=self._board_size.get() + 2, column = 0, columnspan = self._board_size.get())
             return
 
         #Check if the player before (if there is one) has successfully chosen a
@@ -98,7 +99,7 @@ class SantoriniGame():
     instance of GameBoard.
     """
     def _create_board(self, window, wait):
-        self._board = gb.GameBoard(self._board_size, window, wait)
+        self._board = gb.GameBoard(self._board_size.get(), window, wait)
 
     """
     _place_workers() is a private method, allowing the players' workers to be
@@ -113,8 +114,8 @@ class SantoriniGame():
                 #Until a suitable coordinate can be found, generate new
                 #coordinates.
                 while True:
-                    i = r.randint(0, self._board_size-1)
-                    j = r.randint(0, self._board_size-1)
+                    i = r.randint(0, self._board_size.get()-1)
+                    j = r.randint(0, self._board_size.get()-1)
                     if (i, j) in self._coordinates_used:
                         pass
                     else:
@@ -130,11 +131,53 @@ class SantoriniGame():
 
             #Call the method to assign a god card to each player.
             self._assign_god_card(num)
-        
         #Destroy the 'place worker' button.
         self.btn_workers_place.destroy()
-        self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
-        self.btn_timer.grid(row=self._board_size + 3, column = 0, columnspan = self._board_size)
+        #Only create a timer if in 'Normal' Mode.
+        if self._tute is None:
+            self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
+            self.btn_timer.grid(row=self._board_size.get() + 4, column = 0, columnspan = self._board_size.get())
+        else:
+            self.lbl_turn_info.configure(text=" ")
+            self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
+            self.btn_start_game.grid(row = self._board_size.get() + 4, column = 0, columnspan=self._board_size.get())
+
+    """
+    _select_mode() is used to generate some UI components allowing the players
+    to pick which mode they want to play in: Normal or Tutorial modes.
+    """
+    def _select_mode(self):
+        #Create radiobuttons for choosing game mode
+        self._var_tute = tk.IntVar(self.window, name = "var_tute")
+        _rad_btn_tute = Radiobutton(self.window, text="Tutorial Mode", value = 1, variable = self._var_tute, command = self._check_tute)
+        _rad_btn_norm = Radiobutton(self.window, text = "Normal Mode", value = 0, variable = self._var_tute, command = self._check_tute)
+        #Place the buttons on the UI
+        _rad_btn_tute.grid(row = self._board_size.get() + 3, column = 0, columnspan = self._board_size.get()//2)
+        _rad_btn_norm.grid(row = self._board_size.get() + 3, column = self._board_size.get()//2, columnspan = self._board_size.get()//2)      
+        messagebox.showinfo("Selecting Mode", "Santorini can be played in Tutorial Mode (no timers or god abilities, hints) and Normal Mode.\nNote: Swapping into Normal Mode during the game will not activate a timer but god abilities will be added.")
+    
+    """
+    _check_tute() is called to toggle between the Tutorial and non-Tutorial
+    modes of the game.
+    """
+    def _check_tute(self):
+        if self._var_tute.get() == 1:
+            self._tute = Tutorial.Tutorial(self.window)  
+        elif self._tute is not None:
+            self._tute = None
+        #Execute if the initial selection of game mode has not occurred.
+        if not self._chosen:
+            #If in tutorial mode, have extra prompting.
+            if self._var_tute.get() == 1:
+                self.lbl_turn_info.configure(text="Each player picks their own shape and colour!\nRemember what you pick!", font = c.HINT_FONT)
+            #Create buttons for creating player shapes
+            self.btn_player_shape = tk.Button(self.window, text = "Click to choose workers' shape.", command=self._open_shape_window)
+            self.btn_player_shape.grid(row = self._board_size.get() + 2 , column = 0, columnspan = self._board_size.get())
+
+            #Create the players
+            self._create_players()
+            self._chosen = True
+
 
     """
     _choose_timer() is a private method, which creates an instance of the Timer
@@ -147,9 +190,9 @@ class SantoriniGame():
         #Create labels to display the time left for each player
         self._timer_labels = []
         for i in range(self._num_players):
-            lbl = tk.Label(self.window, font=("Arial, 14"))
+            lbl = tk.Label(self.window, font=c.BODY_FONT)
             self._timer_labels.append(lbl)
-            lbl.grid(row=self._board_size + 5 + i, column=0, columnspan=self._board_size)
+            lbl.grid(row=self._board_size.get() + 5 + i, column=0, columnspan=self._board_size.get())
         self._timer = Timer.Timer(self.window, self._timer_labels, var, self)
 
         #Do not proceed until var has changed.
@@ -158,7 +201,7 @@ class SantoriniGame():
         self.btn_timer.destroy()
         #Create a "start game" button.
         self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
-        self.btn_start_game.grid(row = self._board_size + 3, column = 0, columnspan=self._board_size)
+        self.btn_start_game.grid(row = self._board_size.get() + 4, column = 0, columnspan=self._board_size.get())
         return True
 
     """
@@ -182,20 +225,21 @@ class SantoriniGame():
     """Includes logic to run the entire game."""
     def _run(self):
         self.btn_start_game.destroy()
-        #Start the timer for the first player
-        self._timer.start_timer()
+        if self._timer is not None:
+            #Start the timer for the first player
+            self._timer.start_timer()
         #Create 'quit' button
         self.btn_quit = tk.Button(self.window, text="Click to quit", command=self._quit)
-        self.btn_quit.grid(row=self._board_size+4, column = self._board_size+2)
+        self.btn_quit.grid(row=self._board_size.get()+5, column = self._board_size.get()+2)
         while True:
             for player in self._players:
-                self._timer.change_player()
+                if self._timer is not None:
+                    self._timer.change_player()
                 self.lbl_game_information.configure(text=f"It is Player {player.get_player_num() + 1}'s turn!")
                 #Call player turn method, which creates necessary actions.
                 status = player.turn(self.window, self.lbl_turn_info, self._board, self.waiting)
                 #Check if the game has finished after the turn.
                 self.change_game_status(status)
-                
     """
     change_game_status() is a method, which only gets called when, on a turn, a
     player loses or wins. Then, the game is updated as appropriate.

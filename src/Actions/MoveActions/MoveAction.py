@@ -5,7 +5,7 @@ any inheriting classes to implement themselves.
 
 Created by: De-arne Baker, 33106797
 Updated by: Carissa Khong, 33111065
-Date last updated: 21/05/2025
+Date last updated: 29/05/2025
 """
 
 from abc import ABC, abstractmethod
@@ -68,7 +68,6 @@ class MoveAction(Action, ABC):
                 return
             else:
                 selec_worker = self._move_is_valid(new_coord)
-                #TODO: Check if Override selected worker if necessary
                 self._check_extra_moves(selec_worker)
                 return selec_worker   
     
