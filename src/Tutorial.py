@@ -19,7 +19,7 @@ class Tutorial():
         messagebox.showinfo("Welcome to Tutorial Mode!", "In Tutorial Mode, possible coordinates are highlighted. Look out for hints in italics!")
         btn_help = tk.Button(self._window, text="Help", command = self._open_help)
         size = self._window.getvar(name="board_size")
-        btn_help.grid(row = size + 5, column = 0, columnspan=size, pady=20)
+        btn_help.grid(row = size + 7, column = 0, columnspan=size, pady=20)
     
     """
     _open_help() creates a Toplevel widget for displaying all of the extra

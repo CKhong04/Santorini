@@ -18,7 +18,7 @@ class TutorialMoveAction(MoveAction):
         #Create an extra message for giving hints.
         self._msg_hint = tk.Message(window, text = "", font = colours.HINT_FONT, width = 300)
         size = window.getvar(name = "board_size")
-        self._msg_hint.grid(row = size + 6, column = 0, columnspan = size)
+        self._msg_hint.grid(row = size + 8, column = 0, columnspan = size)
         self._could_win = False
 
     """
@@ -71,8 +71,8 @@ class TutorialMoveAction(MoveAction):
                 coord.get_button().config(bg=colours.BLOCK_COLOURS[height])
             else:
                 coord.get_button().config(bg=colours.EMPTY_SQUARE_COLOUR)
-        #Reset the message to be blank
-        self._msg_hint.configure(text = "")
+        #Destroy the message containing hints.
+        self._msg_hint.destroy()
     
     """
     _extra_check_neighbours() wipes the hint from the message, as the player
@@ -80,3 +80,13 @@ class TutorialMoveAction(MoveAction):
     """
     def _extra_check_neighbours(self, neighbours):
         pass
+
+    """
+    _check_invalid() is an overwritten method from the parent MoveAction class.
+    It destroys the hint message before returning the normal method. This
+    means the hints don't layer on top of each other in the UI.
+    """
+    def _check_invalid(self, movable_coordinates, new_coordinate):
+        #Destroy hint message
+        self._msg_hint.destroy()
+        return super()._check_invalid(movable_coordinates, new_coordinate)
