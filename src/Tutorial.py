@@ -4,7 +4,7 @@ tutorial mode within the Santorini game. It provides the backbone behind the
 screen players can go to for more information about the game mechanics.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 30/05/2025
+Date last updated: 31/05/2025
 """
 
 import tkinter as tk
@@ -16,7 +16,7 @@ import Aesthetics.colours as c
 class Tutorial():
     def __init__(self, window):
         self._window = window
-        messagebox.showinfo("Welcome to Tutorial Mode!", "In Tutorial Mode, possible coordinates are highlighted. For more help, click the 'Help' button")
+        messagebox.showinfo("Welcome to Tutorial Mode!", "In Tutorial Mode, possible coordinates are highlighted. Look out for hints in italics!")
         btn_help = tk.Button(self._window, text="Help", command = self._open_help)
         size = self._window.getvar(name="board_size")
         btn_help.grid(row = size + 5, column = 0, columnspan=size, pady=20)

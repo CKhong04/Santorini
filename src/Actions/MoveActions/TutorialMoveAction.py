@@ -3,7 +3,7 @@ TutorialMoveAction contains the logic used when players are in Tutorial Mode.
 It can highlight the possible movement squares and provide prompts to the user.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 30/05/2025
+Date last updated: 31/05/2025
 """
 
 import tkinter as tk
@@ -15,6 +15,11 @@ class TutorialMoveAction(MoveAction):
 
     def __init__(self, window, label, game_board, wait_var, player):
         super().__init__(window, label, game_board, wait_var, player)
+        #Create an extra message for giving hints.
+        self._msg_hint = tk.Message(window, text = "", font = colours.HINT_FONT, width = 300)
+        size = window.getvar(name = "board_size")
+        self._msg_hint.grid(row = size + 6, column = 0, columnspan = size)
+        self._could_win = False
 
     """
     _worker_check() only needs to call _select_worker, it does not need other
@@ -29,15 +34,34 @@ class TutorialMoveAction(MoveAction):
     """
     def _choose_coord(self):
         self._coords = self.validation()
+        #Set flag to False
+        could_win = False
         #Colour all possible moving coordinates in a different colour.
         for coord in self._coords:
             coord.get_button().config(bg=colours.SELECTABLE_COLOUR)
-        return super()._choose_coord()
-        
+            #Check the coordinate for any full towers.
+            if coord.get_tower() and len(coord.get_tower().get_block_list()) == 3:
+                could_win = True
+        self._display_hint(could_win)
+        return super()._choose_coord()  
+    
+    """
+    _display_hint() picks the best hint/warning to display to the player and
+    displays it using the message created earlier.
+    """
+    def _display_hint(self, could_win):
+        #Warn the player if they have only one or two possible positions to move their Worker.
+        if len(self._coords) <= 2:
+            self._msg_hint.configure(text = "Warning! If both your Workers have no possible moves, you will lose!")
+        elif could_win: #The Worker has a full tower adjacent to them
+            self._msg_hint.configure(text = "Hint: Scale a tower three stories high to win!")
+        else: #Remind the player what movements can occur
+            self._msg_hint.configure(text = "Hint: You can move\n\t\u2022On the same level\n\t\u2022Up one level, or\n\t\u2022Down any number of levels!")
     
     """
     _check_extra_moves() is implemented in this class to revert the colours of
-    the coordinates' backgrounds to what they were originally.
+    the coordinates' backgrounds to what they were originally. It also wipes
+    the message to be blank again, ready to display the next hint.
     """
     def _check_extra_moves(self, selected_worker):
         for coord in self._coords:
@@ -47,17 +71,12 @@ class TutorialMoveAction(MoveAction):
                 coord.get_button().config(bg=colours.BLOCK_COLOURS[height])
             else:
                 coord.get_button().config(bg=colours.EMPTY_SQUARE_COLOUR)
+        #Reset the message to be blank
+        self._msg_hint.configure(text = "")
     
     """
-    _extra_check_neighbours() traverses the list, checking if there is any
-    coordinate which has a fully built tower. If so, provide a hint to the
-    players that they can win by scaling this tower.
+    _extra_check_neighbours() wipes the hint from the message, as the player
+    will have already made their move.
     """
     def _extra_check_neighbours(self, neighbours):
-        for nb in neighbours:
-            if nb.get_tower():
-                if len(nb.get_tower().get_block_list()) == 3:
-                    label = tk.Label(self._window, text = "Hint: Scale a tower three stories high to win!")
-                    size = self._window.getvar("board_size")
-                    label.grid(row = size + 6, column = 0, columnspan = size)
-                    break 
+        pass
