@@ -82,7 +82,7 @@ class TutorialMoveAction(MoveAction):
         pass
 
     """
-    _check_invalid() is an overwritten method from the parent MoveAction class.
+    _check_invalid() is an overridden method from the parent MoveAction class.
     It destroys the hint message before returning the normal method. This
     means the hints don't layer on top of each other in the UI.
     """
