@@ -24,7 +24,7 @@ class TutorialBuildAction(BuildAction):
         #Colour all possible build coordinates a different colour.
         self._coords = self.validation()
         for coord in self._coords:
-            coord.get_button().config(bg=colours.SELECTABLE_COLOUR)
+            coord.get_button().config(bg=colours.BUILD_SELECT_COLOUR)
         self._msg_hint.configure(text = "Hint: You can build on any coordinate except\n\t\u2022If it is occupied by a Worker\n\t\u2022If it already has a Dome (blue circle)")
 
     """_check_extra_build() is unnecessary here, therefore return."""

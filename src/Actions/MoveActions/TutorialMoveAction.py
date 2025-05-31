@@ -38,7 +38,7 @@ class TutorialMoveAction(MoveAction):
         could_win = False
         #Colour all possible moving coordinates in a different colour.
         for coord in self._coords:
-            coord.get_button().config(bg=colours.SELECTABLE_COLOUR)
+            coord.get_button().config(bg=colours.MOVE_SELECT_COLOUR)
             #Check the coordinate for any full towers.
             if coord.get_tower() and len(coord.get_tower().get_block_list()) == 3:
                 could_win = True
