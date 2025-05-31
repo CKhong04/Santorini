@@ -25,7 +25,7 @@ Please note, to run the source code as it appears within this repository, a Pyth
 
 ### Requirements
 - __tkinter__ (default library, which should be included in the Python environment. However, it may need to be installed separately)
-- __tkmacosx__ for certain widgets used in the game
+- __tkmacosx__ for the buttons which change colour in the game
 
 ## Organisation of the Repository
 
@@ -45,14 +45,15 @@ The 'Sprint 3' subdirectory includes version history for the artefacts created t
 
 A 'src' subdirectory is also included, which contains all of the source code required to generate the completed Santorini game. Within this, there are further subdirectories, based on relationships between the different classes, including:
 - 'Actions', which has two further subdirectories:
-    - 'BuildActions', with the abstract class BuildAction and the concrete DemeterBuildAction and NormalBuildAction classes.
-    - 'MoveActions', with the abstract MoveAction class, the concrete classes 'ArtemisMoveAction', 'NormalMoveAction' and 'TritonMoveAction'.
-    The abstract 'Action' class, the basis for MoveAction and BuildAction is also included.
-- 'Aesthetics', containing PlayerShape and a colours file, which are used to generate the player shapes and contain colours used throughout the game respectively.
+    - 'BuildActions', with the abstract class BuildAction and the concrete DemeterBuildAction, NormalBuildAction and TutorialBuildAction classes.
+    - 'MoveActions', with the abstract MoveAction class, the concrete classes ArtemisMoveAction, NormalMoveAction, TritonMoveAction and TutorialBuildAction.
+    The abstract Action class, the basis for MoveAction and BuildAction is also included.
+- 'Aesthetics', containing PlayerShape and a colours file, which are used to generate the player shapes and contain colours and fonts used throughout the game respectively.
 - 'Conditions', containing the code for checking losing and winning conditions.
+- 'Extensions', where the Timer and Tutorial classes reside, representing two extensions to the original game by the addition of a ticking timer (Timer) and a tutorial mode for new players (Tutorial).
 - 'GodCards', which contains the abstract and concrete implementations of the god cards. 
 - 'Towers', containing the Block, Dome and Tower classes, used for building towers within the game.
-- Outside of these subdirectories, other classes are inlcuded, to represent other various elements and extensions of the game.
+- Outside of these subdirectories, other classes are included, to represent other various elements and extensions of the game. These include the classes which represent the Player and their Workers and classes which govern visual elements and their implementation (GameBoard and Coordinate), with SantoriniGame as the file which is run to begin the game.
 
 Within the repository, a README.md file (this file) is also included, to help with navigation.
 
