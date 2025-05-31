@@ -138,7 +138,7 @@ class SantoriniGame():
             self.btn_timer = tk.Button(self.window, text="Click to choose play length.", command=self._choose_timer)
             self.btn_timer.grid(row=self._board_size.get() + 4, column = 0, columnspan = self._board_size.get())
         else:
-            self.lbl_turn_info.configure(text=" ")
+            self.lbl_turn_info.configure(text=" ", font = c.BODY_FONT)
             self.btn_start_game = tk.Button(self.window, text="Click to start game!", command=self._run)
             self.btn_start_game.grid(row = self._board_size.get() + 4, column = 0, columnspan=self._board_size.get())
 
