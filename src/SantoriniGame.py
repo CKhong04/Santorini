@@ -5,7 +5,7 @@ game. The run() method is also included to govern gameplay.
 
 Created by: Carissa Khong, 33111065
 Updated by: De-Arne Baker, 33106797, Chaitsee Mankad, 33110301
-Date last updated: 30/05/2025
+Date last updated: 01/06/2025
 
 """
 
@@ -154,7 +154,7 @@ class SantoriniGame():
         #Place the buttons on the UI
         _rad_btn_tute.grid(row = self._board_size.get() + 3, column = 0, columnspan = self._board_size.get()//2)
         _rad_btn_norm.grid(row = self._board_size.get() + 3, column = self._board_size.get()//2, columnspan = self._board_size.get()//2)      
-        messagebox.showinfo("Selecting Mode", "Santorini can be played in Tutorial Mode (no timers or god abilities, hints) and Normal Mode.\nNote: Swapping into Normal Mode during the game will not activate a timer but god abilities will be added.")
+        messagebox.showinfo("Selecting Mode", "Santorini can be played in Tutorial Mode (no timers or god abilities, with hints) and Normal Mode.\nNote: Swapping into Normal Mode during the game will not activate a timer but god abilities will be added.")
     
     """
     _check_tute() is called to toggle between the Tutorial and non-Tutorial
