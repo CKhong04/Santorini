@@ -4,7 +4,7 @@ tutorial mode within the Santorini game. It provides the backbone behind the
 screen players can go to for more information about the game mechanics.
 
 Created by: Carissa Khong, 33111065
-Date last updated: 31/05/2025
+Date last updated: 01/06/2025
 """
 
 import tkinter as tk
@@ -33,13 +33,20 @@ class Tutorial():
         self._help_window.geometry("500x400")
 
         self._frame = SFrame(self._help_window)
+        #Create a 'close' button
+        btn_close = B(self._frame, text = "Close", bg = c.BTN_CLOSE, fg = "white", command = self._close)
+        btn_close.pack(anchor = "ne", pady = 5, padx = 5)
         #Add labels to welcome the player.
         lbl_welcome = tk.Label(self._frame, text = "Welcome to the Help screen!", font = c.HEADING_FONT)
         lbl_nav_info = tk.Label(self._frame, text = "Click on the relevant button to learn more.", font = c.BODY_FONT)
         #Place the initial two labels in the widget.
-        lbl_welcome.pack(pady=20)
+        lbl_welcome.pack(pady=10)
         lbl_nav_info.pack()
         self._create_frames()
+
+    """_close() is used to close the help window."""
+    def _close(self):
+        self._help_window.destroy()
 
     """
     _create_frames() is used to create all of the frames which the widgets will
@@ -52,10 +59,10 @@ class Tutorial():
         self._frame_ending = SFrame(self._frame, scrollbarwidth = 5, width = 480, height = 30)
         self._frame_god_card = SFrame(self._frame, scrollbarwidth = 5, width = 480, height = 30)
 
-        self._frame_setup.pack(pady = 10)
-        self._frame_turn.pack(pady = 10)
-        self._frame_ending.pack(pady = 10)
-        self._frame_god_card.pack(pady = 10)
+        self._frame_setup.pack(pady = 5)
+        self._frame_turn.pack(pady = 5)
+        self._frame_ending.pack(pady = 5)
+        self._frame_god_card.pack(pady = 5)
 
         #Call grid_propagate to affect change to the height/width of the frames
         self._frame_setup.grid_propagate(0)
