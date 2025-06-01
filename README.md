@@ -40,14 +40,14 @@ Then, the 'Sprint 2' subdirectory contains the work completed during Sprint 2. T
 
 The 'Sprint 3' subdirectory includes version history for the artefacts created to support Sprint 3, including:
 - The Class Responsibility Cards in the 'CRC' subdirectory.
-- 'Docs_Versions', which includes the reflections and design rationales.
-- 'UML', which includes the version history of the UML.
+- 'Docs_Versions', which includes the reflections and design rationales, as well as the version history for the complete document.
+- 'UML', which includes the version history of the UML. It also contains the class diagrams split into the three extensions, which was created from the final version of the overall class diagram.
 
 A 'src' subdirectory is also included, which contains all of the source code required to generate the completed Santorini game. Within this, there are further subdirectories, based on relationships between the different classes, including:
 - 'Actions', which has two further subdirectories:
     - 'BuildActions', with the abstract class BuildAction and the concrete DemeterBuildAction, NormalBuildAction and TutorialBuildAction classes.
     - 'MoveActions', with the abstract MoveAction class, the concrete classes ArtemisMoveAction, NormalMoveAction, TritonMoveAction and TutorialBuildAction.
-    The abstract Action class, the basis for MoveAction and BuildAction is also included.
+    - The abstract Action class, the basis for MoveAction and BuildAction is also included.
 - 'Aesthetics', containing PlayerShape and a colours file, which are used to generate the player shapes and contain colours and fonts used throughout the game respectively.
 - 'Conditions', containing the code for checking losing and winning conditions.
 - 'Extensions', where the Timer and Tutorial classes reside, representing two extensions to the original game by the addition of a ticking timer (Timer) and a tutorial mode for new players (Tutorial).
