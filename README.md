@@ -1,20 +1,7 @@
-# FIT3077 Repository
+# Santorini Repository
 
 ## Description
-This FIT3077 Repository contains the source code to create a working implementation of the Santorini board game. It also includes the artefacts used to help the design process (including reflection) for this project.
-
-### Sprint 1 Google Docs Link:
-https://docs.google.com/document/d/16rMZln8OkoXjhovJJ52FDqiuZdiBGnILFR8g2vyBM_k/edit?usp=sharing
-
-Access is limited to team members at the moment. Please reach out if you require access. Thank you.
-
-### Sprint 2 Google Docs Link:
-https://docs.google.com/document/d/1-dGMBC-lF166xJY0JPIvn7BT5XWMJyDZtOiLYUlJ8TU/edit?usp=sharing
-
-As before, the above link only provides access to team members but this can be remedied if necessary.
-
-### Sprint 3 Word Link:
-https://monashuni-my.sharepoint.com/:w:/r/personal/ckho0027_student_monash_edu/Documents/Y4,%20S1/3077/Sprint%203.docx?d=w22f4aac14fed4e2a9d9ee7989bf2bd1c&csf=1&web=1&e=fVnOXo
+This Santorini Repository contains the source code to create a working implementation of the Santorini board game. It also includes the artefacts used to help the design process (including reflection) for this project.
 
 Currently, no access is provided for this word document outside of myself. For access, please request.
 
@@ -56,8 +43,3 @@ A 'src' subdirectory is also included, which contains all of the source code req
 - Outside of these subdirectories, other classes are included, to represent other various elements and extensions of the game. These include the classes which represent the Player and their Workers and classes which govern visual elements and their implementation (GameBoard and Coordinate), with SantoriniGame as the file which is run to begin the game.
 
 Within the repository, a README.md file (this file) is also included, to help with navigation.
-
-### Authors
-- Carissa Khong, ckho0027@student.monash.edu
-- Chaitsee Mankad, cman0030@student.monash.edu
-- De-Arne Baker, dbak0009@student.monash.edu
