@@ -87,6 +87,5 @@ class TutorialMoveAction(MoveAction):
     means the hints don't layer on top of each other in the UI.
     """
     def _check_invalid(self, movable_coordinates, new_coordinate):
-        #Destroy hint message
-        self._msg_hint.destroy()
+        self._check_extra_moves(self._selected_worker)
         return super()._check_invalid(movable_coordinates, new_coordinate)
